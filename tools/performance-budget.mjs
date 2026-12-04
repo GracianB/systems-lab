@@ -10,6 +10,7 @@ const BUDGETS = {
   "i18n.js": 19000,
   "product-showroom.css": 13500,
   "product-showroom.js": 3500,
+  "showcase-interactions.css": 9000,
   "boot.js": 1000,
   "cover-canvas.js": 6000,
   "experience-navigator.js": 12500,
