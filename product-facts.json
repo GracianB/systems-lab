@@ -1,0 +1,17 @@
+{
+  "ohana": {
+    "heroes": 12,
+    "formsPerHero": 5,
+    "forms": 60,
+    "rooms": 10,
+    "multiplayer": "co-op y versus"
+  },
+  "vortex": {
+    "movements": 7,
+    "presets": 11
+  },
+  "customerHealthIntelligence": {
+    "sectors": 3,
+    "scoring": "rules-based"
+  }
+}
