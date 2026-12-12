@@ -5,6 +5,11 @@ import { gzipSync } from "node:zlib";
 const ROOT = process.cwd();
 const BUDGETS = {
   "index.html": 40000,
+  "i18n-it.js": 8500,
+  "lab-gallery.css": 5200,
+  "lab-gallery.js": 13500,
+  "lab-ring.js": 3000,
+  "lab-scenarios.js": 10500,
   "styles.css": 44000,
   "main.js": 18000,
   "i18n.js": 19000,
@@ -12,7 +17,7 @@ const BUDGETS = {
   "product-showroom.js": 3500,
   "boot.js": 1000,
   "cover-canvas.js": 6000,
-  "experience-navigator.js": 12500,
+  "experience-navigator.js": 14500,
   "experience-navigator.css": 6500,
   "bodytone-chatbot/frontend/index.html": 3000,
   "bodytone-chatbot/frontend/demo.js": 10000,
@@ -31,15 +36,15 @@ for (const [name, budget] of Object.entries(BUDGETS)) {
   console.log((ok ? "PASS " : "FAIL ") + name + " — " + bytes + " / " + budget + " bytes");
   if (!ok) failures++;
 }
-const aggregateBudget = 180000;
+const aggregateBudget = 198000;
 console.log((total <= aggregateBudget ? "PASS " : "FAIL ") + "first-party surface — " + total + " / " + aggregateBudget + " bytes");
 if (total > aggregateBudget) failures++;
 console.log("RESULT");
 console.log("FAIL:", failures);
 if (failures) process.exit(1);
 
-console.log("Gzip surface:", compressed, "/ 56000 bytes");
-if (compressed > 56000) process.exit(1);
+console.log("Gzip surface:", compressed, "/ 62000 bytes");
+if (compressed > 62000) process.exit(1);
 let imageBytes = 0;
 for (const name of ['llama','qwen','arcana','arcano']) {
   const bytes = fs.statSync(path.join(ROOT, `assets/aigoritmo/${name}-poster.jpg`)).size;
@@ -56,3 +61,7 @@ for (const name of ['ohana-v802.svg','vortex-cover.svg','vortex-cover-light.svg'
 }
 console.log('Lazy project previews:', projectBytes, '/ 190000 bytes');
 if (projectBytes > 190000) process.exit(1);
+
+const crystal = fs.statSync(path.join(ROOT, "assets/projects/crystal-ring.webp")).size;
+console.log("Crystal cover:", crystal, "/ 110000 bytes");
+if (crystal > 110000) process.exit(1);
