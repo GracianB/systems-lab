@@ -46,3 +46,18 @@ test("the existing catalogue hosts four real decision paths and three interview 
   const scan = await new AxeBuilder({page}).include("#decision-studio").analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test("the 3D atlas highlights the same destination that has keyboard focus", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/?lang=es");
+  const map = page.locator("#cover-atlas");
+  await expect(map.getByText("Mapa de experiencias")).toBeVisible();
+  for (const id of ["juegos","vortex-live","aigoritmo","cs"]) {
+    const route = map.locator('a[href="#' + id + '"]');
+    await route.focus();
+    await expect(map).toHaveAttribute("data-active-route",id);
+  }
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#cs$/);
+  await expect(page.locator("#lab-field")).toHaveAttribute("data-motion","static");
+});

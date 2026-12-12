@@ -1,71 +1,140 @@
+/* The atlas renders a projected toroidal shell with four selectable routes. */
 (() => {
-  const canvas = document.getElementById('lab-field');
-  if (!canvas || typeof canvas.getContext !== 'function') return;
-  let context;
-  try { context = canvas.getContext('2d'); } catch { return; }
-  if (!context) return;
-  let width = 1, height = 1, frame = 0, active = true, phase = 0, lastDraw = 0;
-  let pointer = null, pulse = 0, reduced = false;
-  const isStatic = () => reduced || window.innerWidth < 768;
-  let motionQuery;
-  try { motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)'); reduced = !!motionQuery?.matches; } catch { /* Static fallback remains available. */ }
-  canvas.dataset.motion = isStatic() ? 'static' : 'animated';
-  const particles = Array.from({length: 86}, (_, i) => ({
-    angle: i * 2.399963, radius: 0.12 + (i % 21) / 24,
-    speed: 0.14 + (i % 7) / 19,
-  }));
+  const canvas = document.getElementById("lab-field");
+  const surface = canvas?.closest(".cover-atlas");
+  if (!surface) return;
+  let ctx;
+  try { ctx = canvas.getContext("2d"); } catch { return; }
+  if (!ctx) return;
+  const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const isStatic = () => motion?.matches || window.innerWidth < 768 || typeof requestAnimationFrame !== "function";
+  const around = 48, cross = 12;
+  const vertices = Array.from({length:around*cross}, (_, i) => {
+    const u = Math.floor(i/cross)*Math.PI*2/around, v = i%cross*Math.PI*2/cross;
+    const radius = 1 + .34*Math.cos(v);
+    return [radius*Math.cos(u),radius*Math.sin(u),.34*Math.sin(v)];
+  });
+  const facets = vertices.map((_, i) => {
+    const next = i - i%cross + (i+1)%cross;
+    return [i,next,(next+cross)%vertices.length,(i+cross)%vertices.length];
+  });
+  let width = 1, height = 1, frame = 0, visible = true, last = 0;
+  let pitch = -.38, yaw = -.28, targetX = -.38, targetY = -.28, route = -1;
+  const colors = [185,210,265,165];
+  const routes = [...surface.querySelectorAll(".cover-node")];
+
   function draw() {
-    const light = document.documentElement.dataset.theme === 'light';
-    const ink = light ? '0,102,116' : '100,222,232';
-    context.clearRect(0, 0, width, height);
-    const cx = width * 0.5, cy = height * 0.34, radius = Math.min(width * 0.54, height * 0.58);
-    const glow = context.createRadialGradient(cx, cy, 1, cx, cy, radius);
-    glow.addColorStop(0, `rgba(${ink},${light ? '.22' : '.28'})`); glow.addColorStop(1, `rgba(${ink},0)`);
-    context.fillStyle = glow; context.fillRect(0, 0, width, height);
-    if (pointer) {
-      const pGlow = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 90);
-      pGlow.addColorStop(0, `rgba(${ink},${light ? '.16' : '.24'})`);
-      pGlow.addColorStop(1, `rgba(${ink},0)`);
-      context.fillStyle = pGlow;
-      context.beginPath(); context.arc(pointer.x, pointer.y, 90, 0, Math.PI * 2); context.fill();
-    }
-    const points = particles.map(p => {
-      const a = p.angle + phase * p.speed;
-      const r = radius * p.radius * (1 + pulse * 0.18);
-      let x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.7;
-      if (pointer) { const dx = pointer.x - x, dy = pointer.y - y, distance = Math.hypot(dx, dy); const force = Math.max(0, 1 - distance / 140) * 0.22; x += dx * force; y += dy * force; }
-      return {x, y};
+    const light = document.documentElement.dataset.theme === "light";
+    const cx = width/2, cy = height*.32, scale = Math.min(width*.23,height*.232);
+    const hue = colors[route] ?? 198;
+    ctx.clearRect(0,0,width,height);
+    const lamp = ctx.createRadialGradient(cx,cy,2,cx,cy,scale*1.65);
+    lamp.addColorStop(0, "hsla(" + hue + ",95%,60%," + (light ? ".22" : ".17") + ")");
+    lamp.addColorStop(1,"transparent");
+    ctx.fillStyle = lamp;
+    ctx.fillRect(0,0,width,height);
+    const sx = Math.sin(pitch), cxr = Math.cos(pitch), sy = Math.sin(yaw), cyr = Math.cos(yaw);
+    const projected = vertices.map(([x,y,z]) => {
+      const px = x*cyr + z*sy, zz = z*cyr - x*sy;
+      const py = y*cxr - zz*sx, depth = y*sx + zz*cxr;
+      const perspective = 4/(4-depth);
+      return [cx+px*scale*perspective,cy+py*scale*perspective,depth];
     });
-    for (let i = 0; i < points.length; i++) {
-      const p = points[i];
-      for (let j = i + 1; j < points.length; j++) {
-        const q = points[j], distance = Math.hypot(p.x - q.x, p.y - q.y);
-        if (distance > 82) continue;
-        context.strokeStyle = `rgba(${ink},${(1 - distance / 82) * (light ? 0.36 : 0.44)})`;
-        context.beginPath(); context.moveTo(p.x, p.y); context.lineTo(q.x, q.y); context.stroke();
-      }
-      context.fillStyle = `rgba(${ink},${light ? '.85' : '.95'})`; context.beginPath(); context.arc(p.x, p.y, i % 8 === 0 ? 2.4 : 1.15, 0, Math.PI * 2); context.fill();
+    facets.map((face,i) => [face,i,face.reduce((sum,id) => sum+projected[id][2],0)])
+      .sort((a,b) => a[2] - b[2]).forEach(([face,i,depth]) => {
+        const angle = Math.floor(i/cross)*Math.PI*2/around;
+        const sheen = Math.max(0,Math.cos(angle-.55)+.15);
+        const segment = Math.floor((i/cross)/12)%4;
+        const lit = route < 0 || route === segment;
+        const tint = i%cross < 4 ? hue : 258;
+        const brightness = light ? 36 : 59 + 26*sheen;
+        ctx.beginPath();
+        face.forEach((id,j) => ctx[j ? "lineTo" : "moveTo"](projected[id][0],projected[id][1]));
+        ctx.closePath();
+        ctx.fillStyle = "hsla("+tint+",82%,"+brightness+"%,"+(lit ? .055+sheen*.11 : .024)+")";
+        ctx.fill();
+        if (i%2 === 0 || depth > 0) {
+          ctx.strokeStyle = "hsla("+tint+",86%,"+brightness+"%,"+(lit ? .17+sheen*.38 : .10)+")";
+          ctx.lineWidth = .55;
+          ctx.stroke();
+        }
+      });
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(-.27 + yaw*.3);
+    ctx.strokeStyle = "hsla("+hue+",80%,"+(light?33:72)+"%,.34)";
+    ctx.lineWidth = .8;
+    for (const [radius,start] of [[1.63,.32],[1.81,3.55]]) {
+      ctx.beginPath();
+      ctx.ellipse(0,0,scale*radius,scale*radius*.43,0,start,start+1.6);
+      ctx.stroke();
     }
-    if (pulse > 0.04) {
-      context.strokeStyle = `rgba(${ink},${pulse * (light ? 0.45 : 0.55)})`;
-      context.lineWidth = 1.2;
-      context.beginPath(); context.arc(cx, cy, (1 - pulse) * radius * 0.88, 0, Math.PI * 2); context.stroke();
+    ctx.restore();
+    ctx.strokeStyle = "hsla("+hue+",90%,"+(light?28:70)+"%,.5)";
+    ctx.beginPath();
+    for (let i=0;i<4;i++) {
+      const angle = i*Math.PI/2;
+      ctx.moveTo(cx+Math.cos(angle)*scale*.14,cy+Math.sin(angle)*scale*.14);
+      ctx.lineTo(cx+Math.cos(angle)*scale*.25,cy+Math.sin(angle)*scale*.25);
     }
-    context.strokeStyle = `rgba(${ink},.65)`; context.lineWidth = 1.4;
-    context.beginPath(); context.moveTo(cx, cy - 25); context.lineTo(cx + 9, cy - 9); context.lineTo(cx + 25, cy); context.lineTo(cx + 9, cy + 9); context.lineTo(cx, cy + 25); context.lineTo(cx - 9, cy + 9); context.lineTo(cx - 25, cy); context.lineTo(cx - 9, cy - 9); context.closePath(); context.stroke();
-    pulse *= 0.95;
+    ctx.stroke();
   }
-  function tick(time) { frame = 0; if (!active || document.hidden || isStatic()) return; if (time - lastDraw >= 33) { phase += 0.013; draw(); lastDraw = time; } frame = requestAnimationFrame(tick); }
-  function schedule() { if (!frame && active && !document.hidden && !isStatic() && typeof requestAnimationFrame === 'function') frame = requestAnimationFrame(tick); }
-  function resize() { const rect = canvas.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height); const ratio = Math.min(window.devicePixelRatio || 1, 1.5); canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio); context.setTransform(ratio, 0, 0, ratio, 0, 0); canvas.dataset.motion = isStatic() ? 'static' : 'animated'; if (isStatic() && frame) { cancelAnimationFrame(frame); frame = 0; } draw(); schedule(); }
-  const surface = canvas.closest('.cover-atlas') || canvas;
-  surface.addEventListener('pointermove', event => { if (isStatic()) return; const rect = canvas.getBoundingClientRect(); pointer = {x: event.clientX - rect.left, y: event.clientY - rect.top}; });
-  surface.addEventListener('pointerleave', () => { pointer = null; });
-  surface.addEventListener('pointerdown', () => { if (!isStatic()) { pulse = 1; draw(); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; } else schedule(); });
-  if (typeof IntersectionObserver === 'function') new IntersectionObserver(entries => { active = entries[0].isIntersecting; if (!active && frame) { cancelAnimationFrame(frame); frame = 0; } else schedule(); }).observe(canvas);
-  if (typeof ResizeObserver === 'function') new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
-  if (typeof MutationObserver === 'function') new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
-  motionQuery?.addEventListener?.('change', event => { reduced = event.matches; canvas.dataset.motion = isStatic() ? 'static' : 'animated'; if (isStatic() && frame) { cancelAnimationFrame(frame); frame = 0; } draw(); schedule(); });
+  function stop() { if (frame) { cancelAnimationFrame(frame); frame = 0; } }
+  function tick(time) {
+    frame = 0;
+    if (time-last >= 32) {
+      pitch += (targetX-pitch)*.19;
+      yaw += (targetY-yaw)*.19;
+      draw(); last = time;
+    }
+    if (Math.abs(targetX-pitch)+Math.abs(targetY-yaw) > .003) schedule();
+  }
+  function schedule() {
+    if (isStatic()) { pitch = targetX; yaw = targetY; draw(); return; }
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    width = Math.max(1,bounds.width); height = Math.max(1,bounds.height);
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    canvas.dataset.motion = isStatic() ? "static" : "animated";
+    draw();
+  }
+  surface.addEventListener("pointermove", e => {
+    if (isStatic() || e.pointerType === "touch") return;
+    const bounds = canvas.getBoundingClientRect();
+    targetX = -.44 + (e.clientY-bounds.top)/height*.48;
+    targetY = -.56 + (e.clientX-bounds.left)/width*1.05;
+    schedule();
+  });
+  function focusRoute(index) {
+    route = index;
+    surface.dataset.activeRoute = index < 0 ? "" : routes[index].hash.slice(1);
+    targetX = -.38;
+    targetY = index < 0 ? -.28 : (index-1.5)*.24;
+    draw();
+    schedule();
+  }
+  routes.forEach((link,index) => {
+    link.addEventListener("pointerenter", () => focusRoute(index));
+    link.addEventListener("focus", () => focusRoute(index));
+    link.addEventListener("blur", () => focusRoute(-1));
+  });
+  surface.addEventListener("pointerleave", () => {
+    focusRoute(routes.indexOf(document.activeElement));
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : schedule());
+  if (typeof IntersectionObserver === "function") new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) stop();
+    else schedule();
+  }).observe(canvas);
+  if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize",resize);
+  if (typeof MutationObserver === "function") new MutationObserver(draw)
+    .observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  motion?.addEventListener?.("change", () => { stop(); resize(); });
   resize();
 })();

@@ -61,6 +61,7 @@ test("All README artwork is present with accessible alt text and no untrusted re
     "assets/projects/customer-health/healthcare-overview.jpg",
     "assets/projects/revops-studio-visual.svg",
     "assets/projects/bodytone-support-visual.svg",
+    "assets/systems-lab-atlas.jpg",
     "assets/projects/cutter-studio-visual.svg"
   ];
   for (const file of expected) {

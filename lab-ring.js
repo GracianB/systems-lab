@@ -26,11 +26,12 @@ function mountRing(canvas) {
       return [w / 2 + s * (x * cos + z * sin), h / 2 + s * (y * Math.cos(tilt) - depth * Math.sin(tilt)), depth];
     });
     context.clearRect(0, 0, w, h);
+    const light = document.documentElement.dataset.theme === "light";
     for (let i = 0; i < projected.length; i++) {
       const [x, y, depth] = projected[i];
       const next = projected[(i + sides) % projected.length];
       const edge = projected[i - i % sides + (i + 1) % sides];
-      context.strokeStyle = "rgba(201,165,255," + (.28 + (depth + 1.51) * .17) + ")";
+      context.strokeStyle = "rgba(" + (light ? "0,88,108," : "153,224,255,") + (.28 + (depth + 1.51) * .17) + ")";
       context.lineWidth = depth > 0 ? 1.35 : .7;
       context.beginPath();
       context.moveTo(x, y); context.lineTo(next[0], next[1]);
@@ -51,6 +52,7 @@ function mountRing(canvas) {
   }
   if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(canvas);
   resize();
+  if (typeof MutationObserver === "function") new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   return (degrees) => {
     target = degrees * Math.PI / 180 + .15;
     refresh();

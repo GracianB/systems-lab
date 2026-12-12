@@ -4,9 +4,9 @@
 
 La rama parte de main en 267f59c. Se revisaron el sitio publicado, los siete productos, el catálogo estático, el buscador transversal, las preferencias, la matriz de navegadores, el build y los presupuestos. La portada, el catálogo, las demos, el buscador y sus URLs conservan sus responsabilidades. No se incorporan motores de otros proyectos.
 
-La imagen de cristal conserva el arte de The Showroom V1, commit d3ab43f. La mesa de decisiones reutiliza la idea de perspectivas y utiliza los títulos, descripciones, capacidades y enlaces públicos de las fichas del catálogo. Los ejercicios son modelos deterministas con datos ficticios. El de automatización modela borradores, revisión y capacidad y no ejecuta acciones de soporte. La vista de cada ejercicio muestra su efecto frente a la configuración inicial.
+El cristal de The Showroom V1, commit d3ab43f, es referencia visual. El atlas muestra un cristal programado con una malla 3D y centra la apertura en cuatro destinos reales. La mesa de decisiones reutiliza la idea de perspectivas y utiliza los títulos, descripciones, capacidades y enlaces públicos de las fichas del catálogo. Los ejercicios son modelos deterministas con datos ficticios. El de automatización modela borradores, revisión y capacidad y no ejecuta acciones de soporte. La vista de cada ejercicio muestra su efecto frente a la configuración inicial.
 
-El torus de la mesa es geometría 3D proyectada sobre Canvas, ajustable por teclado con el control de ángulo. Solo solicita frames al cambiar el ángulo o el tamaño, limita la densidad de renderizado y omite la interpolación con movimiento reducido. La galería sigue usando el canvas anterior en la portada, con sus controles de movimiento. La fotografía es decorativa.
+El torus de la mesa es geometría 3D proyectada sobre Canvas, ajustable por teclado con el control de ángulo. Solo solicita frames al cambiar el ángulo o el tamaño, limita la densidad de renderizado y omite la interpolación con movimiento reducido. La portada proyecta y ordena por profundidad las caras de una superficie toroidal. El cian, el carbón y las superficies claras usan la paleta del sitio; el violeta queda en las caras del cristal. La cámara responde a foco y puntero y deja de solicitar frames al asentarse.
 
 ## Modo entrevista
 

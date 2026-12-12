@@ -6,9 +6,9 @@ const ROOT = process.cwd();
 const BUDGETS = {
   "index.html": 40000,
   "i18n-it.js": 8500,
-  "lab-gallery.css": 5200,
+  "lab-gallery.css": 6800,
   "lab-gallery.js": 13500,
-  "lab-ring.js": 3000,
+  "lab-ring.js": 3350,
   "lab-scenarios.js": 10500,
   "styles.css": 44000,
   "main.js": 18000,
@@ -16,7 +16,7 @@ const BUDGETS = {
   "product-showroom.css": 13500,
   "product-showroom.js": 3500,
   "boot.js": 1000,
-  "cover-canvas.js": 6000,
+  "cover-canvas.js": 7400,
   "experience-navigator.js": 14500,
   "experience-navigator.css": 6500,
   "bodytone-chatbot/frontend/index.html": 3000,
@@ -36,15 +36,15 @@ for (const [name, budget] of Object.entries(BUDGETS)) {
   console.log((ok ? "PASS " : "FAIL ") + name + " — " + bytes + " / " + budget + " bytes");
   if (!ok) failures++;
 }
-const aggregateBudget = 198000;
+const aggregateBudget = 201000;
 console.log((total <= aggregateBudget ? "PASS " : "FAIL ") + "first-party surface — " + total + " / " + aggregateBudget + " bytes");
 if (total > aggregateBudget) failures++;
 console.log("RESULT");
 console.log("FAIL:", failures);
 if (failures) process.exit(1);
 
-console.log("Gzip surface:", compressed, "/ 62000 bytes");
-if (compressed > 62000) process.exit(1);
+console.log("Gzip surface:", compressed, "/ 64000 bytes");
+if (compressed > 64000) process.exit(1);
 let imageBytes = 0;
 for (const name of ['llama','qwen','arcana','arcano']) {
   const bytes = fs.statSync(path.join(ROOT, `assets/aigoritmo/${name}-poster.jpg`)).size;
