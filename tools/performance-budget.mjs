@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
+import { bundlePage } from "./page-bundles.mjs";
 
 const ROOT = process.cwd();
 const BUDGETS = {
@@ -26,13 +27,18 @@ const BUDGETS = {
 };
 
 let total = 0;
-let compressed = 0;
+const page = bundlePage(fs.readFileSync("index.html", "utf8"));
+const bundledSources = new Set(page.bundles.flatMap(bundle => bundle.sources));
+let compressed = gzipSync(page.html).length
+  + page.bundles.reduce((size, bundle) => size + gzipSync(bundle.contents).length, 0);
 let failures = 0;
 console.log("SYSTEMS LAB — PERFORMANCE BUDGET");
 for (const [name, budget] of Object.entries(BUDGETS)) {
   const bytes = fs.statSync(path.join(ROOT, name)).size;
   total += bytes;
-  compressed += gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
+  if (name !== "index.html" && !bundledSources.has(name)) {
+    compressed += gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
+  }
   const ok = bytes <= budget;
   console.log((ok ? "PASS " : "FAIL ") + name + " — " + bytes + " / " + budget + " bytes");
   if (!ok) failures++;

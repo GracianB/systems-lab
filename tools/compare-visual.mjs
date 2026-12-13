@@ -12,7 +12,7 @@ const outcomes = [];
 let failure;
 try {
   for (const width of [390, 1440]) {
-    for (const lang of ["es", "en"]) {
+    for (const lang of ["es", "en", "it"]) {
       for (const theme of ["dark", "light"]) {
         const id = [width, lang, theme].join("-");
         const context = await browser.newContext({

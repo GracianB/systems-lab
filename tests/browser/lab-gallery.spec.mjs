@@ -77,10 +77,10 @@ test("the mobile atlas explains and opens the numbered routes", async ({page}) =
 });
 
 test("the new navigation connects the three public experiences in each locale", async ({page}) => {
-  for (const [locale, title] of [
-    ["es", "Del software a las personas."],
-    ["en", "From software to people."],
-    ["it", "Dal software alle persone."]
+  for (const [locale, title, interview, free] of [
+    ["es", "Del software a las personas.", "Modo entrevista", /exploración libre/i],
+    ["en", "From software to people.", "Interview mode", /free exploration/i],
+    ["it", "Dal software alle persone.", "Modalità colloquio", /esplorazione libera/i]
   ]) {
     await page.goto("/?lang=" + locale);
     const section = page.locator("#ecosistema");
@@ -89,6 +89,17 @@ test("the new navigation connects the three public experiences in each locale", 
       .toHaveAttribute("href", "https://gracianb.github.io/professional-deck/");
     await expect(section.getByRole("link", {name: /Yoga Instructor/}))
       .toHaveAttribute("href", "https://gracianb.github.io/yoga-instructor/");
+    const launch = page.locator("#decision-studio").getByRole("button", {name: interview});
+    await launch.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.locator("#decision-tour");
+    await dialog.getByRole("button", {name: free}).click();
+    await expect(dialog.getByRole("heading")).toBeFocused();
+    const first = await dialog.getByRole("heading").textContent();
+    await page.keyboard.press("ArrowRight");
+    await expect(dialog.getByRole("heading")).not.toHaveText(first);
+    await page.keyboard.press("Escape");
+    await expect(launch).toBeFocused();
   }
   for (const theme of ["dark", "light"]) {
     await page.locator("[data-set-theme=" + theme + "]").click();
