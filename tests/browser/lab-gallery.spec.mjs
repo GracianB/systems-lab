@@ -76,12 +76,13 @@ test("the mobile atlas explains and opens the numbered routes", async ({page}) =
   await expect(page).toHaveURL(/#juegos$/);
 });
 
-test("the new navigation connects the three public experiences in each locale", async ({page}) => {
-  for (const [locale, title, interview, free] of [
-    ["es", "Del software a las personas.", "Modo entrevista", /exploración libre/i],
-    ["en", "From software to people.", "Interview mode", /free exploration/i],
-    ["it", "Dal software alle persone.", "Modalità colloquio", /esplorazione libera/i]
-  ]) {
+for (const [locale, title, interview, free] of [
+  ["es", "Del software a las personas.", "Modo entrevista", /exploración libre/i],
+  ["en", "From software to people.", "Interview mode", /free exploration/i],
+  ["it", "Dal software alle persone.", "Modalità colloquio", /esplorazione libera/i]
+]) {
+  test(`ecosystem links and interview keyboard route in ${locale}`, async ({page}) => {
+    await page.emulateMedia({reducedMotion: "reduce"});
     await page.goto("/?lang=" + locale);
     const section = page.locator("#ecosistema");
     await expect(section.getByRole("heading", {name: title})).toBeVisible();
@@ -101,7 +102,11 @@ test("the new navigation connects the three public experiences in each locale", 
     await expect(stop).not.toHaveText(first);
     await page.keyboard.press("Escape");
     await expect(launch).toBeFocused();
-  }
+  });
+}
+
+test("the ecosystem passes accessibility checks in both themes", async ({page}) => {
+  await page.goto("/?lang=it");
   for (const theme of ["dark", "light"]) {
     await page.locator("[data-set-theme=" + theme + "]").click();
     const scan = await new AxeBuilder({page}).include("#ecosistema").analyze();
