@@ -18,14 +18,17 @@
     const next = i - i%cross + (i+1)%cross;
     return [i,next,(next+cross)%vertices.length,(i+cross)%vertices.length];
   });
-  let width = 1, height = 1, frame = 0, visible = true, last = 0;
+  const controls = surface.querySelector(".cover-controls");
+  let width = 1, height = 1, stageHeight = 1, frame = 0, visible = true, last = 0;
   let pitch = -.38, yaw = -.28, targetX = -.38, targetY = -.28, route = -1;
   const colors = [185,210,265,165];
+  const markerSections = [27,42,18,6];
   const routes = [...surface.querySelectorAll(".cover-node")];
 
   function draw() {
     const light = document.documentElement.dataset.theme === "light";
-    const cx = width/2, cy = height*.32, scale = Math.min(width*.23,height*.232);
+    const cx = width/2, cy = stageHeight*.54;
+    const scale = Math.min(width*.23,stageHeight*.295);
     const hue = colors[route] ?? 198;
     ctx.clearRect(0,0,width,height);
     const lamp = ctx.createRadialGradient(cx,cy,2,cx,cy,scale*1.65);
@@ -44,7 +47,7 @@
       .sort((a,b) => a[2] - b[2]).forEach(([face,i,depth]) => {
         const angle = Math.floor(i/cross)*Math.PI*2/around;
         const sheen = Math.max(0,Math.cos(angle-.55)+.15);
-        const segment = Math.floor((i/cross)/12)%4;
+        const segment = [3,2,0,1][Math.floor(i/(cross*12))];
         const lit = route < 0 || route === segment;
         const tint = i%cross < 4 ? hue : 258;
         const brightness = light ? 36 : 59 + 26*sheen;
@@ -78,6 +81,24 @@
       ctx.lineTo(cx+Math.cos(angle)*scale*.25,cy+Math.sin(angle)*scale*.25);
     }
     ctx.stroke();
+
+    markerSections.forEach((section, index) => {
+      const [x,y] = projected[section*cross];
+      const active = route === index;
+      const accent = `hsl(${colors[index]}, 85%, ${light ? 32 : 74}%)`;
+      ctx.beginPath();
+      ctx.arc(x,y,active ? 14 : 11,0,Math.PI*2);
+      ctx.fillStyle = active ? accent : light ? "#f5fbff" : "#101923";
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = active ? 2 : 1;
+      ctx.stroke();
+      ctx.fillStyle = active ? light ? "#fff" : "#101923" : accent;
+      ctx.font = "600 10px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(index+1).padStart(2,"0"),x,y);
+    });
   }
   function stop() { if (frame) { cancelAnimationFrame(frame); frame = 0; } }
   function tick(time) {
@@ -96,6 +117,7 @@
   function resize() {
     const bounds = canvas.getBoundingClientRect();
     width = Math.max(1,bounds.width); height = Math.max(1,bounds.height);
+    stageHeight = controls?.offsetTop || height*.58;
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -131,8 +153,11 @@
     if (!visible) stop();
     else schedule();
   }).observe(canvas);
-  if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(canvas);
-  else window.addEventListener("resize",resize);
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    if (controls) observer.observe(controls);
+  } else window.addEventListener("resize",resize);
   if (typeof MutationObserver === "function") new MutationObserver(draw)
     .observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   motion?.addEventListener?.("change", () => { stop(); resize(); });

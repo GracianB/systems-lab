@@ -61,3 +61,17 @@ test("the 3D atlas highlights the same destination that has keyboard focus", asy
   await expect(page).toHaveURL(/#cs$/);
   await expect(page.locator("#lab-field")).toHaveAttribute("data-motion","static");
 });
+
+test("the mobile atlas explains and opens the numbered routes", async ({page}) => {
+  await page.setViewportSize({width: 360, height: 800});
+  await page.goto("/?lang=it");
+  const map = page.getByRole("navigation", {name: "Mappa delle esperienze"});
+  await expect(map).toHaveAccessibleDescription(/quattro percorsi/);
+  await expect(map.locator(".cover-node i")).toHaveText(["01", "02", "03", "04"]);
+  await expect(page.locator("#lab-field")).toHaveAttribute("data-motion", "static");
+  const guide = await map.locator("#atlas-guide").boundingBox();
+  const firstLink = await map.getByRole("link").first().boundingBox();
+  expect(guide.y + guide.height).toBeLessThan(firstLink.y);
+  await map.getByRole("link").first().click();
+  await expect(page).toHaveURL(/#juegos$/);
+});

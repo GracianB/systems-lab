@@ -96,17 +96,20 @@
         <div class="hero-content">
           <p class="eyebrow" data-i18n="eyebrow">SYSTEMS LAB · BUILD / PLAY / PROVE</p>
           <h1 id="lab-title" data-i18n-html="h1">Las ideas,<br><em>en acción.</em></h1>
-          <p class="lead" data-i18n="lead">Un estudio independiente de productos tecnológicos: IA, videojuegos, herramientas creativas y sistemas operativos. Proyectos reales, con enlaces y límites claros.</p>
+          <p class="lead" data-i18n="lead">Un estudio independiente de productos tecnológicos: IA, videojuegos, herramientas creativas y sistemas operativos. Juega, prueba una decisión o examina cómo se construyó cada proyecto.</p>
           <div class="hero-exhibit-actions"><a class="hero-products-link" href="#products" data-i18n="productsHeroLink">Ver los productos ↓</a><a href="#decision-studio" id="decision-shortcut" hidden></a></div>
         </div>
-        <nav class="cover-atlas" id="cover-atlas" aria-label="Explorador de experiencias">
+        <nav class="cover-atlas" id="cover-atlas" aria-labelledby="atlas-title" aria-describedby="atlas-guide">
           <canvas id="lab-field" aria-hidden="true"></canvas>
-          <div class="field-caption"><span data-i18n="fieldHint">Mapa de experiencias</span></div>
-          <div class="cover-links">
-            <a class="cover-node node-play" href="#juegos"><span>OHANA</span><strong data-i18n="coverPlay">Juega.</strong><small data-i18n="coverOhana">Un mundo para explorar</small><b aria-hidden="true">↗</b></a>
-            <a class="cover-node node-field" href="#vortex-live"><span>VØRTICE</span><strong data-i18n="coverField">Experimenta.</strong><small data-i18n="vxCoverShort">Un campo que responde</small><b aria-hidden="true">↗</b></a>
-            <a class="cover-node node-ai" href="#aigoritmo"><span>AIGORITMO</span><strong data-i18n="coverAI">Descubre.</strong><small data-i18n="aiCoverShort">Cuatro identidades de IA</small><b aria-hidden="true">↗</b></a>
-            <a class="cover-node node-ops" href="#cs"><span>CUSTOMER OPS</span><strong data-i18n="coverOps">Resuelve.</strong><small data-i18n="opsCoverShort">Sistemas para personas</small><b aria-hidden="true">↗</b></a>
+          <div class="field-caption"><span id="atlas-title" data-i18n="fieldHint">Mapa de experiencias</span></div>
+          <div class="cover-controls">
+            <p id="atlas-guide" data-i18n="atlasGuide">Cada punto del cristal corresponde a una de las cuatro rutas.</p>
+            <div class="cover-links">
+              <a class="cover-node node-play" href="#juegos"><span><i aria-hidden="true">01</i>OHANA</span><strong data-i18n="coverPlay">Juega.</strong><small data-i18n="coverOhana">Un mundo para explorar</small><b aria-hidden="true">↗</b></a>
+              <a class="cover-node node-field" href="#vortex-live"><span><i aria-hidden="true">02</i>VØRTICE</span><strong data-i18n="coverField">Experimenta.</strong><small data-i18n="vxCoverShort">Un campo que responde</small><b aria-hidden="true">↗</b></a>
+              <a class="cover-node node-ai" href="#aigoritmo"><span><i aria-hidden="true">03</i>AIGORITMO</span><strong data-i18n="coverAI">Descubre.</strong><small data-i18n="aiCoverShort">Cuatro identidades de IA</small><b aria-hidden="true">↗</b></a>
+              <a class="cover-node node-ops" href="#cs"><span><i aria-hidden="true">04</i>CUSTOMER OPS</span><strong data-i18n="coverOps">Resuelve.</strong><small data-i18n="opsCoverShort">Sistemas para personas</small><b aria-hidden="true">↗</b></a>
+            </div>
           </div>
         </nav>
       </div>
@@ -117,7 +120,7 @@
         <div>
           <p class="eyebrow" data-i18n="productsEyebrow">THE PRODUCT COLLECTION · 2026</p>
           <h2 id="products-title" data-i18n="productsTitle">Tecnología que puedes explorar.</h2>
-          <p class="showroom-lead" data-i18n="productsLead">Videojuegos, inteligencia artificial, sistemas operativos y herramientas creativas. Cada producto enseña lo que hace, cómo probarlo y en qué fase está. Nada de demos disfrazadas de SaaS en producción.</p>
+          <p class="showroom-lead" data-i18n="productsLead">Videojuegos, inteligencia artificial, sistemas operativos y herramientas creativas. Abre una ficha para probar el producto, consultar su código público o conocer su estado de desarrollo.</p>
         </div>
         <div class="showroom-side">
           <span class="showroom-index">GB / PRODUCT STUDIO</span>

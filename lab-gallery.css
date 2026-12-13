@@ -38,7 +38,7 @@
   .hero .hero-frame{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(1.25rem,3vw,2.75rem)}
   .hero .cover-atlas{min-height:clamp(420px,34vw,510px)}
   .hero .cover-links{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero .cover-node{min-height:84px;padding:.65rem .8rem}
+  .hero .cover-node{padding:.65rem .8rem}
   .hero .cover-node strong{font-size:clamp(1.15rem,1.8vw,1.55rem)}
 
 }
@@ -46,7 +46,6 @@
 .hero .cover-atlas{background:radial-gradient(ellipse at 50% 34%,var(--ice-dim),transparent 60%),var(--bg2);border-color:var(--line-strong)}
 .cover-atlas::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse at 50% 32%,#000,transparent 69%);opacity:.52}
 .cover-atlas .field-caption{left:16px;right:auto;color:var(--muted);padding:.38rem .55rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;text-transform:uppercase;letter-spacing:.13em}
-.cover-atlas .cover-links{z-index:1}
 .cover-atlas .cover-node{position:relative;background:var(--surface);overflow:hidden}
 .cover-atlas .cover-node::after{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--ice);transform:scaleY(0);transition:transform .22s}
 .cover-atlas .cover-node:hover::after,.cover-atlas .cover-node:focus-visible::after{transform:scaleY(1)}
@@ -58,3 +57,14 @@
 .cover-atlas[data-active-route="vortex-live"] .node-field,
 .cover-atlas[data-active-route="aigoritmo"] .node-ai,
 .cover-atlas[data-active-route="cs"] .node-ops{border-color:var(--ice);background:var(--surface2)}
+
+.cover-atlas .cover-controls{position:absolute;inset:auto 14px 14px;z-index:1}
+.cover-atlas .cover-links{position:static}
+.cover-atlas #atlas-guide{margin:0 0 .55rem;padding:.38rem .55rem;width:fit-content;border-radius:4px;background:var(--surface);color:var(--ink);font:500 .72rem/1.45 var(--sans)}
+.cover-node i{display:inline-block;margin-inline-end:.42rem;color:var(--ink);font-style:normal;font-variant-numeric:tabular-nums}
+.hero .cover-node{min-height:84px}
+@media(max-width:480px){
+  .hero .cover-atlas{min-height:395px}
+  .cover-atlas .cover-controls{inset:auto 9px 9px}
+  .hero .cover-node{padding:.55rem .65rem}
+}

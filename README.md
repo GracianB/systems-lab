@@ -31,7 +31,7 @@ The Decision Desk pairs each exercise with a product in the existing catalogue. 
 
 <p align="center"><img src="./assets/systems-lab-atlas.jpg" alt="The Systems Lab atlas with a projected crystal mesh and four links to existing projects" width="100%"></p>
 
-The atlas is a four-route map built from a projected 3D shell. Pointer movement and keyboard focus change its angle and highlight. The four product links also work with JavaScript disabled.
+The atlas is a four-route map built from a projected 3D shell. The four numbered markers match the product links under the crystal. Hovering over a link or focusing it with the keyboard highlights the corresponding part of the crystal. On mobile and with reduced motion enabled, the crystal uses a static view. The four product links also work with JavaScript disabled.
 
 **Start exploring:** [AI universe](#01--aigoritmo--the-ai-universe) · [Playable worlds](#02--03--interactive-worlds) · [Decision systems](#04--05--intelligence--operations) · [Real-world craft](#06--07--support--creator-tools)
 
