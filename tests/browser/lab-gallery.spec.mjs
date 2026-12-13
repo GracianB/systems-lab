@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("the existing catalogue hosts four real decision paths and three interview formats", async ({ page }) => {
+test("the existing catalogue hosts four real decision paths", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?lang=it");
   const studio = page.locator("#decision-studio");
@@ -22,6 +22,15 @@ test("the existing catalogue hosts four real decision paths and three interview 
   await studio.getByRole("button",{name:"Product Management"}).click();
   await studio.getByRole("slider",{name:"Sprint capacity"}).fill("3");
   await expect(studio.locator(".decision-advice")).toContainText("exceeds capacity");
+  const scan = await new AxeBuilder({page}).include("#decision-studio").analyze();
+  expect(scan.violations).toEqual([]);
+});
+
+test("the interview supports all three formats and restores keyboard focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?lang=en");
+  const studio = page.locator("#decision-studio");
+  await studio.getByRole("button",{name:"Product Management"}).click();
   const launch = studio.getByRole("button",{name:"Interview mode"});
   const modal = page.locator("#decision-tour");
   await launch.click();
@@ -43,8 +52,6 @@ test("the existing catalogue hosts four real decision paths and three interview 
   await expect(modal.getByRole("timer")).toHaveCount(0);
   await expect(modal.getByRole("link",{name:/Pinned source/})).toHaveAttribute("href", /\/tree\/[a-f0-9]{40}$/);
   await page.keyboard.press("Escape");
-  const scan = await new AxeBuilder({page}).include("#decision-studio").analyze();
-  expect(scan.violations).toEqual([]);
 });
 
 test("the 3D atlas highlights the same destination that has keyboard focus", async ({page}) => {
