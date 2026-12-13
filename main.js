@@ -96,6 +96,7 @@ function persistURL(key, value) {
   function applyLang(code, persist) {
     currentLang = ["es", "en", "it"].includes(code) ? code : "es";
     const t = pack();
+    $("#recruiter-route")?.setAttribute("href", "./tron/?lang=" + currentLang);
     $("[data-menu-toggle]")?.setAttribute("aria-label", t.menu || "Menu");
     syncAgent();
     const labels = currentLang === "it" ? ["Navigazione principale", "Esplora le esperienze", "Tema scuro", "Tema chiaro", "Chiudi menu", "Demo di assistenza clienti"] : currentLang === "en" ? ["Main navigation", "Experience explorer", "Dark theme", "Light theme", "Close menu", "Customer support agent demo"] : ["Navegación principal", "Explorador de experiencias", "Tema oscuro", "Tema claro", "Cerrar menú", "Demo de agente de soporte"];

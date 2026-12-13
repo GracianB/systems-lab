@@ -185,3 +185,7 @@ Read the [gallery and interview guide](docs/TECH-GALLERY.md), [architecture](doc
 
 <p align="center"><strong>Build with purpose. Design for people. Make it real.</strong></p>
 <p align="center"><a href="https://gracianb.github.io/systems-lab/">Explore Systems Lab</a> · <a href="https://github.com/GracianB">GitHub</a> · <a href="https://www.linkedin.com/in/gracianbaena/">LinkedIn</a></p>
+
+### Recruiter route
+
+Open **Recruiter route · 90s** from the homepage. Pick Customer Success, Data Analytics, Pricing, AI or Automation, compare two decisions and discuss the outcome using pinned public source. The option and timer state live in the current page. See the [TRON evidence and test notes](docs/release/tron/README.md).

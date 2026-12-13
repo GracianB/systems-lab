@@ -52,6 +52,10 @@ if (failures) process.exit(1);
 
 console.log("Gzip surface:", compressed, "/ 64000 bytes");
 if (compressed > 64000) process.exit(1);
+const tronGzip = ["index.html", "tron.css", "tron.js", "scenarios.js"]
+  .reduce((size, name) => size + gzipSync(fs.readFileSync(path.join(ROOT, "tron", name))).length, 0);
+console.log("TRON on-demand gzip:", tronGzip, "/ 7500 bytes");
+if (tronGzip > 7500) process.exit(1);
 let imageBytes = 0;
 for (const name of ['llama','qwen','arcana','arcano']) {
   const bytes = fs.statSync(path.join(ROOT, `assets/aigoritmo/${name}-poster.jpg`)).size;
