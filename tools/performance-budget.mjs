@@ -11,6 +11,7 @@ const BUDGETS = {
   "lab-ring.js": 3350,
   "lab-scenarios.js": 10500,
   "styles.css": 44000,
+  "studio.css": 3200,
   "main.js": 18000,
   "i18n.js": 19000,
   "product-showroom.css": 13500,
@@ -36,7 +37,7 @@ for (const [name, budget] of Object.entries(BUDGETS)) {
   console.log((ok ? "PASS " : "FAIL ") + name + " — " + bytes + " / " + budget + " bytes");
   if (!ok) failures++;
 }
-const aggregateBudget = 201000;
+const aggregateBudget = 206000;
 console.log((total <= aggregateBudget ? "PASS " : "FAIL ") + "first-party surface — " + total + " / " + aggregateBudget + " bytes");
 if (total > aggregateBudget) failures++;
 console.log("RESULT");

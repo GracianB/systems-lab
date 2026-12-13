@@ -75,3 +75,24 @@ test("the mobile atlas explains and opens the numbered routes", async ({page}) =
   await map.getByRole("link").first().click();
   await expect(page).toHaveURL(/#juegos$/);
 });
+
+test("the new navigation connects the three public experiences in each locale", async ({page}) => {
+  for (const [locale, title] of [
+    ["es", "Del software a las personas."],
+    ["en", "From software to people."],
+    ["it", "Dal software alle persone."]
+  ]) {
+    await page.goto("/?lang=" + locale);
+    const section = page.locator("#ecosistema");
+    await expect(section.getByRole("heading", {name: title})).toBeVisible();
+    await expect(section.getByRole("link", {name: /Professional Deck/}))
+      .toHaveAttribute("href", "https://gracianb.github.io/professional-deck/");
+    await expect(section.getByRole("link", {name: /Yoga Instructor/}))
+      .toHaveAttribute("href", "https://gracianb.github.io/yoga-instructor/");
+  }
+  for (const theme of ["dark", "light"]) {
+    await page.locator("[data-set-theme=" + theme + "]").click();
+    const scan = await new AxeBuilder({page}).include("#ecosistema").analyze();
+    expect(scan.violations).toEqual([]);
+  }
+});

@@ -14,12 +14,18 @@
   &nbsp; · &nbsp;
   <a href="https://gracianb.github.io/professional-deck/"><strong>PROFESSIONAL DECK ↗</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/gracianbaena/"><strong>CONNECT ↗</strong></a>
+  <a href="https://gracianb.github.io/yoga-instructor/"><strong>YOGA INSTRUCTOR ↗</strong></a>
 </p>
 
-<p align="center"><sub>7 PRODUCTS & EXPERIENCES &nbsp; / &nbsp; ENGLISH + ESPAÑOL + ITALIANO &nbsp; / &nbsp; PUBLIC, DEMO & PRIVATE WORK</sub></p>
+<p align="center"><a href="https://gracianb.github.io/systems-lab/?lang=en">English</a> · <a href="https://gracianb.github.io/systems-lab/?lang=es">Español</a> · <a href="https://gracianb.github.io/systems-lab/?lang=it">Italiano</a></p>
 
 ---
+
+| If you want to… | Start here |
+| --- | --- |
+| Play or experiment | [Browse the catalogue](https://gracianb.github.io/systems-lab/#products) for games, applied AI, operations and creative tools. |
+| Discuss a trade-off in an interview | [Open the Decision Desk](https://gracianb.github.io/systems-lab/#decision-studio) and choose a role or a guided tour. |
+| Explore the work with people | [Professional Deck](https://gracianb.github.io/professional-deck/) presents case studies in Customer Success and operations. [Yoga Instructor](https://gracianb.github.io/yoga-instructor/) explores teaching, breath and movement. |
 
 ## Ideas that become experiences
 
