@@ -94,10 +94,11 @@ test("the new navigation connects the three public experiences in each locale", 
     await page.keyboard.press("Enter");
     const dialog = page.locator("#decision-tour");
     await dialog.getByRole("button", {name: free}).click();
-    await expect(dialog.getByRole("heading")).toBeFocused();
-    const first = await dialog.getByRole("heading").textContent();
+    const stop = dialog.getByRole("heading", {level: 3});
+    await expect(stop).toBeFocused();
+    const first = await stop.textContent();
     await page.keyboard.press("ArrowRight");
-    await expect(dialog.getByRole("heading")).not.toHaveText(first);
+    await expect(stop).not.toHaveText(first);
     await page.keyboard.press("Escape");
     await expect(launch).toBeFocused();
   }
