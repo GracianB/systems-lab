@@ -1,5 +1,6 @@
 window.LAB_I18N = {
   es: {
+    recruiterRoute: "Ruta para reclutadores · 90 s",
     navCatalogue: "Catálogo",
     navDecisions: "Simuladores",
     navEcosystem: "Ecosistema",
@@ -132,6 +133,7 @@ window.LAB_I18N = {
     foot: "Gracián Baena · Murcia · personas, datos, sistemas"
   },
   en: {
+    recruiterRoute: "Recruiter route · 90s",
     navCatalogue: "Catalogue",
     navDecisions: "Simulators",
     navEcosystem: "Ecosystem",

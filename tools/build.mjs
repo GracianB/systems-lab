@@ -5,6 +5,7 @@ const { html, bundles } = bundlePage(readFileSync('index.html', 'utf8'));
 writeFileSync('dist/index.html', html);
 for (const { file, contents } of bundles) writeFileSync(`dist/${file}`, contents);
 for (const file of ['404.html','boot.js','i18n.js','favicon.svg','og-cover.svg','og-cover.png','robots.txt','sitemap.xml']) cpSync(file, `dist/${file}`);
+cpSync('tron', 'dist/tron', { recursive:true });
 mkdirSync('dist/assets', { recursive:true });
 cpSync('assets/cover-wand.svg', 'dist/assets/cover-wand.svg');
 cpSync('assets/projects', 'dist/assets/projects', { recursive:true });

@@ -1,4 +1,5 @@
 window.LAB_I18N.it = {
+  recruiterRoute: "Percorso di selezione · 90 s",
     navCatalogue: "Catalogo",
     navDecisions: "Simulatori",
     navEcosystem: "Ecosistema",

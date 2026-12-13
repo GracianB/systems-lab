@@ -45,3 +45,6 @@ body:has(#decision-studio[hidden]) a[href="#decision-studio"]{display:none}
   .ecosystem-grid a{transition:none}
   .ecosystem-grid a:hover,.ecosystem-grid a:focus-visible{transform:none}
 }
+
+#recruiter-route{min-height:44px;display:inline-flex;align-items:center;padding:.3rem .7rem;border:1px solid var(--ice);border-radius:5px 13px;color:var(--ink);font-weight:650;font-size:.8rem}
+#recruiter-route:hover{background:var(--ice-dim)}

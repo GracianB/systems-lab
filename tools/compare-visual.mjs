@@ -9,6 +9,7 @@ assert.ok(base && head, "Set VISUAL_BASE_URL and VISUAL_HEAD_URL to two local bu
 await mkdir("visual-results", { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const outcomes = [];
+const recruiterCaptures = [];
 let failure;
 try {
   for (const width of [390, 1440]) {
@@ -83,12 +84,28 @@ try {
       }
     }
   }
+  for (const [width, lang] of [[390,"it"],[1440,"es"]]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    const response = await page.goto(head + "/tron/?lang=" + lang + "&track=pricing");
+    assert.equal(response?.status(), 200);
+    await page.locator("#start").click();
+    await page.locator("#pause").click();
+    await page.locator("#next").click();
+    await page.locator("#actions button").last().click();
+    assert.ok((await page.locator("#result").textContent()).includes("€"));
+    await page.locator("#next").click();
+    const file = `tron-${width}-${lang}.png`;
+    const png = await page.screenshot({path: "visual-results/" + file, fullPage: true, animations: "disabled"});
+    recruiterCaptures.push({file, sha256: createHash("sha256").update(png).digest("hex")});
+    await page.close();
+  }
 } catch (error) {
   failure = error;
 } finally {
   await browser.close();
 }
 await writeFile("visual-results/measurements.json", JSON.stringify(outcomes, null, 2));
+await writeFile("visual-results/tron-captures.json", JSON.stringify(recruiterCaptures, null, 2));
 const cards = outcomes.map(o => '<section class="pair"><h2>' + o.id +
   ' <small>Hero: ' + o.measurements.before.heroHeight + ' → ' + o.measurements.after.heroHeight +
   ' px · full page: ' + o.measurements.before.fullHeight + ' → ' + o.measurements.after.fullHeight +
