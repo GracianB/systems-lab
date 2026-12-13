@@ -94,14 +94,14 @@ function persistURL(key, value) {
   openAgent();
 
   function applyLang(code, persist) {
-    currentLang = code === "en" ? "en" : "es";
+    currentLang = ["es", "en", "it"].includes(code) ? code : "es";
     const t = pack();
     $("[data-menu-toggle]")?.setAttribute("aria-label", t.menu || "Menu");
     syncAgent();
-    const labels = currentLang === "en" ? ["Main navigation", "Experience explorer", "Dark theme", "Light theme", "Close menu", "Customer support agent demo"] : ["Navegación principal", "Explorador de experiencias", "Tema oscuro", "Tema claro", "Cerrar menú", "Demo de agente de soporte"];
+    const labels = currentLang === "it" ? ["Navigazione principale", "Esplora le esperienze", "Tema scuro", "Tema chiaro", "Chiudi menu", "Demo di assistenza clienti"] : currentLang === "en" ? ["Main navigation", "Experience explorer", "Dark theme", "Light theme", "Close menu", "Customer support agent demo"] : ["Navegación principal", "Explorador de experiencias", "Tema oscuro", "Tema claro", "Cerrar menú", "Demo de agente de soporte"];
     [".nav", ".cover-atlas", '[data-set-theme="dark"]', '[data-set-theme="light"]', "[data-drawer-close]"].forEach((selector, i) => $(selector)?.setAttribute("aria-label", labels[i]));
     $(".agent-stage iframe")?.setAttribute("title", labels[5]);
-    const labelsByLanguage = currentLang === "en"
+    const labelsByLanguage = currentLang === "it" ? ["Lingua", "Tema", "Navigazione mobile", "Ecosistema"] : currentLang === "en"
       ? ["Language", "Theme", "Mobile navigation", "Ecosystem"]
       : ["Idioma", "Tema", "Navegación móvil", "Ecosistema"];
     $$(".topbar-actions .seg").forEach((group, index) =>
@@ -164,7 +164,7 @@ function persistURL(key, value) {
 
   try {
     const s = localStorage.getItem(LANG_KEY);
-    if (s === "en" || s === "es") currentLang = s;
+    if (["es", "en", "it"].includes(s)) currentLang = s;
   } catch (e) {}
   try {
     const s = localStorage.getItem(THEME_KEY);
@@ -172,7 +172,7 @@ function persistURL(key, value) {
   } catch (e) {}
 
   const params = new URLSearchParams(location.search);
-  if (params.get("lang") === "en" || params.get("lang") === "es") currentLang = params.get("lang");
+  if (["es", "en", "it"].includes(params.get("lang"))) currentLang = params.get("lang");
   if (params.get("theme") === "light" || params.get("theme") === "dark") theme = params.get("theme");
 
   applyLang(currentLang, false);

@@ -10,10 +10,11 @@
   const status=root.querySelector("[data-product-results]");
   const labels={
     es:{placeholder:"Buscar un producto o tecnología…",search:"Buscar productos",one:"producto",many:"productos",all:"de",empty:"Ningún producto coincide. Prueba otra categoría o búsqueda."},
+    it:{placeholder:"Cerca un prodotto o una tecnologia…",search:"Cerca prodotti",one:"prodotto",many:"prodotti",all:"su",empty:"Nessun prodotto corrisponde. Prova un’altra categoria o ricerca."},
     en:{placeholder:"Search products or technologies…",search:"Search products",one:"product",many:"products",all:"of",empty:"No matching products. Try a different search or category."}
   };
   let filter="all";
-  const language=()=>document.documentElement.getAttribute("data-lang")==="en"?"en":"es";
+  const language=()=>document.documentElement.getAttribute("data-lang") || "es";
   const normalized=text=>String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase();
   function render(){
     const l=language(),t=labels[l],query=normalized(input.value.trim());
