@@ -3,7 +3,7 @@ on:
   # Production validation is owned by the Deploy workflow on pushes to main.
   # This workflow validates PRs without repeating the full browser matrix on main.
   pull_request:
-    branches: [main]
+    branches: [main, codex/systems-lab-extreme]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,0 +1,50 @@
+:root{--lab-violet:#b6a4ff;--deck-tone:#e5c999}
+[data-theme="light"]{--lab-violet:#5c408d;--deck-tone:#786031}
+body:has(#decision-studio[hidden]) a[href="#decision-studio"]{display:none}
+.hero .hero-frame,.product-showroom,.ecosystem{
+  border-radius:8px 32px;
+  background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--lab-violet) 14%,transparent),transparent 54%),
+    radial-gradient(ellipse at 12% 100%,var(--ice-dim),transparent 65%),var(--surface);
+}
+.hero .hero-frame{border-color:var(--line-strong)}
+.cover-atlas .cover-node,.product-showroom .product-tile,.ecosystem-grid a{border-radius:5px 18px}
+.ecosystem{
+  margin-block:clamp(36px,7vw,100px);
+  padding:clamp(20px,4vw,56px);
+  border:1px solid var(--line-strong);
+  scroll-margin-top:100px;
+}
+.ecosystem h2{margin:0;font:500 clamp(2rem,4vw,4.4rem)/1.07 var(--display);letter-spacing:-.04em}
+.ecosystem p{max-width:62ch;color:var(--muted)}
+.ecosystem-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap:12px;
+  margin-top:clamp(16px,3vw,32px);
+}
+.ecosystem-grid a{
+  --route-color:var(--deck-tone);
+  display:grid;
+  align-content:start;
+  gap:.65rem;
+  padding:clamp(16px,3vw,32px);
+  border:1px solid var(--line-strong);
+  border-top-color:var(--route-color);
+  color:var(--ink);
+  text-decoration:none;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--route-color) 12%,var(--surface)),var(--surface) 80%);
+  transition:border-color .2s,transform .2s;
+}
+.ecosystem-grid .ecosystem-yoga{--route-color:var(--sage)}
+.ecosystem-grid a:hover,.ecosystem-grid a:focus-visible{border-color:var(--route-color);transform:translateY(-3px)}
+.ecosystem-grid a:focus-visible{outline:2px solid var(--route-color);outline-offset:3px}
+.ecosystem-grid strong{display:flex;justify-content:space-between;gap:12px;font:500 clamp(1.3rem,2.4vw,2.2rem)/1.15 var(--display)}
+.ecosystem-grid strong span{color:var(--route-color)}
+.ecosystem-grid a>span{color:var(--muted);font-size:.875rem}
+@media(prefers-reduced-motion:reduce){
+  .ecosystem-grid a{transition:none}
+  .ecosystem-grid a:hover,.ecosystem-grid a:focus-visible{transform:none}
+}
+
+#recruiter-route{min-height:44px;display:inline-flex;align-items:center;padding:.3rem .7rem;border:1px solid var(--ice);border-radius:5px 13px;color:var(--ink);font-weight:650;font-size:.8rem}
+#recruiter-route:hover{background:var(--ice-dim)}

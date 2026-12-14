@@ -61,7 +61,8 @@ test("desktop, tablet and mobile storefront keep cards in viewport", async ({ pa
   await page.goto("/?lang=en");
   for(const width of [390,640,768,1024,1440]){
     await page.setViewportSize({ width, height: 900 });
-    await page.locator("#products").scrollIntoViewIfNeeded();
+    await page.locator("#products").evaluate(section => section.scrollIntoView({block:"start",behavior:"instant"}));
+    await expect.poll(() => page.evaluate(() => innerWidth)).toBe(width);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
     expect(overflow,"horizontal overflow at "+width).toBe(false);
     const first=page.locator(".product-tile").first();

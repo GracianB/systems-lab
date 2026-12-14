@@ -139,18 +139,17 @@ test("P30 optional agent iframe loads only after explicit disclosure", async ({ 
   await expect(page.frameLocator("#agente iframe").locator("#disclaimer")).toContainText("fictional");
 });
 
-test("P33 header and mobile menu mirror four experiences without duplicate external links", async ({ page }) => {
+test("header and mobile menu mirror the catalogue, simulators and ecosystem", async ({ page }) => {
   await page.goto("/?lang=es");
-  const internal = ["#juegos", "#vortex-live", "#aigoritmo", "#cs"];
+  const internal = ["#products", "#decision-studio", "#ecosistema"];
   expect(await page.locator(".nav a[href^='#']").evaluateAll(els => els.map(a => a.getAttribute("href")))).toEqual(internal);
   const mobileLinks = await page.locator("#drawer a").evaluateAll(els => els.map(a => a.getAttribute("href")));
-  expect(mobileLinks.slice(0,4)).toEqual(internal);
-  expect(mobileLinks).toHaveLength(5);
+  expect(mobileLinks).toEqual(internal);
+  await expect(page.locator(".cover-links a")).toHaveCount(4);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("[data-menu-toggle]").click();
-  await expect(page.locator("#drawer a[href='#vortex-live']")).toBeVisible();
-  await page.locator("#drawer a[href='#vortex-live']").click();
-  await expect(page).toHaveURL(/#vortex-live$/);
+  await page.locator("#drawer a[href='#ecosistema']").click();
+  await expect(page).toHaveURL(/#ecosistema$/);
   await expect(page.locator("#drawer")).toBeHidden();
 });
 

@@ -40,6 +40,8 @@
   let returnFocus = launch;
   let previousOverflow = '';
   const isEn = () => document.documentElement.lang.toLowerCase().startsWith('en');
+  const isIt = () => document.documentElement.lang === 'it';
+  const italian = ['Gioca · avventura Canvas','Sperimenta · arte WebGL','Scopri · quattro identità di IA','Esamina · assistenza clienti','Prova · simulazione fittizia','Esplora · punteggio a regole','Esplora · dati di esempio','Esamina · codice e architettura','Torna al portfolio'];
   const normalize = v => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
   const reduced = () => {try{return typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches}catch{return true}};
   const isInternal = url => url.startsWith('#');
@@ -54,6 +56,17 @@
     input.setAttribute('aria-label',english?'Search projects':'Buscar proyectos');
     results.setAttribute('aria-label',english?'Projects':'Proyectos');
     hint.textContent=english?'↑ ↓ select · Enter open · Esc close':'↑ ↓ seleccionar · Enter abrir · Esc cerrar';
+    if (isIt()) {
+      launch.querySelector('.lab-command-label').textContent = 'Esplora';
+      launch.setAttribute('aria-label','Esplora i progetti (Ctrl K)');
+      title.textContent = 'Cosa vuoi esplorare?';
+      description.textContent = 'Cerca un progetto, una tecnologia o un’esperienza.';
+      closeButton.setAttribute('aria-label','Chiudi ricerca');
+      input.placeholder = 'Cerca progetti…';
+      input.setAttribute('aria-label','Cerca progetti');
+      results.setAttribute('aria-label','Progetti');
+      hint.textContent = '↑ ↓ seleziona · Invio apri · Esc chiudi';
+    }
     if (!overlay.hidden) render();
   }
   function setActive(index) {
@@ -71,7 +84,7 @@
   }
   function render() {
     const words=normalize(input.value.trim()).split(/\s+/).filter(Boolean);
-    matched=entries.filter(e=>words.every(term=>normalize([e.title,e.es,e.en,e.category,e.words].join(' ')).includes(term)));
+    matched=entries.filter(e=>words.every(term=>normalize([e.title,e.es,e.en,e.category,e.words,italian[entries.indexOf(e)]].join(' ')).includes(term)));
     results.replaceChildren();
     const english=isEn();
     matched.forEach((entry,index)=>{
@@ -91,7 +104,7 @@
       const name=document.createElement('strong');
       name.textContent=entry.title;
       const subtitle=document.createElement('small');
-      subtitle.textContent=english?entry.en:entry.es;
+      subtitle.textContent=english?entry.en:isIt()?italian[entries.indexOf(entry)]:entry.es;
       content.append(name,subtitle);
       const arrow=document.createElement('span');
       arrow.className='lab-command-arrow';
@@ -108,10 +121,10 @@
     if (!matched.length){
       const empty=document.createElement('p');
       empty.className='lab-command-empty';
-      empty.textContent=english?'Nothing found. Try another word.':'Nada por aquí. Prueba otra palabra.';
+      empty.textContent=english?'Nothing found. Try another word.':isIt()?'Nessun risultato. Prova un’altra parola.':'Nada por aquí. Prueba otra palabra.';
       results.append(empty);
     }
-    count.textContent=matched.length+' '+(english?'destinations':'destinos');
+    count.textContent=matched.length+' '+(english?'destinations':isIt()?'destinazioni':'destinos');
     setActive(Math.min(selected,matched.length-1));
   }
   function activate(entry) {

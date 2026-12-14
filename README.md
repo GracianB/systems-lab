@@ -14,18 +14,30 @@
   &nbsp; · &nbsp;
   <a href="https://gracianb.github.io/professional-deck/"><strong>PROFESSIONAL DECK ↗</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/gracianbaena/"><strong>CONNECT ↗</strong></a>
+  <a href="https://gracianb.github.io/yoga-instructor/"><strong>YOGA INSTRUCTOR ↗</strong></a>
 </p>
 
-<p align="center"><sub>7 PRODUCTS & EXPERIENCES &nbsp; / &nbsp; ENGLISH + ESPAÑOL &nbsp; / &nbsp; PUBLIC, DEMO & PRIVATE WORK</sub></p>
+<p align="center"><a href="https://gracianb.github.io/systems-lab/?lang=en">English</a> · <a href="https://gracianb.github.io/systems-lab/?lang=es">Español</a> · <a href="https://gracianb.github.io/systems-lab/?lang=it">Italiano</a></p>
 
 ---
 
+| If you want to… | Start here |
+| --- | --- |
+| Play or experiment | [Browse the catalogue](https://gracianb.github.io/systems-lab/#products) for games, applied AI, operations and creative tools. |
+| Discuss a trade-off in an interview | [Open the Decision Desk](https://gracianb.github.io/systems-lab/#decision-studio) and choose a role or a guided tour. |
+| Explore the work with people | [Professional Deck](https://gracianb.github.io/professional-deck/) presents case studies in Customer Success and operations. [Yoga Instructor](https://gracianb.github.io/yoga-instructor/) explores teaching, breath and movement. |
+
 ## Ideas that become experiences
 
-**Systems Lab is a product showcase, not a repository changelog.** I build at the intersection of software, AI, playful interaction and customer operations. My background in SaaS and Customer Success shaped one rule: a product should be useful, understandable and honest about what it can do.
+Pick a route in the atlas: play OHANA, shape a live field in VØRTICE, explore AIGORITMO or follow a customer operation from a signal to a decision.
 
-Every project has a purpose, an interaction and a clear access level. Some are **playable online**; others use **fictional demonstration data**, need authentication or run only on a local machine. Systems Lab itself is **not an online chat** or hosted AI service.
+### Try the Decision Desk
+
+The Decision Desk pairs each exercise with a product in the existing catalogue. Use fictional data to explore a renewal, decide whether data is ready to publish, size a support automation pilot or scope a playtest. Adjust the inputs and explain the trade-off before opening the original demo or its pinned source. Interview mode offers **90 seconds**, **5 minutes** or a free route.
+
+<p align="center"><img src="./assets/systems-lab-atlas.jpg" alt="The Systems Lab atlas with a projected crystal mesh and four links to existing projects" width="100%"></p>
+
+The atlas is a four-route map built from a projected 3D shell. The four numbered markers match the product links under the crystal. Hovering over a link or focusing it with the keyboard highlights the corresponding part of the crystal. On mobile and with reduced motion enabled, the crystal uses a static view. The four product links also work with JavaScript disabled.
 
 **Start exploring:** [AI universe](#01--aigoritmo--the-ai-universe) · [Playable worlds](#02--03--interactive-worlds) · [Decision systems](#04--05--intelligence--operations) · [Real-world craft](#06--07--support--creator-tools)
 
@@ -141,12 +153,12 @@ I came to software through **international SaaS Customer Success**. Supporting p
 
 **Understand → prototype → implement → test → make the limitations visible.** A good demo should show what is actually implemented, not simply make a claim sound impressive.
 
-The showroom is a lightweight, bilingual **ES/EN static site** with product discovery, accessible navigation, dark/light themes and reduced-motion support. Automated checks run across **Chromium, Firefox and WebKit** and produce visual comparisons. Each larger product has its **own repository and delivery lifecycle**.
+The showroom is a lightweight, trilingual **ES/EN/IT static site** with product discovery, accessible navigation, dark/light themes and reduced-motion support. Automated checks run across **Chromium, Firefox and WebKit** and produce visual comparisons. Each larger product has its **own repository and delivery lifecycle**.
 
 ### What visitors can access
 
 - **Public:** live experiences such as OHANA and VØRTICE.
-- **Sample-data demos:** functioning interfaces, fictional data and simulated operational records, no live customer integrations.
+- **Sample-data demos:** functioning interfaces, fictional demonstration data and simulated operational records, no live customer integrations.
 - **Protected cloud preview:** authenticated entry, with scripted scenarios clearly separated from paid AI.
 - **Private/local:** documented concepts or workflows without a public launch link.
 
@@ -161,9 +173,9 @@ The showroom is a lightweight, bilingual **ES/EN static site** with product disc
 <details>
 <summary><strong>For developers · Architecture, tests and publication</strong></summary>
 
-The public site is static and intentionally does **not** contain the private implementation of AIGORITMO, operational customer data or secrets. Development commands and workflow internals are kept in the technical documentation, not the product storefront.
+The public site is static and is not an online chat. Private AIGORITMO code, customer records and credentials remain outside this distribution. Development commands and workflow internals are kept in the technical documentation, not the product storefront.
 
-Read the [architecture](docs/ARCHITECTURE.md), [quality and security boundaries](docs/QUALITY_AND_BOUNDARIES.md), [release decisions](docs/RELEASES.md) and [GitHub configuration](docs/GITHUB_CONFIGURATION.md). The GitHub Pages deployment and the product demos are independently verified; passing source tests alone is not proof that every external service is online.
+Read the [gallery and interview guide](docs/TECH-GALLERY.md), [architecture](docs/ARCHITECTURE.md), [quality and security boundaries](docs/QUALITY_AND_BOUNDARIES.md), [release decisions](docs/RELEASES.md) and [GitHub configuration](docs/GITHUB_CONFIGURATION.md). The GitHub Pages deployment and the product demos are independently verified; passing source tests alone is not proof that every external service is online.
 
 </details>
 
@@ -173,3 +185,7 @@ Read the [architecture](docs/ARCHITECTURE.md), [quality and security boundaries]
 
 <p align="center"><strong>Build with purpose. Design for people. Make it real.</strong></p>
 <p align="center"><a href="https://gracianb.github.io/systems-lab/">Explore Systems Lab</a> · <a href="https://github.com/GracianB">GitHub</a> · <a href="https://www.linkedin.com/in/gracianbaena/">LinkedIn</a></p>
+
+### Recruiter route
+
+Open **Recruiter route · 90s** from the homepage. Pick Customer Success, Data Analytics, Pricing, AI or Automation, compare two decisions and discuss the outcome using pinned public source. The option and timer state live in the current page. See the [TRON evidence and test notes](docs/release/tron/README.md).

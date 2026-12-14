@@ -9,10 +9,11 @@ assert.ok(base && head, "Set VISUAL_BASE_URL and VISUAL_HEAD_URL to two local bu
 await mkdir("visual-results", { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const outcomes = [];
+const recruiterCaptures = [];
 let failure;
 try {
   for (const width of [390, 1440]) {
-    for (const lang of ["es", "en"]) {
+    for (const lang of ["es", "en", "it"]) {
       for (const theme of ["dark", "light"]) {
         const id = [width, lang, theme].join("-");
         const context = await browser.newContext({
@@ -83,12 +84,28 @@ try {
       }
     }
   }
+  for (const [width, lang] of [[390,"it"],[1440,"es"]]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    const response = await page.goto(head + "/tron/?lang=" + lang + "&track=pricing");
+    assert.equal(response?.status(), 200);
+    await page.locator("#start").click();
+    await page.locator("#pause").click();
+    await page.locator("#next").click();
+    await page.locator("#actions button").last().click();
+    assert.ok((await page.locator("#result").textContent()).includes("€"));
+    await page.locator("#next").click();
+    const file = `tron-${width}-${lang}.png`;
+    const png = await page.screenshot({path: "visual-results/" + file, fullPage: true, animations: "disabled"});
+    recruiterCaptures.push({file, sha256: createHash("sha256").update(png).digest("hex")});
+    await page.close();
+  }
 } catch (error) {
   failure = error;
 } finally {
   await browser.close();
 }
 await writeFile("visual-results/measurements.json", JSON.stringify(outcomes, null, 2));
+await writeFile("visual-results/tron-captures.json", JSON.stringify(recruiterCaptures, null, 2));
 const cards = outcomes.map(o => '<section class="pair"><h2>' + o.id +
   ' <small>Hero: ' + o.measurements.before.heroHeight + ' → ' + o.measurements.after.heroHeight +
   ' px · full page: ' + o.measurements.before.fullHeight + ' → ' + o.measurements.after.fullHeight +
@@ -104,7 +121,7 @@ const expandedAgentCards = outcomes.filter(o => o.agentPair).map(o =>
 ).join("\n");
 const html = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
  '<title>Systems Lab P30 before / after visual review</title><style>body{margin:0;background:#101720;color:#f0f4fa;font:15px/1.5 system-ui;padding:25px}h1{font-size:26px}p{max-width:75ch}h2{margin-top:38px;font-size:18px}small{font-size:12px;color:#b9c4ce}.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}figure{margin:0}figcaption{padding:8px;background:#202b36}img{display:block;width:100%;height:auto;border:1px solid #43505e}@media(max-width:760px){.pair-grid{grid-template-columns:1fr}}</style>' +
- '<h1>Systems Lab · PR design comparison</h1><p>Actual browser captures at fixed viewports, ES/EN and both themes. Images may have different heights because the design intentionally removes sections. Compare side-by-side before approving the PR. Hash differences alone are not pixel-diff percentages.</p>' + cards + expandedAgentCards + '</html>';
+ '<h1>Systems Lab · PR design comparison</h1><p>Actual browser captures at fixed viewports, ES/EN/IT and both themes. Images may have different heights when the layout or content changes. Compare side-by-side before approving the PR. Hash differences alone are not pixel-diff percentages.</p>' + cards + expandedAgentCards + '</html>';
 await writeFile("visual-results/index.html", html);
 console.log("Visual comparison screenshots:", outcomes.length * 2 + outcomes.filter(o => o.agentPair).length * 2, "including expanded agent views");
 if (failure) throw failure;

@@ -12,6 +12,7 @@
   <link rel="canonical" href="https://gracianb.github.io/systems-lab/">
   <link rel="alternate" hreflang="es" href="https://gracianb.github.io/systems-lab/?lang=es">
   <link rel="alternate" hreflang="en" href="https://gracianb.github.io/systems-lab/?lang=en">
+  <link rel="alternate" hreflang="it" href="https://gracianb.github.io/systems-lab/?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://gracianb.github.io/systems-lab/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -31,15 +32,21 @@
   <meta name="twitter:image" content="https://gracianb.github.io/systems-lab/og-cover.png?v=1">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self' https://vortex-gilt-xi.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <link rel="stylesheet" href="./styles.css?v=lab-p38">
+  <link rel="stylesheet" href="./styles.css?v=lab-atlas">
   <link rel="preload" href="./boot.js?v=lab-v5" as="script">
   <script src="./boot.js?v=lab-v5"></script>
-  <script src="./i18n.js?v=lab-p38"></script>
+  <script src="./i18n.js?v=lab-atlas"></script>
+  <script src="./i18n-it.js" defer></script>
   <script src="./main.js?v=lab-p33" defer></script>
-  <script src="./cover-canvas.js?v=lab-p37" defer></script>
+  <script src="./cover-canvas.js?v=lab-atlas" defer></script>
   <link rel="stylesheet" href="./experience-navigator.css">
   <script src="./experience-navigator.js" defer></script>
   <link rel="stylesheet" href="./product-showroom.css?v=product-3">
+  <link rel="stylesheet" href="./lab-gallery.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./lab-ring.js" defer></script>
+  <script src="./lab-scenarios.js" defer></script>
+  <script src="./lab-gallery.js" defer></script>
   <script src="./product-showroom.js?v=product-1" defer></script>
 </head>
 <body>
@@ -52,20 +59,19 @@
       <span class="brand-mark">GB</span>
       <div class="brand-text">
         <b>GRACIÁN BAENA</b>
-        <small data-i18n="brandSub">PLAY · técnica</small>
+        <small data-i18n="brandSub">SYSTEMS LAB</small>
       </div>
     </a>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="#juegos" data-i18n="navGames">OHANA</a>
-      <a href="#vortex-live">Vórtice</a>
-      <a href="#aigoritmo">Aigoritmo</a>
-      <a href="#cs" data-i18n="navCs">Customer Ops</a>
-      <a href="https://gracianb.github.io/GracianB/" data-i18n="navHub">Hub</a>
+      <a href="#products" data-i18n="navCatalogue">Catálogo</a>
+      <a href="#decision-studio" data-i18n="navDecisions">Simuladores</a>
+      <a href="#ecosistema" data-i18n="navEcosystem">Ecosistema</a>
     </nav>
     <div class="topbar-actions">
       <div class="seg" role="group" aria-label="Language selection">
         <button type="button" class="seg-btn" data-set-lang="es" aria-pressed="true">ES</button>
         <button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="seg-btn" data-set-lang="it" aria-pressed="false">IT</button>
       </div>
       <div class="seg" role="group" aria-label="Theme selection">
         <button type="button" class="seg-btn seg-icon" data-set-theme="dark" aria-pressed="true" title="Dark" aria-label="Tema oscuro">
@@ -89,17 +95,20 @@
         <div class="hero-content">
           <p class="eyebrow" data-i18n="eyebrow">SYSTEMS LAB · BUILD / PLAY / PROVE</p>
           <h1 id="lab-title" data-i18n-html="h1">Las ideas,<br><em>en acción.</em></h1>
-          <p class="lead" data-i18n="lead">Un estudio independiente de productos tecnológicos: IA, videojuegos, herramientas creativas y sistemas operativos. Proyectos reales, con enlaces y límites claros.</p>
-          <a class="hero-products-link" href="#products" data-i18n="productsHeroLink">Ver los productos ↓</a>
+          <p class="lead" data-i18n="lead">Un estudio independiente de productos tecnológicos: IA, videojuegos, herramientas creativas y sistemas operativos. Juega, prueba una decisión o examina cómo se construyó cada proyecto.</p>
+          <div class="hero-exhibit-actions"><a class="hero-products-link" href="#products" data-i18n="productsHeroLink">Ver los productos ↓</a><a href="#decision-studio" id="decision-shortcut" hidden></a><a href="./tron/" id="recruiter-route" data-i18n="recruiterRoute">Ruta para reclutadores · 90 s</a></div>
         </div>
-        <nav class="cover-atlas" id="cover-atlas" aria-label="Explorador de experiencias">
+        <nav class="cover-atlas" id="cover-atlas" aria-labelledby="atlas-title" aria-describedby="atlas-guide">
           <canvas id="lab-field" aria-hidden="true"></canvas>
-          <div class="field-caption" aria-hidden="true"><span>GB / SYSTEMS LAB</span><span data-i18n="fieldHint">Cuatro puertas. Una experiencia.</span></div>
-          <div class="cover-links">
-            <a class="cover-node node-play" href="#juegos"><span>01 / OHANA</span><strong data-i18n="coverPlay">Juega.</strong><small data-i18n="coverOhana">Un mundo para explorar</small><b aria-hidden="true">↗</b></a>
-            <a class="cover-node node-field" href="#vortex-live"><span>02 / VÓRTICE</span><strong data-i18n="coverField">Experimenta.</strong><small data-i18n="vxCoverShort">Un campo que responde</small><b aria-hidden="true">↗</b></a>
-            <a class="cover-node node-ai" href="#aigoritmo"><span>03 / AIGORITMO</span><strong data-i18n="coverAI">Descubre.</strong><small data-i18n="aiCoverShort">Cuatro identidades de IA</small><b aria-hidden="true">↗</b></a>
-            <a class="cover-node node-ops" href="#cs"><span>04 / CUSTOMER OPS</span><strong data-i18n="coverOps">Resuelve.</strong><small data-i18n="opsCoverShort">Sistemas para personas</small><b aria-hidden="true">↗</b></a>
+          <div class="field-caption"><span id="atlas-title" data-i18n="fieldHint">Mapa de experiencias</span></div>
+          <div class="cover-controls">
+            <p id="atlas-guide" data-i18n="atlasGuide">Cada punto del cristal corresponde a una de las cuatro rutas.</p>
+            <div class="cover-links">
+              <a class="cover-node node-play" href="#juegos"><span><i aria-hidden="true">01</i>OHANA</span><strong data-i18n="coverPlay">Juega.</strong><small data-i18n="coverOhana">Un mundo para explorar</small><b aria-hidden="true">↗</b></a>
+              <a class="cover-node node-field" href="#vortex-live"><span><i aria-hidden="true">02</i>VØRTICE</span><strong data-i18n="coverField">Experimenta.</strong><small data-i18n="vxCoverShort">Un campo que responde</small><b aria-hidden="true">↗</b></a>
+              <a class="cover-node node-ai" href="#aigoritmo"><span><i aria-hidden="true">03</i>AIGORITMO</span><strong data-i18n="coverAI">Descubre.</strong><small data-i18n="aiCoverShort">Cuatro identidades de IA</small><b aria-hidden="true">↗</b></a>
+              <a class="cover-node node-ops" href="#cs"><span><i aria-hidden="true">04</i>CUSTOMER OPS</span><strong data-i18n="coverOps">Resuelve.</strong><small data-i18n="opsCoverShort">Sistemas para personas</small><b aria-hidden="true">↗</b></a>
+            </div>
           </div>
         </nav>
       </div>
@@ -110,7 +119,7 @@
         <div>
           <p class="eyebrow" data-i18n="productsEyebrow">THE PRODUCT COLLECTION · 2026</p>
           <h2 id="products-title" data-i18n="productsTitle">Tecnología que puedes explorar.</h2>
-          <p class="showroom-lead" data-i18n="productsLead">Videojuegos, inteligencia artificial, sistemas operativos y herramientas creativas. Cada producto enseña lo que hace, cómo probarlo y en qué fase está. Nada de demos disfrazadas de SaaS en producción.</p>
+          <p class="showroom-lead" data-i18n="productsLead">Videojuegos, inteligencia artificial, sistemas operativos y herramientas creativas. Abre una ficha para probar el producto, consultar su código público o conocer su estado de desarrollo.</p>
         </div>
         <div class="showroom-side">
           <span class="showroom-index">GB / PRODUCT STUDIO</span>
@@ -141,7 +150,7 @@
         </article>
         <article class="product-tile" data-product-category="creative" data-product-status="public" data-product-keywords="ohana anime juego rpg game canvas aventura multiplayer personajes evoluciones hoku">
           <div class="product-visual product-visual-ohana"><img src="./assets/projects/ohana-v802.svg" alt="Arte editorial actualizado de OHANA 802 con los doce personajes actuales" width="1200" height="680" loading="lazy" decoding="async"><span class="visual-caption">PLAY / GAME WORLD</span></div>
-          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">02 / GAME ENGINE</span><span class="product-access access-public" data-i18n="productsPublic">EXPERIENCIA PÚBLICA</span></div><h3>PROJECT OHANA</h3><p class="product-tile-description" data-i18n="productsOhanaDesc">Aventura anime en el navegador: personajes que evolucionan, combate en tiempo real y escenarios conectados.</p><div class="product-stack"><span>Canvas</span><span>12 personajes</span><span>60 formas</span></div><a class="product-main-link" href="https://gracianb.github.io/project-ohana/" target="_blank" rel="noopener" data-i18n="productsPlay">Jugar ahora ↗</a><a class="product-gallery-link" href="https://gracianb.github.io/project-ohana/gallery.html" target="_blank" rel="noopener" data-i18n="productsOhanaRoster">Ver los 12 personajes actuales ↗</a></div>
+          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">02 / GAME ENGINE</span><span class="product-access access-public" data-i18n="productsPublic">EXPERIENCIA PÚBLICA</span></div><h3 id="decision-case-product">PROJECT OHANA</h3><p class="product-tile-description" data-i18n="productsOhanaDesc">Aventura anime en el navegador: personajes que evolucionan, combate en tiempo real y escenarios conectados.</p><div class="product-stack"><span>Canvas</span><span>12 personajes</span><span>60 formas</span></div><a class="product-main-link" href="https://gracianb.github.io/project-ohana/" target="_blank" rel="noopener" data-i18n="productsPlay">Jugar ahora ↗</a><a class="product-gallery-link" href="https://gracianb.github.io/project-ohana/gallery.html" target="_blank" rel="noopener" data-i18n="productsOhanaRoster">Ver los 12 personajes actuales ↗</a></div>
         </article>
         <article class="product-tile" data-product-category="creative" data-product-status="public" data-product-keywords="vortice vortex webgl realtime particles generative art audio shader visual">
           <div class="product-visual product-visual-vortex"><img src="./assets/projects/vortex-cover.svg" alt="Visual generativo VØRTICE con trazos y partículas" width="1200" height="630" loading="lazy" decoding="async"><span class="visual-caption">GENERATIVE / REAL TIME</span></div>
@@ -149,15 +158,15 @@
         </article>
         <article class="product-tile" data-product-category="operations" data-product-status="demo" data-product-keywords="customer health intelligence customer success revops health score retention churn rules analytics">
           <div class="product-visual product-visual-health"><img src="./assets/projects/customer-health/healthcare-overview.jpg" alt="Command Center de Customer Health Intelligence con datos ficticios" width="1280" height="800" loading="lazy" decoding="async"><span class="visual-caption">INTELLIGENCE / EXPLAINABILITY</span></div>
-          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">04 / DECISION ENGINE</span><span class="product-access access-demo" data-i18n="productsFiction">DEMO · DATOS FICTICIOS</span></div><h3>Customer Health Intelligence</h3><p class="product-tile-description" data-i18n="productsHealthDesc">Motor de reglas y Command Center: riesgo de abandono, señales de adopción y acciones explicables. Datos de muestra.</p><div class="product-stack"><span>Rules engine</span><span>Customer Success</span><span>n8n</span></div><a class="product-main-link" href="https://gracianb.github.io/customer-health-intelligence/" target="_blank" rel="noopener" data-i18n="productsTryDemo">Probar demo ↗</a></div>
+          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">04 / DECISION ENGINE</span><span class="product-access access-demo" data-i18n="productsFiction">DEMO · DATOS FICTICIOS</span></div><h3 id="decision-case-success">Customer Health Intelligence</h3><p class="product-tile-description" data-i18n="productsHealthDesc">Motor de reglas y Command Center: riesgo de abandono, señales de adopción y acciones explicables. Datos de muestra.</p><div class="product-stack"><span>Rules engine</span><span>Customer Success</span><span>n8n</span></div><a class="product-main-link" href="https://gracianb.github.io/customer-health-intelligence/" target="_blank" rel="noopener" data-i18n="productsTryDemo">Probar demo ↗</a></div>
         </article>
         <article class="product-tile" data-product-category="operations" data-product-status="demo" data-product-keywords="revops studio operations workflow automation csv quality decisions explainable customer success">
           <div class="product-visual product-visual-ops"><img src="./assets/projects/revops-studio-visual.svg" alt="Ilustración conceptual de RevOps Studio: validación de datos ficticios, reglas y decisiones auditables" width="1200" height="675" loading="lazy" decoding="async"><span class="visual-caption">REVOPS / WORKFLOW CONCEPT</span></div>
-          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">05 / BUSINESS SYSTEMS</span><span class="product-access access-demo" data-i18n="productsFiction">DEMO · DATOS FICTICIOS</span></div><h3>RevOps Studio</h3><p class="product-tile-description" data-i18n="productsRevopsDesc">Flujos operativos, importación CSV, control de calidad y decisiones auditables en una simulación con datos de ejemplo.</p><div class="product-stack"><span>JavaScript</span><span>Data quality</span><span>Workflows</span></div><a class="product-main-link" href="https://gracianb.github.io/revops-studio/demo.html" target="_blank" rel="noopener" data-i18n="productsTryDemo">Probar demo ↗</a></div>
+          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">05 / BUSINESS SYSTEMS</span><span class="product-access access-demo" data-i18n="productsFiction">DEMO · DATOS FICTICIOS</span></div><h3 id="decision-case-data">RevOps Studio</h3><p class="product-tile-description" data-i18n="productsRevopsDesc">Flujos operativos, importación CSV, control de calidad y decisiones auditables en una simulación con datos de ejemplo.</p><div class="product-stack"><span>JavaScript</span><span>Data quality</span><span>Workflows</span></div><a class="product-main-link" href="https://gracianb.github.io/revops-studio/demo.html" target="_blank" rel="noopener" data-i18n="productsTryDemo">Probar demo ↗</a></div>
         </article>
         <article class="product-tile" data-product-category="operations" data-product-status="case" data-product-keywords="bodytone support os zendesk customer operations help center support knowledge case study">
           <div class="product-visual product-visual-bodytone"><img src="./assets/projects/bodytone-support-visual.svg" alt="Ilustración conceptual de Bodytone Support OS: búsqueda, artículos y categorías de un Help Center" width="1200" height="675" loading="lazy" decoding="async"><span class="visual-caption">BODYTONE / SUPPORT DESIGN</span></div>
-          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">06 / CUSTOMER OPERATIONS</span><span class="product-access access-case" data-i18n="productsCase">CASO REAL · HELP CENTER</span></div><h3>Bodytone Support OS</h3><p class="product-tile-description" data-i18n="productsBodytoneDesc">Diseño del Help Center y operaciones de soporte sobre Zendesk. Un caso profesional, no una aplicación de IA autónoma.</p><div class="product-stack"><span>Zendesk</span><span>Support Ops</span><span>Knowledge</span></div><a class="product-main-link" href="https://bodytonehelp.zendesk.com/hc/es" target="_blank" rel="noopener" data-i18n="productsViewCase">Ver Help Center ↗</a></div>
+          <div class="product-tile-copy"><div class="product-tile-top"><span class="product-num">06 / CUSTOMER OPERATIONS</span><span class="product-access access-case" data-i18n="productsCase">CASO REAL · HELP CENTER</span></div><h3 id="decision-case-ai">Bodytone Support OS</h3><p class="product-tile-description" data-i18n="productsBodytoneDesc">Diseño del Help Center y operaciones de soporte sobre Zendesk. Un caso profesional, no una aplicación de IA autónoma.</p><div class="product-stack"><span>Zendesk</span><span>Support Ops</span><span>Knowledge</span></div><a class="product-main-link" href="https://bodytonehelp.zendesk.com/hc/es" target="_blank" rel="noopener" data-i18n="productsViewCase">Ver Help Center ↗</a></div>
         </article>
         <article class="product-tile" data-product-category="creative" data-product-status="private" data-product-keywords="cutter studio creator video shorts editor whisper subtitles captions local export creative ai">
           <div class="product-visual product-visual-cutter"><img src="./assets/projects/cutter-studio-visual.svg" alt="Ilustración conceptual de Cutter Studio: editor de vídeo vertical, subtítulos y línea de tiempo" width="1200" height="675" loading="lazy" decoding="async"><span class="visual-caption">CUTTER / CREATOR WORKFLOW</span></div>
@@ -170,6 +179,25 @@
       </div>
       <p class="showroom-results" data-product-results role="status" aria-live="polite"><span data-i18n="productsCount">8 productos y sistemas documentados</span></p>
       <p class="showroom-disclaimer" data-i18n="productsDisclaimer">Las etiquetas diferencian experiencias públicas, demos con datos ficticios, prototipos y proyectos privados. Algunos enlaces protegidos requieren iniciar sesión. Ninguna demo indica acceso a sistemas de clientes reales.</p>
+      <section id="decision-studio" class="decision-studio" hidden aria-labelledby="decision-title">
+        <div class="decision-intro">
+          <div><p class="decision-kicker" id="decision-kicker"></p><h3 id="decision-title"></h3><p id="decision-description"></p></div>
+          <button type="button" id="decision-present" class="decision-button"></button>
+        </div>
+        <div class="decision-lenses" id="decision-lenses"></div>
+        <div class="decision-floor">
+          <div class="decision-optic">
+            <canvas id="decision-ring" width="640" height="360" aria-hidden="true"></canvas>
+            <div class="decision-angle"><label id="decision-angle-label" for="decision-angle"></label><input id="decision-angle" type="range" min="0" max="359" value="0"></div>
+            <div id="decision-reference"></div>
+          </div>
+          <div id="decision-model"></div>
+        </div>
+        <dialog id="decision-tour" aria-labelledby="decision-tour-title">
+          <form method="dialog"><button class="decision-button" id="decision-close"></button></form>
+          <div id="decision-tour-body"></div>
+        </dialog>
+      </section>
     </section>
 
     <section class="play" id="juegos">
@@ -327,17 +355,31 @@
       <p class="hint"><a href="./bodytone-chatbot/frontend/" data-i18n="botCta">Pantalla completa →</a></p>
     </details>
 
+
+    <section class="ecosystem" id="ecosistema" aria-labelledby="ecosystem-title">
+      <h2 id="ecosystem-title" data-i18n="ecosystemTitle">Del software a las personas.</h2>
+      <p data-i18n="ecosystemLead">Explora los casos profesionales y la práctica docente de Gracián Baena.</p>
+      <div class="ecosystem-grid">
+        <a class="ecosystem-deck" href="https://gracianb.github.io/professional-deck/">
+          <strong>Professional Deck <span aria-hidden="true">↗</span></strong>
+          <span data-i18n="ecosystemDeck">Casos de Customer Success, operaciones, datos y automatización.</span>
+        </a>
+        <a class="ecosystem-yoga" href="https://gracianb.github.io/yoga-instructor/">
+          <strong>Yoga Instructor <span aria-hidden="true">↗</span></strong>
+          <span data-i18n="ecosystemYoga">Portfolio docente y prácticas guiadas de respiración y movimiento.</span>
+        </a>
+      </div>
+    </section>
+
   </main>
 
   <footer class="foot">
     <div class="foot-inner">
       <span data-i18n="foot">Gracián Baena · Murcia · personas, datos, sistemas</span>
       <nav class="foot-links" aria-label="Ecosystem">
-        <a href="https://gracianb.github.io/GracianB/">hub</a>
-        <a href="https://gracianb.github.io/professional-deck/">deck</a>
-        <a href="https://gracianb.github.io/yoga-instructor/">yoga</a>
-        <a href="https://www.linkedin.com/in/gracianbaena">linkedin</a>
-        <a href="https://calendar.app.google/n99psBFktwYyoAWi9">agenda</a>
+        <a href="https://gracianb.github.io/GracianB/">Hub</a>
+        <a href="https://www.linkedin.com/in/gracianbaena">LinkedIn</a>
+        <a href="https://calendar.app.google/n99psBFktwYyoAWi9" data-i18n="footSchedule">Agenda</a>
       </nav>
     </div>
   </footer>
@@ -348,11 +390,9 @@
         <span class="drawer-kicker" id="drawer-title" data-i18n="drawerTitle">LAB / NAV</span>
         <button type="button" class="drawer-close" data-drawer-close aria-label="Cerrar menú" data-i18n="drawerClose">Cerrar</button>
       </div>
-      <a href="#juegos" data-i18n="navGames">OHANA</a>
-      <a href="#vortex-live">Vórtice</a>
-      <a href="#aigoritmo">Aigoritmo</a>
-      <a href="#cs" data-i18n="navCs">Customer Ops</a>
-      <a href="https://gracianb.github.io/GracianB/" data-i18n="navHub">Hub</a>
+      <a href="#products" data-i18n="navCatalogue">Catálogo</a>
+      <a href="#decision-studio" data-i18n="navDecisions">Simuladores</a>
+      <a href="#ecosistema" data-i18n="navEcosystem">Ecosistema</a>
     </div>
   </div>
 

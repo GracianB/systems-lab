@@ -1,18 +1,25 @@
 import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
+import { bundlePage } from "./page-bundles.mjs";
 
 const ROOT = process.cwd();
 const BUDGETS = {
   "index.html": 40000,
+  "i18n-it.js": 8500,
+  "lab-gallery.css": 6800,
+  "lab-gallery.js": 13500,
+  "lab-ring.js": 3350,
+  "lab-scenarios.js": 10500,
   "styles.css": 44000,
+  "studio.css": 3200,
   "main.js": 18000,
   "i18n.js": 19000,
   "product-showroom.css": 13500,
   "product-showroom.js": 3500,
   "boot.js": 1000,
-  "cover-canvas.js": 6000,
-  "experience-navigator.js": 12500,
+  "cover-canvas.js": 7400,
+  "experience-navigator.js": 14500,
   "experience-navigator.css": 6500,
   "bodytone-chatbot/frontend/index.html": 3000,
   "bodytone-chatbot/frontend/demo.js": 10000,
@@ -20,26 +27,35 @@ const BUDGETS = {
 };
 
 let total = 0;
-let compressed = 0;
+const page = bundlePage(fs.readFileSync("index.html", "utf8"));
+const bundledSources = new Set(page.bundles.flatMap(bundle => bundle.sources));
+let compressed = gzipSync(page.html).length
+  + page.bundles.reduce((size, bundle) => size + gzipSync(bundle.contents).length, 0);
 let failures = 0;
 console.log("SYSTEMS LAB — PERFORMANCE BUDGET");
 for (const [name, budget] of Object.entries(BUDGETS)) {
   const bytes = fs.statSync(path.join(ROOT, name)).size;
   total += bytes;
-  compressed += gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
+  if (name !== "index.html" && !bundledSources.has(name)) {
+    compressed += gzipSync(fs.readFileSync(path.join(ROOT, name))).length;
+  }
   const ok = bytes <= budget;
   console.log((ok ? "PASS " : "FAIL ") + name + " — " + bytes + " / " + budget + " bytes");
   if (!ok) failures++;
 }
-const aggregateBudget = 180000;
+const aggregateBudget = 206000;
 console.log((total <= aggregateBudget ? "PASS " : "FAIL ") + "first-party surface — " + total + " / " + aggregateBudget + " bytes");
 if (total > aggregateBudget) failures++;
 console.log("RESULT");
 console.log("FAIL:", failures);
 if (failures) process.exit(1);
 
-console.log("Gzip surface:", compressed, "/ 56000 bytes");
-if (compressed > 56000) process.exit(1);
+console.log("Gzip surface:", compressed, "/ 64000 bytes");
+if (compressed > 64000) process.exit(1);
+const tronGzip = ["index.html", "tron.css", "tron.js", "scenarios.js"]
+  .reduce((size, name) => size + gzipSync(fs.readFileSync(path.join(ROOT, "tron", name))).length, 0);
+console.log("TRON on-demand gzip:", tronGzip, "/ 7500 bytes");
+if (tronGzip > 7500) process.exit(1);
 let imageBytes = 0;
 for (const name of ['llama','qwen','arcana','arcano']) {
   const bytes = fs.statSync(path.join(ROOT, `assets/aigoritmo/${name}-poster.jpg`)).size;
@@ -56,3 +72,7 @@ for (const name of ['ohana-v802.svg','vortex-cover.svg','vortex-cover-light.svg'
 }
 console.log('Lazy project previews:', projectBytes, '/ 190000 bytes');
 if (projectBytes > 190000) process.exit(1);
+
+const crystal = fs.statSync(path.join(ROOT, "assets/projects/crystal-ring.webp")).size;
+console.log("Crystal cover:", crystal, "/ 110000 bytes");
+if (crystal > 110000) process.exit(1);
