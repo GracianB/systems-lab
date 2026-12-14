@@ -13,6 +13,7 @@ mkdirSync('dist/assets/aigoritmo', { recursive:true });
 for (const file of ['llama-poster.jpg','qwen-poster.jpg','arcana-poster.jpg','arcano-poster.jpg']) cpSync(`assets/aigoritmo/${file}`, `dist/assets/aigoritmo/${file}`);
 mkdirSync('dist/bodytone-chatbot/frontend', { recursive:true });
 for (const file of ['index.html','demo.js','demo.css']) cpSync(`bodytone-chatbot/frontend/${file}`, `dist/bodytone-chatbot/frontend/${file}`);
+cpSync('demos/nexus-demo-experience', 'dist/demos/nexus-demo-experience', { recursive:true });
 writeFileSync('dist/.nojekyll','');
 // Fail the build, rather than publishing a page with missing first-party assets.
 const refs = [...html.matchAll(/<(?:a|link|script|img|iframe)\b[^>]*?\s(?:href|src|data-src)="([^"]+)"/g)].map(m=>m[1]);

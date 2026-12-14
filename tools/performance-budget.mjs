@@ -5,7 +5,7 @@ import { bundlePage } from "./page-bundles.mjs";
 
 const ROOT = process.cwd();
 const BUDGETS = {
-  "index.html": 40000,
+  "index.html": 41000,  // +1 KB: Nexus Demo tile (PR #58)
   "i18n-it.js": 8500,
   "lab-gallery.css": 6800,
   "lab-gallery.js": 13500,
@@ -43,7 +43,7 @@ for (const [name, budget] of Object.entries(BUDGETS)) {
   console.log((ok ? "PASS " : "FAIL ") + name + " — " + bytes + " / " + budget + " bytes");
   if (!ok) failures++;
 }
-const aggregateBudget = 206000;
+const aggregateBudget = 208000; // +2 KB: Nexus Demo tile + i18n (PR #58)
 console.log((total <= aggregateBudget ? "PASS " : "FAIL ") + "first-party surface — " + total + " / " + aggregateBudget + " bytes");
 if (total > aggregateBudget) failures++;
 console.log("RESULT");

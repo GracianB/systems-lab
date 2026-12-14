@@ -7,7 +7,7 @@ test("the existing catalogue hosts four real decision paths", async ({ page }) =
   const studio = page.locator("#decision-studio");
   await expect(page.locator("html")).toHaveAttribute("lang","it");
   await expect(studio.getByRole("heading",{name:"Il tavolo delle decisioni"})).toBeVisible();
-  await expect(page.locator(".product-tile")).toHaveCount(7);
+  await expect(page.locator(".product-tile")).toHaveCount(8);
   await expect(page.locator("[data-product-search]")).toHaveAttribute("placeholder", /Cerca/);
   const rotate = studio.getByRole("slider",{name:"Angolo dell’anello"});
   await rotate.fill("95");

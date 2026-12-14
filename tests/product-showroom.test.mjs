@@ -8,8 +8,8 @@ const js=readFileSync("product-showroom.js","utf8");
 const css=readFileSync("product-showroom.css","utf8");
 const locale=readFileSync("i18n.js","utf8");
 
-test("product showroom ships seven distinct product cards",()=>{
-  assert.equal((html.match(/<article class="product-tile/g)||[]).length,7);
+test("product showroom ships eight distinct product cards",()=>{
+  assert.equal((html.match(/<article class="product-tile/g)||[]).length,8);
   for(const id of ["products","juegos","vortex-live","aigoritmo","cs"]) assert.ok(html.includes('id="'+id+'"'),id);
   for(const status of ["protected","public","demo","case","private"]) assert.ok(html.includes('data-product-status="'+status+'"'),status);
 });

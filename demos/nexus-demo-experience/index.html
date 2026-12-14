@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es" data-theme="cinematic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS Demo Experience — lo que hacemos, en vivo</title>
+<meta name="description" content="Cinco demostraciones interactivas de capacidad tecnológica y comercial sobre datos sintéticos. Sin envíos, sin backend.">
+<link rel="stylesheet" href="tokens.generated.css">
+<link rel="stylesheet" href="nexus-design.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!--ICON_SPRITE_START-->
+  <!-- Original geometric emblems drawn for this design system. No third-party character art. -->
+  <symbol id="agent-nexus" viewBox="0 0 64 64">
+    <path d="M32 6 56 32 32 58 8 32Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="32" r="7" fill="currentColor"/>
+  </symbol>
+  <symbol id="agent-jarvis" viewBox="0 0 64 64">
+    <path d="M32 6 54 19v26L32 58 10 45V19Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="32" r="3" fill="currentColor"/>
+    <path d="M32 6v10M54 19l-9 5M54 45l-9-5M32 58V48M10 45l9-5M10 19l9 5" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-batman" viewBox="0 0 64 64">
+    <path d="M32 5 54 13v20c0 14-9 22-22 26C19 55 10 47 10 33V13Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="30" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="30" r="3.5" fill="currentColor"/>
+    <path d="M14 20h8M42 20h8" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-muse" viewBox="0 0 64 64">
+    <path d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="32" r="4" fill="currentColor"/>
+  </symbol>
+  <symbol id="agent-pepinillos" viewBox="0 0 64 64">
+    <path d="M14 44a20 20 0 0 1 36-12" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M50 20a20 20 0 0 1-36 12" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M50 24v10H40M14 40v-10h10" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M32 44c0-10 4-16 12-18 0 10-4 16-12 18Z" fill="currentColor" opacity=".85"/>
+    <path d="M32 44c0-8-3-13-9-15 0 8 3 13 9 15Z" fill="currentColor" opacity=".45"/>
+  </symbol>
+  <symbol id="agent-mushu" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="6" fill="currentColor"/>
+    <path d="M20 20a17 17 0 0 0 0 24M44 20a17 17 0 0 1 0 24M13 13a27 27 0 0 0 0 38M51 13a27 27 0 0 1 0 38" fill="none" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-naruto" viewBox="0 0 64 64">
+    <path d="M32 10a22 22 0 1 1-15 37" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M32 18a14 14 0 1 0 10 24" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M32 26a6 6 0 1 1 5 9" fill="none" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-bob-esponja" viewBox="0 0 64 64">
+    <rect x="12" y="12" width="40" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="40" cy="20" r="2.4" fill="currentColor" opacity=".7"/>
+    <circle cx="42" cy="38" r="3" fill="currentColor" opacity=".7"/><circle cx="22" cy="42" r="2.4" fill="currentColor"/>
+    <circle cx="42" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M49 49 58 58" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-ratatouille" viewBox="0 0 64 64">
+    <path d="M20 34a9 9 0 0 1 2-17 12 12 0 0 1 20 0 9 9 0 0 1 2 17Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M18 38h28v16H18Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M18 44h28" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-mandala" viewBox="0 0 64 64">
+    <path d="M32 10c5 7 5 14 0 20-5-6-5-13 0-20Z" fill="currentColor" opacity=".9"/>
+    <path d="M32 54c-5-7-5-14 0-20 5 6 5 13 0 20Z" fill="currentColor" opacity=".55"/>
+    <path d="M10 32c7-5 14-5 20 0-6 5-13 5-20 0Z" fill="currentColor" opacity=".75"/>
+    <path d="M54 32c-7 5-14 5-20 0 6-5 13-5 20 0Z" fill="currentColor" opacity=".75"/>
+    <circle cx="32" cy="32" r="4" fill="none" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-stitch" viewBox="0 0 64 64">
+    <path d="M18 24h10v-6h8v6h10v10h6v8h-6v12H28V42H18v-8H12v-6h6Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M22 36h20" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/>
+  </symbol>
+  <symbol id="agent-wall-e" viewBox="0 0 64 64">
+    <rect x="14" y="14" width="36" height="22" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="25" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="39" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M32 36v8M24 52h16M28 44h8l3 8H25Z" fill="none" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="agent-eve" viewBox="0 0 64 64">
+    <path d="M32 6c12 10 18 20 18 30a18 16 0 1 1-36 0c0-10 6-20 18-30Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M32 26c6-2 10 1 11 7-6 1-10-2-11-7Z" fill="currentColor" opacity=".8"/>
+  </symbol>
+  <symbol id="agent-zencillillo" viewBox="0 0 64 64">
+    <path d="M32 4l5 23 23 5-23 5-5 23-5-23-23-5 23-5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="32" cy="32" r="4" fill="currentColor"/>
+  </symbol>
+<!--ICON_SPRITE_END--></svg>
+
+<header class="nx-topbar app-bar">
+  <div class="brand">
+    <span class="nx-avatar nx-avatar--lg" style="--agent: var(--accent-2)"><svg aria-hidden="true"><use href="#agent-nexus"/></svg></span>
+    <div>
+      <h1 data-i18n="brand">NEXUS Demo Experience</h1>
+      <p class="muted" data-i18n="tagline">No lo contamos: lo experimentas. Datos sintéticos, decisiones reales.</p>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="theme-switch" role="group" aria-label="Tema">
+      <button type="button" class="nx-button nx-button--small" data-set-theme="light" data-i18n="theme_light">Claro</button>
+      <button type="button" class="nx-button nx-button--small" data-set-theme="dark" data-i18n="theme_dark">Oscuro</button>
+      <button type="button" class="nx-button nx-button--small" data-set-theme="cinematic" data-i18n="theme_cine">Cine</button>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Idioma / Language / Lingua">
+      <button type="button" class="nx-button nx-button--small lang-btn" data-set-lang="es">ES</button>
+      <button type="button" class="nx-button nx-button--small lang-btn" data-set-lang="en">EN</button>
+      <button type="button" class="nx-button nx-button--small lang-btn" data-set-lang="it">IT</button>
+    </div>
+  </div>
+</header>
+
+<div class="tour-bar nx-card" role="region" aria-label="Modo presentación">
+  <div>
+    <strong data-i18n="tour_title">Recorrido guiado</strong>
+    <p class="muted" id="tour-caption" data-i18n="tour_idle">Elige duración: el recorrido avanza solo por las cinco experiencias.</p>
+  </div>
+  <div class="row">
+    <button type="button" class="nx-button nx-button--small" data-tour="180">3 min</button>
+    <button type="button" class="nx-button nx-button--small" data-tour="300">5 min</button>
+    <button type="button" class="nx-button nx-button--small" data-tour="600">10 min</button>
+    <button type="button" class="nx-button nx-button--small nx-button--ghost" id="tour-stop" data-i18n="tour_stop">Detener</button>
+    <button type="button" class="nx-button nx-button--small" id="present-toggle" aria-pressed="false" data-i18n="present">Modo presentación</button>
+  </div>
+  <div class="nx-meter" aria-hidden="true"><span id="tour-progress" style="width:0%"></span></div>
+</div>
+
+<nav class="nx-nav" aria-label="Experiencias" id="exp-tabs" role="tablist">
+  <button type="button" class="nx-button nx-button--small" role="tab" aria-selected="true" data-exp="cs" aria-controls="exp-cs" data-i18n="tab_cs">Customer Success</button>
+  <button type="button" class="nx-button nx-button--small" role="tab" aria-selected="false" data-exp="pricing" aria-controls="exp-pricing" data-i18n="tab_pricing">Pricing</button>
+  <button type="button" class="nx-button nx-button--small" role="tab" aria-selected="false" data-exp="bi" aria-controls="exp-bi" data-i18n="tab_bi">Business Intelligence</button>
+  <button type="button" class="nx-button nx-button--small" role="tab" aria-selected="false" data-exp="auto" aria-controls="exp-auto" data-i18n="tab_auto">AI Automation</button>
+  <button type="button" class="nx-button nx-button--small" role="tab" aria-selected="false" data-exp="exec" aria-controls="exp-exec" data-i18n="tab_exec">Executive Intelligence</button>
+</nav>
+
+<main id="main" class="nx-shell">
+  <!-- CUSTOMER SUCCESS -->
+  <section class="experience" role="tabpanel" id="exp-cs" aria-labelledby="cs-h">
+    <h2 id="cs-h" data-i18n="cs_title">Customer Success: cartera en riesgo</h2>
+    <p class="muted" data-i18n="cs_intro">Ajusta el umbral de riesgo, la capacidad del equipo y la eficacia supuesta. Las cuentas en rojo son las que cruzan el umbral.</p>
+    <div class="exp-grid">
+      <article class="nx-card stack">
+        <label class="nx-field"><span data-i18n="cs_threshold">Umbral de riesgo</span> <output id="cs-threshold-out">55</output>
+          <input id="cs-threshold" class="nx-input" type="range" min="30" max="90" value="55"></label>
+        <label class="nx-field"><span data-i18n="cs_capacity">Cuentas que el equipo puede trabajar</span> <output id="cs-capacity-out">3</output>
+          <input id="cs-capacity" class="nx-input" type="range" min="0" max="6" value="3"></label>
+        <label class="nx-field"><span data-i18n="cs_efficacy">Eficacia supuesta de la intervención (%)</span> <output id="cs-efficacy-out">45</output>
+          <input id="cs-efficacy" class="nx-input" type="range" min="0" max="90" value="45"></label>
+        <div class="nx-alert nx-alert--warn"><span data-i18n="cs_assumption">La eficacia es un supuesto de simulación elegido por ti, no un resultado medido.</span></div>
+      </article>
+      <div class="stack">
+        <div class="nx-grid">
+          <article class="nx-card nx-kpi"><span class="kpi-value" id="cs-arr-risk">—</span><span class="kpi-label" data-i18n="cs_arr">ARR en riesgo</span></article>
+          <article class="nx-card nx-kpi"><span class="kpi-value" id="cs-saved">—</span><span class="kpi-label" data-i18n="cs_saved">ARR recuperable proyectado</span></article>
+          <article class="nx-card nx-kpi"><span class="kpi-value" id="cs-count">—</span><span class="kpi-label" data-i18n="cs_count">cuentas en riesgo</span></article>
+        </div>
+        <div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Cuenta</th><th>ARR €</th><th>Salud</th><th>Riesgo</th><th>Acción</th></tr></thead><tbody id="cs-rows"></tbody></table></div>
+        <button type="button" class="nx-button" data-download="cs" data-i18n="download_report">Descargar informe</button>
+      </div>
+    </div>
+    <p class="related"><strong data-i18n="related">Relacionado:</strong> <span data-related="cs"></span></p>
+  </section>
+
+  <!-- PRICING -->
+  <section class="experience" role="tabpanel" id="exp-pricing" aria-labelledby="pricing-h" hidden>
+    <h2 id="pricing-h" data-i18n="pricing_title">Pricing Intelligence: simula antes de tocar precios</h2>
+    <p class="muted" data-i18n="pricing_intro">Mueve el cambio de precio, la elasticidad y el movimiento de la competencia. La recomendación busca máximo margen sin hundir la demanda.</p>
+    <div class="exp-grid">
+      <article class="nx-card stack">
+        <label class="nx-field"><span data-i18n="pricing_delta">Cambio de precio (%)</span> <output id="pricing-delta-out">0</output>
+          <input id="pricing-delta" class="nx-input" type="range" min="-20" max="30" value="0"></label>
+        <label class="nx-field"><span data-i18n="pricing_elasticity">Elasticidad de la demanda</span> <output id="pricing-elast-out">1.2</output>
+          <input id="pricing-elast" class="nx-input" type="range" min="0.4" max="2.5" step="0.1" value="1.2"></label>
+        <label class="nx-field"><span data-i18n="pricing_competitor">La competencia baja precios (%)</span> <output id="pricing-comp-out">0</output>
+          <input id="pricing-comp" class="nx-input" type="range" min="0" max="30" value="0"></label>
+        <div id="pricing-reco" class="nx-alert" aria-live="polite"></div>
+      </article>
+      <div class="stack">
+        <div id="pricing-cards" class="nx-grid"></div>
+        <button type="button" class="nx-button" data-download="pricing" data-i18n="download_report">Descargar informe</button>
+      </div>
+    </div>
+    <p class="related"><strong data-i18n="related">Relacionado:</strong> <span data-related="pricing"></span></p>
+  </section>
+
+  <!-- BI -->
+  <section class="experience" role="tabpanel" id="exp-bi" aria-labelledby="bi-h" hidden>
+    <h2 id="bi-h" data-i18n="bi_title">Business Intelligence: decisiones con números delante</h2>
+    <p class="muted" data-i18n="bi_intro">Doce meses sintéticos de MRR, churn y crecimiento. Ajusta tres palancas y observa la trayectoria proyectada (recurrencia lineal ilustrativa).</p>
+    <div class="exp-grid">
+      <article class="nx-card stack">
+        <label class="nx-field"><span data-i18n="bi_churn">Mejora del churn (%)</span> <output id="bi-churn-out">0</output>
+          <input id="bi-churn" class="nx-input" type="range" min="0" max="60" value="0"></label>
+        <label class="nx-field"><span data-i18n="bi_acq">Crecimiento de adquisición (%)</span> <output id="bi-acq-out">0</output>
+          <input id="bi-acq" class="nx-input" type="range" min="-20" max="80" value="0"></label>
+        <label class="nx-field"><span data-i18n="bi_price">Subida de precios (%)</span> <output id="bi-price-out">0</output>
+          <input id="bi-price" class="nx-input" type="range" min="0" max="20" value="0"></label>
+      </article>
+      <div class="stack">
+        <div class="nx-grid">
+          <article class="nx-card nx-kpi"><span class="kpi-value" id="bi-mrr">—</span><span class="kpi-label" data-i18n="bi_mrr6">MRR proyectado (mes 6)</span></article>
+          <article class="nx-card nx-kpi"><span class="kpi-value" id="bi-cum">—</span><span class="kpi-label" data-i18n="bi_cum">Ingresos acumulados 6 meses</span></article>
+          <article class="nx-card nx-kpi"><span class="kpi-value" id="bi-rate">—</span><span class="kpi-label" data-i18n="bi_rate">Crecimiento mensual neto</span></article>
+        </div>
+        <svg id="bi-chart" viewBox="0 0 640 220" role="img" aria-label="Gráfico de trayectoria MRR" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg)"></svg>
+        <button type="button" class="nx-button" data-download="bi" data-i18n="download_report">Descargar informe</button>
+      </div>
+    </div>
+    <p class="related"><strong data-i18n="related">Relacionado:</strong> <span data-related="bi"></span></p>
+  </section>
+
+  <!-- AUTOMATION -->
+  <section class="experience" role="tabpanel" id="exp-auto" aria-labelledby="auto-h" hidden>
+    <h2 id="auto-h" data-i18n="auto_title">AI Automation: manual, determinista o asistido</h2>
+    <p class="muted" data-i18n="auto_intro">Compara modos con tus propios números: volumen, coste por hora. La IA solo compite si gana después de contar la revisión humana.</p>
+    <div class="exp-grid">
+      <article class="nx-card stack">
+        <label class="nx-field"><span data-i18n="auto_volume">Volumen (×)</span> <output id="auto-vol-out">1.0</output>
+          <input id="auto-vol" class="nx-input" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+        <label class="nx-field"><span data-i18n="auto_cost">Coste por hora (€)</span> <output id="auto-cost-out">28</output>
+          <input id="auto-cost" class="nx-input" type="range" min="12" max="70" value="28"></label>
+        <div class="nx-alert"><span data-i18n="auto_note">Los minutos y tasas de tacto son supuestos de simulación editables en los datos.</span></div>
+      </article>
+      <div class="stack">
+        <div id="auto-cards" class="nx-grid"></div>
+        <button type="button" class="nx-button" data-download="auto" data-i18n="download_report">Descargar informe</button>
+      </div>
+    </div>
+    <p class="related"><strong data-i18n="related">Relacionado:</strong> <span data-related="auto"></span></p>
+  </section>
+
+  <!-- EXECUTIVE -->
+  <section class="experience" role="tabpanel" id="exp-exec" aria-labelledby="exec-h" hidden>
+    <h2 id="exec-h" data-i18n="exec_title">Executive Intelligence: qué presentar y a quién</h2>
+    <p class="muted" data-i18n="exec_intro">Oportunidades sintéticas con el encaje calculado por WALL STREET y el proyecto de portfolio que conviene enseñar en cada caso.</p>
+    <div id="exec-list" class="nx-grid"></div>
+    <article class="nx-card" style="margin-top:1rem">
+      <h3 data-i18n="exec_next">Plantillas descargables</h3>
+      <p class="muted" data-i18n="exec_next_text">Cada tarjeta genera su informe de una página (Markdown) con señales, hipótesis etiquetadas y próximos pasos. Sin precios inventados.</p>
+      <button type="button" class="nx-button" id="exec-download" data-i18n="exec_download">Descargar informe ejecutivo</button>
+    </article>
+    <p class="related"><strong data-i18n="related">Relacionado:</strong> <span data-related="exec"></span></p>
+  </section>
+</main>
+
+<footer class="footer"><p data-i18n="footer">Experiencia de demostración sobre datos sintéticos. Sin clientes reales, sin resultados afirmados y sin envíos: lo que se prueba aquí es el método.</p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
