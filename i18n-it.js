@@ -14,7 +14,7 @@ window.LAB_I18N.it = {
   productsTitle:"Tecnologia da esplorare.",
   productsLead:"Videogiochi, IA applicata, sistemi operativi e strumenti creativi. Ogni prodotto mostra cosa fa, come provarlo e a che punto è.",
   productsSide:"Dai prototipi funzionanti alle esperienze pubbliche. Progettazione, codice e decisioni da esaminare.",
-  productsAll:"Tutti · 07",
+  productsAll:"Tutti",
   productsAI:"IA e agenti",
   productsCreative:"Esperienze",
   productsOperations:"Operazioni",

@@ -23,3 +23,4 @@ body.present main.nx-shell { max-width: 1400px; }
   .experience { animation: nx-fadein var(--motion-slow) var(--motion-easing); }
 }
 @keyframes nx-fadein { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.why-line { border-left: 3px solid var(--accent-2, #8fd0ff); padding-left: .6rem; }
