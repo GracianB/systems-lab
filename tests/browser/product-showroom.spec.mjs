@@ -1,15 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test("product-first storefront contains seven honest, accessible cards", async ({ page }) => {
+test("product-first storefront contains eight honest, accessible cards", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/?lang=es");
   const gallery = page.locator("#products");
   const cards = gallery.locator(".product-tile");
   await expect(gallery).toBeVisible();
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(8);
   await expect(gallery.getByRole("heading", { level: 2 })).toHaveText("Tecnología que puedes explorar.");
-  await expect(gallery.locator("[data-product-results]")).toContainText("7 productos");
+  await expect(gallery.locator("[data-product-results]")).toContainText("8 productos");
   await expect(gallery.locator("[data-product-status=protected]")).toHaveCount(1);
   await expect(gallery.locator("[data-product-status=private]")).toHaveCount(1);
   await expect(gallery.locator("[data-product-status=demo]")).toHaveCount(2);
@@ -31,7 +31,7 @@ test("search, category filters, empty state and clear all work without reloading
   await page.locator("[data-product-filter=operations]").click();
   await expect(page.locator("#products .product-tile:visible")).toHaveCount(3);
   await page.locator("[data-product-filter=all]").click();
-  await expect(page.locator("#products .product-tile:visible")).toHaveCount(7);
+  await expect(page.locator("#products .product-tile:visible")).toHaveCount(8);
   const search = page.locator("[data-product-search]");
   await search.fill("WebGL");
   await expect(page.locator("#products .product-tile:visible")).toHaveCount(1);
@@ -41,7 +41,7 @@ test("search, category filters, empty state and clear all work without reloading
   await expect(page.locator("[data-product-results]")).toContainText("Ningún producto coincide");
   await search.press("Escape");
   await expect(search).toHaveValue("");
-  await expect(page.locator("#products .product-tile:visible")).toHaveCount(7);
+  await expect(page.locator("#products .product-tile:visible")).toHaveCount(8);
 });
 
 test("ES / EN translation changes the storefront and keeps filter selection", async ({ page }) => {
@@ -78,8 +78,8 @@ test("no JavaScript still leaves full product catalogue and real links", async (
   const context=await browser.newContext({javaScriptEnabled:false});
   const page=await context.newPage();
   await page.goto("/");
-  await expect(page.locator("#products .product-tile")).toHaveCount(7);
-  await expect(page.locator("#products .product-tile:visible")).toHaveCount(7);
+  await expect(page.locator("#products .product-tile")).toHaveCount(8);
+  await expect(page.locator("#products .product-tile:visible")).toHaveCount(8);
   await expect(page.locator("#products .product-tile[data-product-status=public]")).toHaveCount(2);
   await expect(page.locator("a.product-gallery-link")).toHaveCount(1);
   await context.close();
@@ -89,7 +89,7 @@ test("no JavaScript still leaves full product catalogue and real links", async (
 test("no obsolete status legend, no excluded product, current OHANA artwork and playable roster gallery", async ({ page }) => {
   await page.goto("/?lang=es");
   await expect(page.locator(".lab-proof-legend")).toHaveCount(0);
-  await expect(page.locator("#products .product-tile")).toHaveCount(7);
+  await expect(page.locator("#products .product-tile")).toHaveCount(8);
   await expect(page.locator("#products img[src$='ohana-v802.svg']")).toHaveCount(1);
   await expect(page.locator(".feat-ohana .project-poster img")).toHaveAttribute("src", "./assets/projects/ohana-v802.svg");
   await expect(page.locator(".feat-ohana .stage-live")).toContainText("ARTE EDITORIAL");
