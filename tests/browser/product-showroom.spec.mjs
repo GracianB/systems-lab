@@ -12,7 +12,7 @@ test("product-first storefront contains eight honest, accessible cards", async (
   await expect(gallery.locator("[data-product-results]")).toContainText("8 productos");
   await expect(gallery.locator("[data-product-status=protected]")).toHaveCount(1);
   await expect(gallery.locator("[data-product-status=private]")).toHaveCount(1);
-  await expect(gallery.locator("[data-product-status=demo]")).toHaveCount(2);
+  await expect(gallery.locator("[data-product-status=demo]")).toHaveCount(3);
   await expect(gallery.locator("[data-product-status=public]")).toHaveCount(2);
   await expect(gallery.locator("[data-product-status=prototype]")).toHaveCount(0);
   await expect(gallery.locator("[data-product-status=case]")).toHaveCount(1);
@@ -29,7 +29,7 @@ test("search, category filters, empty state and clear all work without reloading
   await expect(page.locator("[data-product-filter=ai]")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#products .product-tile:visible")).toHaveCount(1);
   await page.locator("[data-product-filter=operations]").click();
-  await expect(page.locator("#products .product-tile:visible")).toHaveCount(3);
+  await expect(page.locator("#products .product-tile:visible")).toHaveCount(4);
   await page.locator("[data-product-filter=all]").click();
   await expect(page.locator("#products .product-tile:visible")).toHaveCount(8);
   const search = page.locator("[data-product-search]");
@@ -52,7 +52,7 @@ test("ES / EN translation changes the storefront and keeps filter selection", as
   await expect(page.locator("#products-title")).toHaveText("Technology you can actually explore.");
   await expect(page.locator("[data-product-search]")).toHaveAttribute("placeholder", "Search products or technologies…");
   await expect(page.locator("#products .product-tile:visible")).toHaveCount(3);
-  await expect(page.locator("[data-product-results]")).toContainText("3 products of 7");
+  await expect(page.locator("[data-product-results]")).toContainText("3 products of 8");
   await page.locator('[data-set-lang="es"]').click();
   await expect(page.locator("#products-title")).toHaveText("Tecnología que puedes explorar.");
 });
