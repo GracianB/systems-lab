@@ -48,3 +48,131 @@ body:has(#decision-studio[hidden]) a[href="#decision-studio"]{display:none}
 
 #recruiter-route{min-height:44px;display:inline-flex;align-items:center;padding:.3rem .7rem;border:1px solid var(--ice);border-radius:5px 13px;color:var(--ink);font-weight:650;font-size:.8rem}
 #recruiter-route:hover{background:var(--ice-dim)}
+
+
+/* ATHENA · Hero alignment and hierarchy. Isolated to the landing cover. */
+.hero .hero-frame{
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(24px,3vw,48px);
+  align-items:center;
+  padding:clamp(28px,3.8vw,58px);
+}
+.hero .hero-content{
+  order:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  max-width:none;
+}
+.hero .hero-content .eyebrow{max-width:100%;line-height:1.55}
+.hero .hero-content h1{
+  width:100%;
+  max-width:11ch;
+  margin:clamp(18px,2.1vw,30px) 0 clamp(16px,1.7vw,24px);
+  font-size:clamp(54px,5vw,86px);
+  line-height:1.04;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.hero .hero-content .lead{
+  max-width:48ch;
+  margin:0;
+  color:var(--muted);
+  font-size:clamp(15px,1.12vw,18px);
+  line-height:1.65;
+  text-wrap:pretty;
+}
+.hero .hero-exhibit-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:10px;
+  width:100%;
+  margin-top:clamp(22px,2.6vw,36px);
+}
+.hero .hero-exhibit-actions>a:not([hidden]){
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:10px 15px;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  background:var(--surface2);
+  color:var(--ink);
+  text-align:center;
+  text-decoration:none;
+  font:650 12px/1.35 var(--sans);
+  white-space:normal;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.hero .hero-exhibit-actions .hero-products-link{
+  background:var(--ice);
+  border-color:var(--ice);
+  color:var(--bg);
+}
+.hero .hero-exhibit-actions #recruiter-route{
+  padding:10px 15px;
+  min-height:46px;
+  border-radius:8px;
+  font:650 12px/1.35 var(--sans);
+}
+.hero .hero-exhibit-actions>a:not([hidden]):hover{
+  transform:translateY(-2px);
+  border-color:var(--ice);
+  background:var(--ice-dim);
+  color:var(--ink);
+}
+.hero .hero-exhibit-actions>a:not([hidden]):focus-visible{
+  outline:2px solid var(--ice);
+  outline-offset:3px;
+}
+.hero .hero-exhibit-actions .hero-products-link:hover{
+  background:var(--ice);
+  color:var(--bg);
+  filter:brightness(1.09);
+}
+.hero .cover-atlas{min-width:0;min-height:clamp(420px,34vw,510px)}
+.hero .cover-atlas .cover-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero .cover-atlas .cover-node{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  min-width:0;
+  min-height:94px;
+  padding:13px 15px;
+}
+.hero .cover-atlas .cover-node strong{font-size:clamp(20px,1.8vw,27px);line-height:1.13}
+.hero .cover-atlas .cover-node small{line-height:1.4;color:var(--muted)}
+.hero .cover-atlas #atlas-guide{max-width:100%}
+@media(min-width:1050px) and (max-width:1190px){
+  .hero .hero-content h1{font-size:clamp(52px,5.1vw,67px)}
+  .hero .hero-exhibit-actions>a:not([hidden]){font-size:11px;padding-inline:12px}
+}
+@media(max-width:1049px){
+  .hero .hero-frame{grid-template-columns:minmax(0,1fr);gap:24px;padding:clamp(24px,4vw,36px)}
+  .hero .hero-content h1{max-width:14ch;font-size:clamp(48px,7vw,72px)}
+  .hero .hero-content .lead{max-width:65ch}
+  .hero .cover-atlas{min-height:400px}
+}
+@media(max-width:650px){
+  .hero .hero-frame{padding:22px 18px;gap:22px}
+  .hero .hero-content h1{font-size:clamp(42px,10.5vw,62px)}
+  .hero .hero-exhibit-actions{gap:9px}
+  .hero .hero-exhibit-actions>a:not([hidden]){flex:1 1 190px}
+  .hero .cover-atlas{min-height:430px}
+  .hero .cover-atlas .cover-node{padding:12px 10px;min-height:108px}
+  .hero .cover-atlas .cover-node strong{font-size:clamp(19px,5vw,23px)}
+}
+@media(max-width:380px){
+  .hero .hero-exhibit-actions>a:not([hidden]){flex-basis:100%}
+  .hero .cover-atlas .cover-node strong{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .hero-exhibit-actions>a:not([hidden]){transition:none}
+  .hero .hero-exhibit-actions>a:not([hidden]):hover{transform:none}
+}
