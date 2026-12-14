@@ -28,6 +28,7 @@
     }
     for(const button of buttons)button.setAttribute("aria-pressed",String(button.dataset.productFilter===filter));
     status.textContent=shown===0?t.empty:`${shown} ${shown===1?t.one:t.many} ${t.all} ${cards.length}`;
+    const countEl=root.querySelector("[data-product-count]"); if(countEl)countEl.textContent=String(cards.length).padStart(2,"0");
   }
   function localize(){
     const t=labels[language()];
