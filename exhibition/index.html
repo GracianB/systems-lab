@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Louvre Exhibition · Gracián Baena</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --card: #fbf9f4;
+      --ink: #14181f;
+      --muted: #58606d;
+      --line: #ddd6c7;
+      --copper: #c84b28;
+      --copper-bg: #fae8e2;
+      --emerald: #1e6b52;
+      --emerald-bg: #dff2eb;
+      --ochre: #9f6711;
+      --ochre-bg: #f8ecd5;
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 72px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--copper); }
+    h1 {
+      margin: 6px 0 0; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2rem, 4.4vw, 3.1rem); letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .lead { margin: 12px 0 0; color: var(--muted); max-width: 64ch; font-size: 1rem; }
+    button {
+      font-family: var(--sans); font-size: 0.85rem; font-weight: 600; padding: 9px 14px;
+      border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    button:hover { border-color: var(--ink); transform: translateY(-1px); }
+    button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button.copper { background: var(--copper); color: #fff; border-color: var(--copper); }
+
+    .hero-panel {
+      margin-top: 24px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 20px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center;
+    }
+    @media (max-width: 860px) { .hero-panel { grid-template-columns: 1fr; } }
+
+    .tour-box {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+    }
+    .tour-step {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 0.88rem;
+    }
+    .tour-step:last-child { border-bottom: none; }
+    .tour-time { font-family: var(--mono); font-size: 11px; color: var(--copper); white-space: nowrap; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px; margin-top: 26px;
+    }
+    .exp-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .exp-card.flagship { border-color: var(--copper); border-width: 2px; }
+    .exp-card:hover { transform: translateY(-2px); border-color: var(--ink); }
+    .badge {
+      display: inline-flex; font-family: var(--mono); font-size: 11px;
+      padding: 3px 9px; border-radius: 999px; background: var(--ochre-bg); color: var(--ochre);
+    }
+    .badge.real { background: var(--emerald-bg); color: var(--emerald); }
+    .badge.star { background: var(--copper-bg); color: var(--copper); }
+    .exp-card h2 { margin: 10px 0 6px; font-size: 1.22rem; font-family: var(--serif); font-weight: 400; }
+    .exp-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .ecosystem-bar {
+      margin-top: 30px; padding: 20px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <div class="kicker" id="kickerTxt">GRACIÁN BAENA · THE LOUVRE EXHIBITION</div>
+        <h1 id="heroTitle">Engineering is an Art.</h1>
+        <p class="lead" id="leadTxt"></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="audioBtn">Audio: OFF</button>
+        <button type="button" id="langBtn">EN / ES</button>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div>
+        <svg viewBox="0 0 540 190" style="width:100%;height:auto;display:block;" aria-label="Louvre Exhibition Triptych">
+          <rect x="6" y="6" width="168" height="178" rx="10" fill="#f4f0e8" stroke="#ddd6c7" />
+          <polyline points="24,140 62,118 104,88 154,44" fill="none" stroke="#1e6b52" stroke-width="3" />
+          <polyline points="24,72 62,96 104,116 154,142" fill="none" stroke="#c84b28" stroke-width="2" stroke-dasharray="4 4" />
+          <text x="20" y="30" font-family="monospace" font-size="10" fill="#58606d">FLAGSHIP · CS LAB</text>
+
+          <rect x="186" y="6" width="168" height="178" rx="10" fill="#f4f0e8" stroke="#ddd6c7" />
+          <path d="M 206 130 Q 270 36 334 130" fill="none" stroke="#c84b28" stroke-width="2.5" stroke-dasharray="5 4" />
+          <circle cx="222" cy="108" r="6" fill="#14181f" /><circle cx="318" cy="108" r="6" fill="#1e6b52" />
+          <text x="200" y="30" font-family="monospace" font-size="10" fill="#58606d">01 · MESH FORENSICS</text>
+
+          <rect x="366" y="6" width="168" height="178" rx="10" fill="#14181f" />
+          <circle cx="450" cy="98" r="46" fill="none" stroke="#c84b28" stroke-width="1.6" />
+          <circle cx="450" cy="98" r="30" fill="none" stroke="#4ea88a" stroke-width="1.6" />
+          <circle cx="450" cy="98" r="14" fill="none" stroke="#f4f0e8" stroke-width="1.4" />
+          <text x="380" y="30" font-family="monospace" font-size="10" fill="#ddd6c7">SIGNATURE · SYNAPSE</text>
+        </svg>
+      </div>
+
+      <div class="tour-box">
+        <div class="kicker" id="tourKicker" style="margin-bottom:6px;">RECORRIDO DE 3 MINUTOS · RECLUTADORES</div>
+        <div id="tourList"></div>
+      </div>
+    </section>
+
+    <section class="grid" id="cardsGrid"></section>
+
+    <section class="ecosystem-bar">
+      <div>
+        <strong id="ecoTitle">Ecosistema Público · Gracián Baena</strong>
+        <div style="color:var(--muted);font-size:0.9rem;" id="ecoDesc"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="../index.html" style="text-decoration:none;"><button type="button">← Systems Lab</button></a>
+        <a href="https://gracianb.github.io/GracianB/" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button">GracianB Hub ↗</button></a>
+        <a href="https://gracianb.github.io/professional-deck/" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="primary">Professional Deck ↗</button></a>
+      </div>
+    </section>
+
+    <section class="ecosystem-bar" style="margin-top:14px;">
+      <div style="width:100%;">
+        <div class="kicker" style="margin-bottom:6px;">PROJECT CHAMELEON · GENERADOR DE ENLACES (BOB / ZERO-CREDIT)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="bobSector" style="padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);">
+            <option value="saas">SaaS B2B</option>
+            <option value="fitness">Fitness &amp; Bienestar</option>
+            <option value="ecommerce">E-commerce</option>
+            <option value="fintech">Fintech &amp; API</option>
+            <option value="construction">Construcción &amp; Tech</option>
+            <option value="ai">Inteligencia Artificial</option>
+            <option value="hospitality">Turismo &amp; Hospitality</option>
+          </select>
+          <input id="bobCompany" type="text" placeholder="Empresa (opcional)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);" />
+          <select id="bobLang" style="padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+            <option value="it">IT</option>
+          </select>
+          <button type="button" class="copper" id="bobGenBtn">Generar &amp; Copiar</button>
+        </div>
+        <div id="bobOut" style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;word-break:break-all;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    let lang = params.get("lang") || localStorage.getItem("louvre_lang") || "es";
+    if (!["es", "en"].includes(lang)) lang = "es";
+    let audioCtx = null;
+    let audioOn = localStorage.getItem("louvre_audio") === "on";
+
+    function playChime() {
+      if (!audioOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        [261.6, 329.6, 392.0].forEach((f, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = "sine"; o.frequency.value = f;
+          g.gain.setValueAtTime(0.03, audioCtx.currentTime + i * 0.05);
+          g.gain.exponentialRampToValueAtTime(0.0005, audioCtx.currentTime + 0.55);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(audioCtx.currentTime + i * 0.05); o.stop(audioCtx.currentTime + 0.6);
+        });
+      } catch {}
+    }
+
+    const DATA = {
+      es: {
+        title: "La ingeniería también es un arte.",
+        lead: "Cuatro piezas interactivas diseñadas por Gracián Baena para demostrar criterio en Customer Success, diagnóstico de sistemas, inteligencia ambiental y diseño generativo — 100% portables y sin datos privados.",
+        tourKicker: "RECORRIDO DE 3 MINUTOS · PARA RECLUTADORES",
+        cta: "Abrir pieza →", copy: "Copiar enlace", copied: "¡Copiado!",
+        ecoTitle: "Ecosistema Público · Gracián Baena",
+        ecoDesc: "Explora también el deck ejecutivo y los experimentos abiertos de Systems Lab.",
+        tour: [
+          { time: "0:00 – 1:00", label: "02 · Customer Success Lab (Pieza Estrella)", href: "./customer-success-lab.html" },
+          { time: "1:00 – 2:00", label: "01 · The Broken Network (Diagnóstico)", href: "./broken-network.html" },
+          { time: "2:00 – 2:40", label: "04 · Synapse Lens (Firma Creativa)", href: "./synapse-lens.html" },
+          { time: "2:40 – 3:00", label: "03 · The Intelligent Home (Gemelo 24h)", href: "./intelligent-home.html" }
+        ],
+        cards: [
+          {
+            href: "./customer-success-lab.html", flagship: true, badge: "Pieza Estrella · CS & Negociación", cls: "star",
+            title: "02 · The Customer Success Lab",
+            desc: "Conversaciones ejecutivas difíciles, defensa de margen bruto, presupuesto CSM de 100h y economía unitaria Q1–Q4."
+          },
+          {
+            href: "./synapse-lens.html", flagship: false, badge: "Firma Creativa · Canvas & Audio", cls: "real",
+            title: "04 · Synapse Lens",
+            desc: "Puentes transversales entre Yoga, Música, Videojuegos e Inteligencia Ambiental con síntesis Web Audio en vivo."
+          },
+          {
+            href: "./broken-network.html", flagship: false, badge: "Caso Real Anonimizado + Sim", cls: "real",
+            title: "01 · The Broken Network",
+            desc: "Forense de red sobre topología Fiber ONT → Mesh Principal → Backhaul Wi-Fi → Mesh Secundario → Ethernet."
+          },
+          {
+            href: "./intelligent-home.html", flagship: false, badge: "Gemelo Sintético 24h", cls: "",
+            title: "03 · The Intelligent Home",
+            desc: "Plano ambiental interactivo con línea temporal de 24h y reglas de automatización sin dispositivos reales."
+          }
+        ]
+      },
+      en: {
+        title: "Engineering is an Art.",
+        lead: "Four interactive pieces crafted by Gracián Baena to demonstrate Customer Success strategy, systems forensics, ambient intelligence, and generative design — 100% portable with zero private data.",
+        tourKicker: "3-MINUTE RECRUITER TOUR",
+        cta: "Open piece →", copy: "Copy link", copied: "Copied!",
+        ecoTitle: "Public Ecosystem · Gracián Baena",
+        ecoDesc: "Explore the executive deck and open interactive experiments at Systems Lab.",
+        tour: [
+          { time: "0:00 – 1:00", label: "02 · Customer Success Lab (Flagship)", href: "./customer-success-lab.html" },
+          { time: "1:00 – 2:00", label: "01 · The Broken Network (Forensics)", href: "./broken-network.html" },
+          { time: "2:00 – 2:40", label: "04 · Synapse Lens (Creative Signature)", href: "./synapse-lens.html" },
+          { time: "2:40 – 3:00", label: "03 · The Intelligent Home (24h Twin)", href: "./intelligent-home.html" }
+        ],
+        cards: [
+          {
+            href: "./customer-success-lab.html", flagship: true, badge: "Flagship · CS & Negotiation", cls: "star",
+            title: "02 · The Customer Success Lab",
+            desc: "Tough executive conversations, gross-margin defense, 100h CSM budget allocation, and Q1–Q4 unit economics."
+          },
+          {
+            href: "./synapse-lens.html", flagship: false, badge: "Creative Signature · Canvas & Audio", cls: "real",
+            title: "04 · Synapse Lens",
+            desc: "Cross-domain bridges across Yoga, Music, Games, and Ambient Intelligence with live Web Audio synthesis."
+          },
+          {
+            href: "./broken-network.html", flagship: false, badge: "Anonymized Real Case + Sim", cls: "real",
+            title: "01 · The Broken Network",
+            desc: "Network forensics across Fiber ONT → Primary Mesh → Wi-Fi Backhaul → Secondary Mesh → Ethernet."
+          },
+          {
+            href: "./intelligent-home.html", flagship: false, badge: "24h Synthetic Twin", cls: "",
+            title: "03 · The Intelligent Home",
+            desc: "Interactive ambient floorplan with a 24h time scrubber and automation rules, decoupled from real hardware."
+          }
+        ]
+      }
+    };
+
+    function render() {
+      localStorage.setItem("louvre_lang", lang);
+      const d = DATA[lang];
+      document.getElementById("heroTitle").textContent = d.title;
+      document.getElementById("leadTxt").textContent = d.lead;
+      document.getElementById("tourKicker").textContent = d.tourKicker;
+      document.getElementById("ecoTitle").textContent = d.ecoTitle;
+      document.getElementById("ecoDesc").textContent = d.ecoDesc;
+      document.getElementById("audioBtn").textContent = audioOn ? "Audio: ON" : "Audio: OFF";
+
+      document.getElementById("tourList").innerHTML = d.tour.map(s => `
+        <div class="tour-step">
+          <span class="tour-time">${s.time}</span>
+          <a href="${s.href}?lang=${lang}" style="color:var(--ink);font-weight:600;text-decoration:none;">${s.label} →</a>
+        </div>
+      `).join("");
+
+      document.getElementById("cardsGrid").innerHTML = d.cards.map(c => `
+        <article class="exp-card ${c.flagship ? 'flagship' : ''}">
+          <div>
+            <span class="badge ${c.cls}">${c.badge}</span>
+            <h2>${c.title}</h2>
+            <p>${c.desc}</p>
+          </div>
+          <div class="card-actions">
+            <a href="${c.href}?lang=${lang}" style="text-decoration:none;"><button type="button" class="${c.flagship ? 'copper' : 'primary'}">${d.cta}</button></a>
+            <button type="button" class="share-card-btn" data-href="${c.href}">${d.copy}</button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".share-card-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const base = location.href.replace(/[^/]*$/, "");
+          const full = `${base}${btn.dataset.href.replace("./", "")}?lang=${lang}`;
+          navigator.clipboard?.writeText(full);
+          btn.textContent = d.copied;
+          setTimeout(() => { btn.textContent = d.copy; }, 1400);
+        });
+      });
+    }
+
+    document.getElementById("audioBtn").addEventListener("click", () => {
+      audioOn = !audioOn;
+      localStorage.setItem("louvre_audio", audioOn ? "on" : "off");
+      if (audioOn) playChime();
+      document.getElementById("bobGenBtn").addEventListener("click", () => {
+      const sec = document.getElementById("bobSector").value;
+      const comp = document.getElementById("bobCompany").value.trim();
+      const l = document.getElementById("bobLang").value;
+      const base = location.href.replace(/[^/]*$/, "");
+      const url = `${base}customer-success-lab.html?sector=${sec}&lang=${l}${comp ? `&company=${encodeURIComponent(comp)}` : ""}`;
+      document.getElementById("bobOut").textContent = url;
+      navigator.clipboard?.writeText(url);
+    });
+    render();
+    });
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      playChime();
+      document.getElementById("bobGenBtn").addEventListener("click", () => {
+      const sec = document.getElementById("bobSector").value;
+      const comp = document.getElementById("bobCompany").value.trim();
+      const l = document.getElementById("bobLang").value;
+      const base = location.href.replace(/[^/]*$/, "");
+      const url = `${base}customer-success-lab.html?sector=${sec}&lang=${l}${comp ? `&company=${encodeURIComponent(comp)}` : ""}`;
+      document.getElementById("bobOut").textContent = url;
+      navigator.clipboard?.writeText(url);
+    });
+    render();
+    });
+    document.getElementById("bobGenBtn").addEventListener("click", () => {
+      const sec = document.getElementById("bobSector").value;
+      const comp = document.getElementById("bobCompany").value.trim();
+      const l = document.getElementById("bobLang").value;
+      const base = location.href.replace(/[^/]*$/, "");
+      const url = `${base}customer-success-lab.html?sector=${sec}&lang=${l}${comp ? `&company=${encodeURIComponent(comp)}` : ""}`;
+      document.getElementById("bobOut").textContent = url;
+      navigator.clipboard?.writeText(url);
+    });
+    render();
+  </script>
+</body>
+</html>
