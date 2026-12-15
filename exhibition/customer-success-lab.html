@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Chameleon · Customer Success Lab — Gracián Baena</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --card: #fbf9f4;
+      --ink: #14181f;
+      --muted: #58606d;
+      --line: #ddd6c7;
+      --copper: #c84b28;
+      --copper-bg: #fae8e2;
+      --emerald: #1e6b52;
+      --emerald-bg: #dff2eb;
+      --ochre: #9f6711;
+      --ochre-bg: #f8ecd5;
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    }
+    .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--copper); }
+    h1 { margin: 4px 0 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .lead { margin: 6px 0 0; color: var(--muted); max-width: 68ch; font-size: 0.94rem; }
+    .sector-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+    .sector-pill {
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 600; padding: 7px 12px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    }
+    .sector-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--ochre-bg); color: var(--ochre); }
+    .badge.ok { background: var(--emerald-bg); color: var(--emerald); }
+    .badge.risk { background: var(--copper-bg); color: var(--copper); }
+    button {
+      font-family: var(--sans); font-size: 0.84rem; font-weight: 600; padding: 8px 12px;
+      border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    }
+    button:hover { border-color: var(--ink); }
+    button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button.copper { background: var(--copper); color: #fff; border-color: var(--copper); }
+    .persona-card { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--copper); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .persona-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .quote { font-style: italic; color: var(--ink); margin: 8px 0 10px; font-size: 0.93rem; }
+    .dialogue-opt { display: block; width: 100%; text-align: left; margin-bottom: 8px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; font-weight: 500; }
+    .dialogue-opt.chosen { border-color: var(--emerald); background: var(--emerald-bg); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .m-box { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+    .m-box .lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .m-box .val { font-size: 1.08rem; font-weight: 700; margin-top: 2px; }
+    .slider-row { margin-bottom: 10px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 3px; }
+    input[type="range"] { width: 100%; accent-color: var(--copper); }
+    .chart-box { background: #f0ebe0; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    svg.chart { width: 100%; height: 190px; display: block; }
+    .log { margin-top: 12px; background: #171b22; color: #e6e1d6; font-family: var(--mono); font-size: 12px; padding: 12px; border-radius: 10px; min-height: 110px; max-height: 175px; overflow-y: auto; white-space: pre-wrap; }
+    .truth-box { margin-top: 12px; padding: 11px 12px; border-radius: 10px; border: 1px dashed var(--line); background: var(--paper); font-size: 0.83rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <div class="kicker" id="kickerTxt">Project Chameleon · Customer Success Lab</div>
+        <h1 id="pageTitle">The Customer Success Lab</h1>
+        <p class="lead" id="leadTxt"></p>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+        <button type="button" id="soundBtn">Audio: OFF</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="it">IT</button>
+        <button type="button" id="shareBtn">Share</button>
+        <a href="./index.html" style="text-decoration:none;"><button type="button">← Louvre</button></a>
+      </div>
+    </header>
+
+    <div class="sector-bar" id="sectorBar" aria-label="Sector selector"></div>
+
+    <div class="truth-box" id="disclaimerBanner" style="margin-top:14px;border-style:solid;border-left:4px solid var(--ochre);"></div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>
+          <span id="sec1Title">1. Conversación Ejecutiva & Trayectoria</span>
+          <span id="quarterBadge" class="badge">Q1 / Q4</span>
+        </h2>
+
+        <div class="persona-card">
+          <div class="persona-head">
+            <strong id="pName"></strong>
+            <span class="badge" id="pTrust"></span>
+          </div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;" id="pCompanyMeta"></div>
+          <div class="quote" id="pQuote"></div>
+          <div id="dialogueChoices"></div>
+        </div>
+
+        <div class="metrics">
+          <div class="m-box"><div class="lbl">NRR</div><div class="val" id="mNrr">92%</div></div>
+          <div class="m-box"><div class="lbl" id="lblAdoption">Adopción</div><div class="val" id="mAdopt">44%</div></div>
+          <div class="m-box"><div class="lbl" id="lblChurn">Churn Risk</div><div class="val" id="mChurn">38%</div></div>
+          <div class="m-box"><div class="lbl" id="lblMargin">Margen</div><div class="val" id="mMargin">71%</div></div>
+        </div>
+
+        <div class="chart-box">
+          <svg class="chart" id="trajSvg" viewBox="0 0 560 190" aria-label="NRR and Churn Trajectory"></svg>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>
+          <span id="sec2Title">2. Estrategia Trimestral (100h CSM)</span>
+          <span id="budgetBadge" class="badge ok">100h / 100h</span>
+        </h2>
+
+        <div class="slider-row">
+          <div class="slider-head"><span id="lblS1"></span><span id="vS1">30h</span></div>
+          <input type="range" id="sOnb" min="0" max="100" step="5" value="30" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span id="lblS2"></span><span id="vS2">30h</span></div>
+          <input type="range" id="sAdopt" min="0" max="100" step="5" value="30" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span id="lblS3"></span><span id="vS3">20h</span></div>
+          <input type="range" id="sAuto" min="0" max="100" step="5" value="20" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span id="lblS4"></span><span id="vS4">20h</span></div>
+          <input type="range" id="sInc" min="0" max="100" step="5" value="20" />
+        </div>
+
+        <p style="font-size:0.85rem;color:var(--muted);margin:10px 0 6px;" id="shockLabel"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="shock-btn" data-shock="champion" id="shChamp"></button>
+          <button type="button" class="shock-btn" data-shock="incident" id="shInc"></button>
+          <button type="button" class="shock-btn primary" data-shock="none" id="shNone"></button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="copper" id="advanceBtn"></button>
+          <button type="button" id="resetBtn"></button>
+          <button type="button" class="primary" id="copyBtn" style="display:none;"></button>
+        </div>
+
+        <div class="log" id="simLog" aria-live="polite"></div>
+        <div class="truth-box" id="transferBox" style="border-style:solid;border-left:4px solid var(--emerald);"></div>
+        <div class="truth-box" id="truthBox"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    let lang = params.get("lang") || localStorage.getItem("louvre_lang") || "es";
+    if (!["es", "en", "it"].includes(lang)) lang = "es";
+    const rawCompany = params.get("company") || "";
+    const customCompany = rawCompany.replace(/[<>"'`&\\/\r\n\t]/g, "").trim().slice(0, 40);
+
+    let soundOn = false;
+    let audioCtx = null;
+    function playTone(freq, dur = 0.08) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    const SECTORS = {
+      saas: {
+        label: { es: "SaaS B2B", en: "B2B SaaS", it: "SaaS B2B" },
+        company: "Vespera Cloud", arr: 120, nrr: 92, adopt: 44, churn: 38, margin: 74, trust: 55,
+        person: "Elena Vance · VP Operations",
+        quote: {
+          es: "«Llevamos 6 semanas y mi equipo sigue en hojas de cálculo. Sin ROI en 30 días, no renovamos.»",
+          en: "«6 weeks in and my team still uses spreadsheets. No ROI in 30 days means no renewal.»",
+          it: "«Dopo 6 settimane il team usa ancora fogli di calcolo. Senza ROI in 30 giorni non rinnoviamo.»"
+        },
+        opts: {
+          es: [
+            { id: "disc", label: "Ofrecer 20% de descuento inmediato para asegurar firma", dnrr: -8, dmargin: -9, dtrust: -5, dchurn: 4 },
+            { id: "val", label: "Sprint de 30 días con 2 KPIs operativos y formación semanal", dnrr: 6, dmargin: 1, dtrust: 18, dchurn: -10 },
+            { id: "doc", label: "Enviar manual técnico y pedir paciencia al equipo", dnrr: -2, dmargin: 0, dtrust: -14, dchurn: 9 }
+          ],
+          en: [
+            { id: "disc", label: "Offer an immediate 20% discount to secure signature", dnrr: -8, dmargin: -9, dtrust: -5, dchurn: 4 },
+            { id: "val", label: "30-day value sprint with 2 operational KPIs & weekly enablement", dnrr: 6, dmargin: 1, dtrust: 18, dchurn: -10 },
+            { id: "doc", label: "Send technical docs and ask their team for patience", dnrr: -2, dmargin: 0, dtrust: -14, dchurn: 9 }
+          ],
+          it: [
+            { id: "disc", label: "Offrire subito il 20% di sconto per chiudere il rinnovo", dnrr: -8, dmargin: -9, dtrust: -5, dchurn: 4 },
+            { id: "val", label: "Sprint di 30 giorni con 2 KPI operativi e formazione settimanale", dnrr: 6, dmargin: 1, dtrust: 18, dchurn: -10 },
+            { id: "doc", label: "Inviare documentazione tecnica e chiedere pazienza", dnrr: -2, dmargin: 0, dtrust: -14, dchurn: 9 }
+          ]
+        }
+      },
+      fitness: {
+        label: { es: "Fitness & Bienestar", en: "Fitness & Wellness", it: "Fitness & Benessere" },
+        company: "PulseClub Network", arr: 95, nrr: 94, adopt: 48, churn: 34, margin: 72, trust: 58,
+        person: "Marco Bellini · Head of Clubs",
+        quote: {
+          es: "«Los entrenadores no usan la app en sala y la rotación de socios en enero nos está golpeando.»",
+          en: "«Trainers aren't using the floor app and January member churn is hitting our clubs.»",
+          it: "«I trainer non usano l'app in sala e il churn dei soci a gennaio ci sta colpendo.»"
+        },
+        opts: {
+          es: [
+            { id: "disc", label: "Bajar cuota por club sin resolver la adopción de entrenadores", dnrr: -7, dmargin: -8, dtrust: -4, dchurn: 5 },
+            { id: "val", label: "Programa piloto en 3 clubes insignia con reto de adherencia en 21 días", dnrr: 7, dmargin: 2, dtrust: 19, dchurn: -12 },
+            { id: "doc", label: "Mandar vídeos genéricos por email a toda la plantilla", dnrr: -1, dmargin: 0, dtrust: -10, dchurn: 7 }
+          ],
+          en: [
+            { id: "disc", label: "Cut per-club fee without fixing trainer adoption", dnrr: -7, dmargin: -8, dtrust: -4, dchurn: 5 },
+            { id: "val", label: "21-day adherence pilot across 3 flagship clubs with coach champions", dnrr: 7, dmargin: 2, dtrust: 19, dchurn: -12 },
+            { id: "doc", label: "Email generic tutorial videos to all staff", dnrr: -1, dmargin: 0, dtrust: -10, dchurn: 7 }
+          ],
+          it: [
+            { id: "disc", label: "Ridurre il canone per club senza risolvere l'adozione dei trainer", dnrr: -7, dmargin: -8, dtrust: -4, dchurn: 5 },
+            { id: "val", label: "Pilota di 21 giorni in 3 club flagship con coach ambassador", dnrr: 7, dmargin: 2, dtrust: 19, dchurn: -12 },
+            { id: "doc", label: "Inviare video generici via email a tutto lo staff", dnrr: -1, dmargin: 0, dtrust: -10, dchurn: 7 }
+          ]
+        }
+      },
+      ecommerce: {
+        label: { es: "E-commerce", en: "E-commerce", it: "E-commerce" },
+        company: "Maison Verve", arr: 110, nrr: 96, adopt: 52, churn: 29, margin: 69, trust: 61,
+        person: "Claire Moreau · E-commerce Director",
+        quote: {
+          es: "«Durante campaña perdimos sincronización de stock y las devoluciones dispararon los tickets.»",
+          en: "«During peak campaign stock sync lagged and returns spiked our support queue.»",
+          it: "«Durante la campagna la sincronizzazione stock ha rallentato e i resi sono esplosi.»"
+        },
+        opts: {
+          es: [
+            { id: "disc", label: "Asumir penalización comercial sin automatizar alertas de stock", dnrr: -6, dmargin: -9, dtrust: 2, dchurn: 4 },
+            { id: "val", label: "Playbook automático de devoluciones + alerta preventiva de inventario", dnrr: 6, dmargin: 3, dtrust: 17, dchurn: -11 },
+            { id: "doc", label: "Culpar al proveedor logístico en el comité mensual", dnrr: -4, dmargin: 0, dtrust: -16, dchurn: 12 }
+          ],
+          en: [
+            { id: "disc", label: "Absorb a commercial penalty without automating stock alerts", dnrr: -6, dmargin: -9, dtrust: 2, dchurn: 4 },
+            { id: "val", label: "Deploy automated returns playbook + inventory drift alerts", dnrr: 6, dmargin: 3, dtrust: 17, dchurn: -11 },
+            { id: "doc", label: "Blame the 3PL logistics partner in the QBR", dnrr: -4, dmargin: 0, dtrust: -16, dchurn: 12 }
+          ],
+          it: [
+            { id: "disc", label: "Accettare penale commerciale senza automatizzare gli alert di stock", dnrr: -6, dmargin: -9, dtrust: 2, dchurn: 4 },
+            { id: "val", label: "Attivare playbook automatico resi + alert preventivi di inventario", dnrr: 6, dmargin: 3, dtrust: 17, dchurn: -11 },
+            { id: "doc", label: "Dare la colpa al partner logistico durante la QBR", dnrr: -4, dmargin: 0, dtrust: -16, dchurn: 12 }
+          ]
+        }
+      },
+      fintech: {
+        label: { es: "Fintech & API", en: "Fintech & API", it: "Fintech & API" },
+        company: "Kinetix Pay", arr: 140, nrr: 102, adopt: 64, churn: 22, margin: 78, trust: 68,
+        person: "Dr. Marcus Thorne · CTO",
+        quote: {
+          es: "«Un rate-limit en webhooks retrasó la conciliación nocturna. Queremos SLA o bajamos volumen.»",
+          en: "«A webhook rate-limit delayed nightly reconciliation. Give us SLA guarantees or we cut volume.»",
+          it: "«Un rate-limit sui webhook ha ritardato la riconciliazione. Vogliamo SLA o riduciamo i volumi.»"
+        },
+        opts: {
+          es: [
+            { id: "disc", label: "Rebaja permanente del 15% sin tocar la arquitectura de colas", dnrr: -7, dmargin: -8, dtrust: 2, dchurn: 3 },
+            { id: "val", label: "Post-mortem en 24h + ajuste de backoff exponencial e idempotencia", dnrr: 5, dmargin: 0, dtrust: 18, dchurn: -10 },
+            { id: "doc", label: "Responder que el límite estaba en las condiciones del contrato", dnrr: -6, dmargin: 0, dtrust: -20, dchurn: 15 }
+          ],
+          en: [
+            { id: "disc", label: "Grant a permanent 15% fee cut without fixing queue architecture", dnrr: -7, dmargin: -8, dtrust: 2, dchurn: 3 },
+            { id: "val", label: "24h technical post-mortem + exponential backoff & idempotency tuning", dnrr: 5, dmargin: 0, dtrust: 18, dchurn: -10 },
+            { id: "doc", label: "Point out the rate limit was in the contract terms", dnrr: -6, dmargin: 0, dtrust: -20, dchurn: 15 }
+          ],
+          it: [
+            { id: "disc", label: "Sconto permanente del 15% senza correggere l'architettura delle code", dnrr: -7, dmargin: -8, dtrust: 2, dchurn: 3 },
+            { id: "val", label: "Post-mortem in 24h + tuning di backoff esponenziale e idempotenza", dnrr: 5, dmargin: 0, dtrust: 18, dchurn: -10 },
+            { id: "doc", label: "Rispondere che il limite era previsto nel contratto", dnrr: -6, dmargin: 0, dtrust: -20, dchurn: 15 }
+          ]
+        }
+      },
+      construction: {
+        label: { es: "Construcción & Tech", en: "Construction & Tech", it: "Edilizia & Tech" },
+        company: "Borealis Obra", arr: 90, nrr: 89, adopt: 36, churn: 42, margin: 66, trust: 49,
+        person: "Javier Roldán · Director de Obra",
+        quote: {
+          es: "«Los jefes de obra no rellenan partes en campo y los subcontratistas siguen por WhatsApp.»",
+          en: "«Site managers skip field logs and subcontractors still coordinate over WhatsApp.»",
+          it: "«I capi cantiere non compilano i rapportini e i subappaltatori usano ancora WhatsApp.»"
+        },
+        opts: {
+          es: [
+            { id: "disc", label: "Reducir licencias de campo al 50% para evitar fricción", dnrr: -12, dmargin: -5, dtrust: 0, dchurn: 6 },
+            { id: "val", label: "Simplificar parte diario a 3 toques offline + sesión práctica en obra", dnrr: 7, dmargin: 2, dtrust: 20, dchurn: -13 },
+            { id: "doc", label: "Exigir cumplimiento por circular interna de dirección", dnrr: -3, dmargin: 0, dtrust: -14, dchurn: 10 }
+          ],
+          en: [
+            { id: "disc", label: "Cut field seats by 50% to avoid friction", dnrr: -12, dmargin: -5, dtrust: 0, dchurn: 6 },
+            { id: "val", label: "Simplify daily log to 3 offline taps + on-site hands-on coaching", dnrr: 7, dmargin: 2, dtrust: 20, dchurn: -13 },
+            { id: "doc", label: "Mandate compliance via top-down memo", dnrr: -3, dmargin: 0, dtrust: -14, dchurn: 10 }
+          ],
+          it: [
+            { id: "disc", label: "Ridurre le licenze di cantiere del 50% per evitare attriti", dnrr: -12, dmargin: -5, dtrust: 0, dchurn: 6 },
+            { id: "val", label: "Semplificare il rapportino a 3 tap offline + training pratico in cantiere", dnrr: 7, dmargin: 2, dtrust: 20, dchurn: -13 },
+            { id: "doc", label: "Imporre l'uso tramite circolare aziendale", dnrr: -3, dmargin: 0, dtrust: -14, dchurn: 10 }
+          ]
+        }
+      },
+      ai: {
+        label: { es: "Inteligencia Artificial", en: "Applied AI", it: "Intelligenza Artificiale" },
+        company: "Aether AI", arr: 130, nrr: 98, adopt: 58, churn: 31, margin: 64, trust: 60,
+        person: "Sofia Lindqvist · VP Product",
+        quote: {
+          es: "«El uso de tokens se disparó sin control y el equipo desconfía de las alucinaciones en soporte.»",
+          en: "«Token spend spiked uncontrollably and support agents distrust hallucinated replies.»",
+          it: "«Il consumo di token è esploso e il team non si fida delle allucinazioni in supporto.»"
+        },
+        opts: {
+          es: [
+            { id: "disc", label: "Subvencionar el sobrecoste de inferencia con margen negativo", dnrr: -3, dmargin: -14, dtrust: 4, dchurn: 2 },
+            { id: "val", label: "Enrutado por tier de modelo + citas verificables (human-in-the-loop)", dnrr: 6, dmargin: 8, dtrust: 19, dchurn: -12 },
+            { id: "doc", label: "Desactivar funciones generativas hasta el próximo trimestre", dnrr: -9, dmargin: 3, dtrust: -15, dchurn: 11 }
+          ],
+          en: [
+            { id: "disc", label: "Subsidize inference overrun at negative gross margin", dnrr: -3, dmargin: -14, dtrust: 4, dchurn: 2 },
+            { id: "val", label: "Tiered model routing + verifiable citations (human-in-the-loop)", dnrr: 6, dmargin: 8, dtrust: 19, dchurn: -12 },
+            { id: "doc", label: "Disable generative features until next quarter", dnrr: -9, dmargin: 3, dtrust: -15, dchurn: 11 }
+          ],
+          it: [
+            { id: "disc", label: "Sovvenzionare il sovracosto di inferenza a margine negativo", dnrr: -3, dmargin: -14, dtrust: 4, dchurn: 2 },
+            { id: "val", label: "Routing per tier di modello + citazioni verificabili (human-in-the-loop)", dnrr: 6, dmargin: 8, dtrust: 19, dchurn: -12 },
+            { id: "doc", label: "Disattivare le funzioni generative fino al prossimo trimestre", dnrr: -9, dmargin: 3, dtrust: -15, dchurn: 11 }
+          ]
+        }
+      },
+      hospitality: {
+        label: { es: "Turismo & Hospitality", en: "Travel & Hospitality", it: "Turismo & Hospitality" },
+        company: "Solis Hotels", arr: 80, nrr: 91, adopt: 46, churn: 36, margin: 70, trust: 54,
+        person: "Luca Conti · Revenue & Ops",
+        quote: {
+          es: "«En temporada alta recepción colapsa con el PMS y las OTAs generan overbooking.»",
+          en: "«In peak season front-desk stalls on the PMS and OTA sync causes overbookings.»",
+          it: "«In alta stagione la reception si blocca sul PMS e le OTA generano overbooking.»"
+        },
+        opts: {
+          es: [
+            { id: "disc", label: "Congelar factura de verano sin corregir la sincronización OTA", dnrr: -8, dmargin: -8, dtrust: 1, dchurn: 5 },
+            { id: "val", label: "Check-in express + reconciliación automática PMS/OTA antes de temporada", dnrr: 7, dmargin: 3, dtrust: 18, dchurn: -12 },
+            { id: "doc", label: "Pedir doble verificación manual en recepción", dnrr: -2, dmargin: 0, dtrust: -15, dchurn: 11 }
+          ],
+          en: [
+            { id: "disc", label: "Freeze summer billing without fixing OTA sync", dnrr: -8, dmargin: -8, dtrust: 1, dchurn: 5 },
+            { id: "val", label: "Express check-in + automated PMS/OTA reconciliation pre-season", dnrr: 7, dmargin: 3, dtrust: 18, dchurn: -12 },
+            { id: "doc", label: "Ask front-desk staff to double-check bookings manually", dnrr: -2, dmargin: 0, dtrust: -15, dchurn: 11 }
+          ],
+          it: [
+            { id: "disc", label: "Congelare la fatturazione estiva senza sistemare la sync OTA", dnrr: -8, dmargin: -8, dtrust: 1, dchurn: 5 },
+            { id: "val", label: "Check-in express + riconciliazione automatica PMS/OTA pre-stagione", dnrr: 7, dmargin: 3, dtrust: 18, dchurn: -12 },
+            { id: "doc", label: "Chiedere una doppia verifica manuale alla reception", dnrr: -2, dmargin: 0, dtrust: -15, dchurn: 11 }
+          ]
+        }
+      }
+    };
+
+    const reqSector = params.get("sector");
+    let activeKey = SECTORS[reqSector] ? reqSector : "saas";
+    let quarter = 1, activeShock = "none", negotiated = false, chosenOpt = null, trust = 55, history = [];
+
+    const I18N = {
+      es: {
+        kicker: "Project Chameleon · Motor Multi-Sector",
+        lead: "Simulador reutilizable en 7 industrias: conecta estrategia de negocio, formación de equipos, negociación ejecutiva y economía unitaria.",
+        sec1: "1. Conversación Ejecutiva & Trayectoria", sec2: "2. Estrategia Trimestral (100h CSM)",
+        adopt: "Adopción", churn: "Churn Risk", margin: "Margen",
+        s1: "Onboarding & Time-to-Value", s2: "Adopción & Formación", s3: "Automatización & Playbooks", s4: "Incidencias & Soporte",
+        shock: "Choque trimestral:", shChamp: "Salida Champion", shInc: "Incidente Crítico", shNone: "Sin choque",
+        advance: "Simular trimestre →", reset: "Reiniciar", copy: "Copiar brief ejecutivo", copiedLink: "¡Enlace copiado!",
+        disclaimer: "Simulación independiente de portfolio — no oficial ni afiliada a la empresa mostrada. Personajes, ingresos (ARR), indicadores y situaciones son ficticios.",
+        transfer: "Transferencia de experiencia real (Minderest & Bodytone): En Bodytone trabajé en soporte, Zendesk y automatización de incidencias para clientes de equipamiento fitness; en Minderest consolidé la operativa B2B SaaS orientada a datos, onboarding y adopción.",
+        truth: `<strong>Acreditado vs. Hipótesis vs. Simulación:</strong> <span class="badge ok">Acreditado</span> Metodología real de Gracián Baena (valor antes que descuento, habilitación humana, defensa de margen). <span class="badge">Ficticio</span> Personajes, ingresos (ARR), indicadores y situaciones.`
+      },
+      en: {
+        kicker: "Project Chameleon · Multi-Sector Engine",
+        lead: "Reusable simulator across 7 industries: connecting business strategy, team enablement, executive negotiation, and unit economics.",
+        sec1: "1. Executive Conversation & Trajectory", sec2: "2. Quarterly Strategy (100h CSM)",
+        adopt: "Adoption", churn: "Churn Risk", margin: "Gross Margin",
+        s1: "Onboarding & Time-to-Value", s2: "Adoption & Enablement", s3: "Automation & Playbooks", s4: "Incidents & Support",
+        shock: "Quarterly shock:", shChamp: "Champion Exit", shInc: "Critical Incident", shNone: "No shock",
+        advance: "Simulate quarter →", reset: "Reset", copy: "Copy executive brief", copiedLink: "Link copied!",
+        disclaimer: "Independent portfolio simulation — not official and not affiliated with the displayed company. Personas, revenue (ARR), KPIs, and situations are fictional.",
+        transfer: "Real Experience Transfer (Minderest & Bodytone): At Bodytone I worked on support operations, Zendesk workflows, and incident automation for fitness equipment customers; at Minderest I built data-driven B2B SaaS onboarding and product adoption.",
+        truth: `<strong>Accredited vs. Hypothesis vs. Simulation:</strong> <span class="badge ok">Accredited</span> Gracián Baena's real methodology (value over discounting, human enablement, margin defense). <span class="badge">Fictional</span> Personas, revenue (ARR), KPIs, and situations.`
+      },
+      it: {
+        kicker: "Project Chameleon · Motore Multi-Settore",
+        lead: "Simulatore riutilizzabile in 7 settori: unisce strategia di business, formazione dei team, negoziazione executive ed economia unitaria.",
+        sec1: "1. Conversazione Executive & Traiettoria", sec2: "2. Strategia Trimestrale (100h CSM)",
+        adopt: "Adozione", churn: "Rischio Churn", margin: "Margine Lordo",
+        s1: "Onboarding & Time-to-Value", s2: "Adozione & Formazione", s3: "Automazione & Playbook", s4: "Incidenti & Supporto",
+        shock: "Shock trimestrale:", shChamp: "Uscita Champion", shInc: "Incidente Critico", shNone: "Nessuno shock",
+        advance: "Simula trimestre →", reset: "Ripristina", copy: "Copia brief executive", copiedLink: "Link copiato!",
+        disclaimer: "Simulazione indipendente di portfolio — non ufficiale né affiliata all'azienda mostrata. Personaggi, ricavi (ARR), KPI e situazioni sono fittizi.",
+        transfer: "Trasferimento esperienza reale (Minderest & Bodytone): In Bodytone ho gestito supporto, Zendesk e automazione incidenti per clienti di attrezzature fitness; in Minderest ho consolidato onboarding B2B SaaS e adozione guidata dai dati.",
+        truth: `<strong>Accreditato vs. Ipotesi vs. Simulazione:</strong> <span class="badge ok">Accreditato</span> Metodologia reale di Gracián Baena (valore prima dello sconto, abilitazione umana, difesa del margine). <span class="badge">Fittizio</span> Personaggi, ricavi (ARR), KPI e situazioni.`
+      }
+    };
+
+    function companyNameFor(sec) { return customCompany || sec.company; }
+
+    function resetSector(key) {
+      activeKey = key; quarter = 1; activeShock = "none"; negotiated = false; chosenOpt = null;
+      const s = SECTORS[key];
+      trust = s.trust;
+      history = [{ q: "Q0", nrr: s.nrr, adopt: s.adopt, churn: s.churn, margin: s.margin }];
+      document.getElementById("copyBtn").style.display = "none";
+      document.getElementById("advanceBtn").disabled = false;
+      const cName = companyNameFor(s);
+      const intro = lang === "es"
+        ? `[${cName} · $${s.arr}k ARR] Responde a ${s.person} y asigna 100h CSM.`
+        : lang === "it"
+        ? `[${cName} · $${s.arr}k ARR] Rispondi a ${s.person} e assegna 100h CSM.`
+        : `[${cName} · $${s.arr}k ARR] Respond to ${s.person} and allocate 100h CSM.`;
+      document.getElementById("simLog").textContent = intro;
+      render();
+    }
+
+    function getSliders() {
+      const s1 = +document.getElementById("sOnb").value, s2 = +document.getElementById("sAdopt").value;
+      const s3 = +document.getElementById("sAuto").value, s4 = +document.getElementById("sInc").value;
+      return { s1, s2, s3, s4, total: s1 + s2 + s3 + s4 };
+    }
+
+    function renderChart() {
+      const svg = document.getElementById("trajSvg"), w = 560, h = 190, pad = 30;
+      const ptsNrr = history.map((d, i) => `${pad + (i / 4) * (w - pad * 2)},${h - pad - ((Math.min(140, Math.max(50, d.nrr)) - 50) / 90) * (h - pad * 2)}`).join(" ");
+      const ptsChurn = history.map((d, i) => `${pad + (i / 4) * (w - pad * 2)},${h - pad - (Math.min(100, Math.max(0, d.churn)) / 100) * (h - pad * 2)}`).join(" ");
+      svg.innerHTML = `
+        <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#b8b0a0" />
+        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#b8b0a0" />
+        <polyline fill="none" stroke="#1e6b52" stroke-width="3" points="${ptsNrr}" />
+        <polyline fill="none" stroke="#c84b28" stroke-width="2.5" stroke-dasharray="5 4" points="${ptsChurn}" />
+        <text x="${pad+6}" y="${pad+10}" font-size="11" font-family="monospace" fill="#1e6b52">NRR (%)</text>
+        <text x="${pad+76}" y="${pad+10}" font-size="11" font-family="monospace" fill="#c84b28">Churn Risk (%)</text>
+      `;
+    }
+
+    function render() {
+      localStorage.setItem("louvre_lang", lang);
+      const t = I18N[lang], s = SECTORS[activeKey], cName = companyNameFor(s);
+      document.getElementById("kickerTxt").textContent = t.kicker;
+      document.getElementById("leadTxt").textContent = t.lead;
+      document.getElementById("sec1Title").textContent = t.sec1;
+      document.getElementById("sec2Title").textContent = t.sec2;
+      document.getElementById("lblAdoption").textContent = t.adopt;
+      document.getElementById("lblChurn").textContent = t.churn;
+      document.getElementById("lblMargin").textContent = t.margin;
+      document.getElementById("lblS1").textContent = t.s1;
+      document.getElementById("lblS2").textContent = t.s2;
+      document.getElementById("lblS3").textContent = t.s3;
+      document.getElementById("lblS4").textContent = t.s4;
+      document.getElementById("shockLabel").textContent = t.shock;
+      document.getElementById("shChamp").textContent = t.shChamp;
+      document.getElementById("shInc").textContent = t.shInc;
+      document.getElementById("shNone").textContent = t.shNone;
+      document.getElementById("advanceBtn").textContent = t.advance;
+      document.getElementById("resetBtn").textContent = t.reset;
+      document.getElementById("copyBtn").textContent = t.copy;
+      document.getElementById("disclaimerBanner").textContent = t.disclaimer;
+      document.getElementById("transferBox").textContent = t.transfer;
+      document.getElementById("truthBox").innerHTML = t.truth;
+
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("primary", b.dataset.lang === lang));
+
+      document.getElementById("sectorBar").innerHTML = Object.entries(SECTORS).map(([k, v]) => `
+        <button type="button" class="sector-pill ${k === activeKey ? 'active' : ''}" data-sector="${k}">${v.label[lang]}</button>
+      `).join("");
+      document.querySelectorAll(".sector-pill").forEach(b => b.addEventListener("click", () => { playTone(440, 0.05); resetSector(b.dataset.sector); }));
+
+      document.getElementById("pName").textContent = s.person;
+      document.getElementById("pCompanyMeta").textContent = `${s.label[lang]} · ${cName} ($${s.arr}k ARR)`;
+      const trustLbl = lang === "es" ? "Confianza" : lang === "it" ? "Fiducia" : "Trust";
+      document.getElementById("pTrust").textContent = `${trustLbl}: ${trust}%`;
+      document.getElementById("pTrust").className = "badge " + (trust >= 65 ? "ok" : trust < 45 ? "risk" : "");
+      document.getElementById("pQuote").textContent = s.quote[lang];
+
+      const opts = s.opts[lang];
+      document.getElementById("dialogueChoices").innerHTML = opts.map(o => `
+        <button type="button" class="dialogue-opt ${chosenOpt === o.id ? 'chosen' : ''}" data-opt="${o.id}" ${negotiated ? 'disabled' : ''}>${o.label}</button>
+      `).join("");
+      document.querySelectorAll(".dialogue-opt").forEach(b => b.addEventListener("click", () => {
+        if (negotiated) return;
+        const opt = opts.find(x => x.id === b.dataset.opt);
+        negotiated = true; chosenOpt = opt.id;
+        trust = Math.min(100, Math.max(10, trust + opt.dtrust));
+        const cur = history[history.length - 1];
+        cur.nrr = Math.min(138, Math.max(60, cur.nrr + opt.dnrr));
+        cur.margin = Math.min(88, Math.max(40, cur.margin + opt.dmargin));
+        cur.churn = Math.min(95, Math.max(4, cur.churn + opt.dchurn));
+        playTone(opt.dtrust > 0 ? 587 : 260, 0.1);
+        document.getElementById("simLog").textContent += `\n[NEGOTIATION] ${trustLbl} ${trust}%, NRR ${Math.round(cur.nrr)}%, Margin ${Math.round(cur.margin)}%.`;
+        render();
+      }));
+
+      const cur = history[history.length - 1];
+      document.getElementById("mNrr").textContent = `${Math.round(cur.nrr)}%`;
+      document.getElementById("mAdopt").textContent = `${Math.round(cur.adopt)}%`;
+      document.getElementById("mChurn").textContent = `${Math.round(cur.churn)}%`;
+      document.getElementById("mMargin").textContent = `${Math.round(cur.margin)}%`;
+      document.getElementById("quarterBadge").textContent = quarter > 4 ? "Q4 Final" : `Q${quarter} / Q4`;
+
+      const sl = getSliders();
+      document.getElementById("vS1").textContent = sl.s1 + "h";
+      document.getElementById("vS2").textContent = sl.s2 + "h";
+      document.getElementById("vS3").textContent = sl.s3 + "h";
+      document.getElementById("vS4").textContent = sl.s4 + "h";
+      const bb = document.getElementById("budgetBadge");
+      bb.textContent = `${sl.total}h / 100h`;
+      bb.className = "badge " + (sl.total > 100 ? "risk" : "ok");
+      renderChart();
+    }
+
+    ["sOnb", "sAdopt", "sAuto", "sInc"].forEach(id => document.getElementById(id).addEventListener("input", render));
+    document.querySelectorAll(".shock-btn").forEach(btn => btn.addEventListener("click", () => {
+      activeShock = btn.dataset.shock;
+      document.querySelectorAll(".shock-btn").forEach(b => b.classList.remove("primary"));
+      btn.classList.add("primary"); playTone(392, 0.05);
+    }));
+    document.getElementById("advanceBtn").addEventListener("click", () => {
+      if (quarter > 4) return;
+      const sl = getSliders();
+      if (sl.total > 100) { document.getElementById("simLog").textContent += `\n[BUDGET] <= 100h (${sl.total}h).`; return; }
+      const prev = history[history.length - 1];
+      const shockChurn = activeShock === "champion" ? 14 : activeShock === "incident" ? 10 : 0;
+      const shockAdopt = activeShock === "incident" ? -6 : 0;
+      const nextAdopt = Math.min(98, Math.max(10, prev.adopt + (sl.s1 * 0.22 + sl.s2 * 0.35 + sl.s3 * 0.15) - 10 + shockAdopt));
+      const nextChurn = Math.min(95, Math.max(4, prev.churn - (sl.s1 * 0.15 + sl.s4 * 0.32 + sl.s3 * 0.18) + 12 + shockChurn));
+      const nextNrr = Math.min(138, Math.max(60, prev.nrr + (nextAdopt - prev.adopt) * 0.45 - (nextChurn - prev.churn) * 0.35));
+      const nextMargin = Math.min(88, Math.max(45, prev.margin + (sl.s3 * 0.15) - (sl.s4 * 0.12)));
+      history.push({ q: `Q${quarter}`, nrr: nextNrr, adopt: nextAdopt, churn: nextChurn, margin: nextMargin });
+      playTone(nextNrr >= 100 ? 660 : 440, 0.09);
+      document.getElementById("simLog").textContent += `\n[Q${quarter} · shock=${activeShock}] NRR=${Math.round(nextNrr)}% | Adopt=${Math.round(nextAdopt)}% | Churn=${Math.round(nextChurn)}% | Margin=${Math.round(nextMargin)}%`;
+      quarter += 1;
+      if (quarter > 4) { document.getElementById("advanceBtn").disabled = true; document.getElementById("copyBtn").style.display = "inline-block"; }
+      render();
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; resetSector(activeKey); }));
+    document.getElementById("soundBtn").addEventListener("click", (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "Audio: ON" : "Audio: OFF"; if (soundOn) playTone(523, 0.08); });
+    document.getElementById("resetBtn").addEventListener("click", () => resetSector(activeKey));
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const url = `${location.origin}${location.pathname}?sector=${activeKey}&lang=${lang}${customCompany ? `&company=${encodeURIComponent(customCompany)}` : ""}`;
+      navigator.clipboard?.writeText(url);
+      document.getElementById("shareBtn").textContent = I18N[lang].copiedLink;
+      setTimeout(() => { document.getElementById("shareBtn").textContent = "Share"; }, 1400);
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const cur = history[history.length - 1], s = SECTORS[activeKey];
+      const txt = `Chameleon CS Lab (${s.label[lang]} · ${companyNameFor(s)}) Q4: NRR ${Math.round(cur.nrr)}%, Margin ${Math.round(cur.margin)}%, Trust ${trust}%.`;
+      navigator.clipboard?.writeText(txt); document.getElementById("simLog").textContent += "\n[COPIED] " + txt;
+    });
+
+    resetSector(activeKey);
+  </script>
+</body>
+</html>

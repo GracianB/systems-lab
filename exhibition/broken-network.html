@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Louvre 01 · The Broken Network — Gracián Baena</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --card: #fbf9f4;
+      --ink: #14181f;
+      --muted: #58606d;
+      --line: #ddd6c7;
+      --copper: #c84b28;
+      --copper-bg: #fae8e2;
+      --emerald: #1e6b52;
+      --emerald-bg: #dff2eb;
+      --ochre: #9f6711;
+      --ochre-bg: #f8ecd5;
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 56px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    }
+    .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--copper); }
+    h1 { margin: 4px 0 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .lead { margin: 6px 0 0; color: var(--muted); max-width: 66ch; font-size: 0.95rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+      font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    }
+    .badge.real { background: var(--emerald-bg); color: var(--emerald); border-color: transparent; }
+    .badge.sim { background: var(--ochre-bg); color: var(--ochre); border-color: transparent; }
+    .badge.alert { background: var(--copper-bg); color: var(--copper); border-color: transparent; }
+    .layout { display: grid; grid-template-columns: 1.38fr 1fr; gap: 16px; margin-top: 20px; align-items: start; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .panel h2 { margin: 0 0 10px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topo-box { background: #f0ebe0; border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; }
+    svg.topo { width: 100%; min-width: 580px; height: 270px; display: block; }
+    .node-g { cursor: pointer; }
+    .node-rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; rx: 10; transition: stroke 0.15s, fill 0.15s; }
+    .node-g:hover .node-rect, .node-g.selected .node-rect { stroke: var(--copper); stroke-width: 2.5; fill: #fff; }
+    .link-line { stroke: var(--emerald); stroke-width: 3; stroke-linecap: round; }
+    .link-line.degraded { stroke: var(--copper); stroke-dasharray: 6 5; animation: pulseDash 1.2s linear infinite; }
+    .link-line.wireless-ok { stroke: var(--emerald); stroke-dasharray: 4 4; }
+    @keyframes pulseDash { to { stroke-dashoffset: -22; } }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      font-family: var(--sans); font-size: 0.85rem; font-weight: 600; padding: 9px 13px;
+      border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    }
+    button:hover { border-color: var(--ink); }
+    button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button.copper { background: var(--copper); color: #fff; border-color: var(--copper); }
+    .console {
+      margin-top: 12px; background: #171b22; color: #e6e1d6; font-family: var(--mono); font-size: 12px;
+      padding: 12px; border-radius: 10px; min-height: 155px; max-height: 230px; overflow-y: auto; white-space: pre-wrap;
+    }
+    .choice-card { border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; background: #fff; }
+    .choice-card.active { border-color: var(--copper); background: var(--copper-bg); }
+    .metrics-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 600px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
+    .m-box { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+    .m-box .lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .m-box .val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .truth-box { margin-top: 14px; padding: 12px; border-radius: 10px; border: 1px dashed var(--line); background: var(--paper); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <div class="kicker" id="kickerTxt">The Louvre Exhibition · 01</div>
+        <h1>The Broken Network</h1>
+        <p class="lead" id="leadTxt"></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" id="shareBtn">Compartir</button>
+        <button type="button" id="langBtn">EN / ES</button>
+        <a href="./index.html" style="text-decoration:none;"><button type="button" id="studioBtn">← Exhibition</button></a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>
+          <span id="sec1Title">1. Topología & Sondas Diagnósticas</span>
+          <span id="stateBadge" class="badge alert"></span>
+        </h2>
+
+        <div class="topo-box">
+          <svg class="topo" viewBox="0 0 680 265" aria-label="Home Mesh Network Topology">
+            <line id="link-dns" class="link-line" x1="125" y1="54" x2="215" y2="54" />
+            <line id="link-ont" class="link-line" x1="345" y1="54" x2="435" y2="54" />
+            <line id="link-mesh" class="link-line degraded" x1="505" y1="84" x2="505" y2="176" />
+            <line id="link-eth" class="link-line" x1="435" y1="206" x2="255" y2="206" />
+
+            <text x="170" y="44" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d">WAN / DoH</text>
+            <text x="390" y="44" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d">LAN ONT</text>
+            <text id="meshLinkLabel" x="515" y="133" font-size="10" font-family="monospace" fill="#c84b28">Backhaul Wi-Fi (-79 dBm)</text>
+            <text x="345" y="196" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d">Ethernet GbE</text>
+
+            <g class="node-g" data-node="dns" tabindex="0">
+              <rect class="node-rect" x="15" y="25" width="110" height="58" />
+              <text x="70" y="49" font-size="11" font-weight="700" text-anchor="middle">Quad9 DNS</text>
+              <text x="70" y="66" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d">9.9.9.9 (DoH)</text>
+            </g>
+
+            <g class="node-g" data-node="ont" tabindex="0">
+              <rect class="node-rect" x="215" y="25" width="130" height="58" />
+              <text x="280" y="49" font-size="11" font-weight="700" text-anchor="middle">Fiber ONT</text>
+              <text x="280" y="66" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d">Gateway (LAN)</text>
+            </g>
+
+            <g class="node-g" data-node="meshA" tabindex="0">
+              <rect class="node-rect" x="435" y="25" width="145" height="58" />
+              <text x="507" y="49" font-size="11" font-weight="700" text-anchor="middle">Mesh Node 1</text>
+              <text x="507" y="66" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d" id="mesh1Sub">Nodo Principal</text>
+            </g>
+
+            <g class="node-g" data-node="meshB" tabindex="0">
+              <rect class="node-rect" x="435" y="176" width="145" height="58" />
+              <text x="507" y="200" font-size="11" font-weight="700" text-anchor="middle">Mesh Node 2</text>
+              <text x="507" y="217" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d" id="mesh2Sub">Nodo Secundario</text>
+            </g>
+
+            <g class="node-g selected" data-node="laptop" tabindex="0">
+              <rect class="node-rect" x="95" y="176" width="160" height="58" />
+              <text x="175" y="200" font-size="11" font-weight="700" text-anchor="middle">Workstation</text>
+              <text x="175" y="217" font-size="10" font-family="monospace" text-anchor="middle" fill="#58606d">Laptop GbE (LAN)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="m-box"><div class="lbl">Packet Loss</div><div class="val" id="mLoss">14.2%</div></div>
+          <div class="m-box"><div class="lbl" id="lblLat">Latencia p95</div><div class="val" id="mLat">184 ms</div></div>
+          <div class="m-box"><div class="lbl">Backhaul RSSI</div><div class="val" id="mRssi">-79 dBm</div></div>
+          <div class="m-box"><div class="lbl" id="lblProbes">Pruebas</div><div class="val" id="mProbes">0</div></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btnPing"></button>
+          <button type="button" id="btnBackhaul"></button>
+          <button type="button" id="btnEth"></button>
+          <button type="button" id="btnDns"></button>
+        </div>
+
+        <div class="console" id="consoleLog" aria-live="polite"></div>
+        <div class="truth-box" id="truthBox"></div>
+      </section>
+
+      <section class="panel">
+        <h2><span id="sec2Title">2. Hipótesis y Decisión</span><span id="scoreBadge" class="badge"></span></h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-top:0;" id="stepALabel"></p>
+        <div id="hypotheses"></div>
+        <p style="font-size:0.88rem;color:var(--muted);margin:14px 0 8px;" id="stepBLabel"></p>
+        <div class="btn-row" style="flex-direction:column;" id="solutionsCol"></div>
+        <div id="outcomeBox" style="margin-top:14px;display:none;" class="truth-box"></div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="resetBtn"></button>
+          <button type="button" id="copySummaryBtn" class="primary" style="display:none;"></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    let lang = params.get("lang") || localStorage.getItem("louvre_lang") || "es";
+    if (!["es", "en"].includes(lang)) lang = "es";
+
+    const I18N = {
+      es: {
+        kicker: "The Louvre Exhibition · 01",
+        lead: "Simulador interactivo basado en un caso real de recuperación: Fiber ONT → Mesh Principal → backhaul inalámbrico → Mesh Secundario → Ethernet hasta el portátil.",
+        studioBtn: "← Exposición", share: "Compartir enlace",
+        sec1: "1. Topología & Sondas Diagnósticas", sec2: "2. Hipótesis y Decisión",
+        badgeActive: "INCIDENTE ACTIVO: Backhaul inestable",
+        badgeFixed: "RESUELTO: Recuperación histórica real",
+        badgeCableSim: "SIMULADO: Mejora cableada futura",
+        scoreDiag: "En diagnóstico", scoreDone: "Caso resuelto",
+        lblLat: "Latencia p95", lblProbes: "Pruebas", mesh1: "Nodo Principal", mesh2: "Nodo Secundario",
+        probes: ["1. Ping salto a salto", "2. Señal Backhaul Mesh", "3. Ethernet Portátil ↔ Mesh 2", "4. DNS/TLS Timing (Quad9)"],
+        stepA: "Paso A — Formula tu hipótesis principal antes de intervenir:",
+        stepB: "Paso B — Compara intervenciones (recuperación real vs. simuladas):",
+        hyps: [
+          { id: "dns", title: "H1 · Fallo en DNS Quad9", desc: "La resolución DoH hacia 9.9.9.9 está bloqueando el tráfico." },
+          { id: "backhaul", title: "H2 · Atenuación y desincronización en backhaul Mesh", desc: "Los nodos Mesh están demasiado alejados o desincronizados." },
+          { id: "eth", title: "H3 · Cable Ethernet roto entre Mesh 2 y portátil", desc: "El enlace cableado local GbE está fallando." }
+        ],
+        sols: [
+          { id: "swap-dns", cls: "", label: "Cambiar DNS a 1.1.1.1 (Simulado)" },
+          { id: "reboot-only", cls: "", label: "Reiniciar nodos sin acercarlos (Simulado)" },
+          { id: "reboot-closer", cls: "copper", label: "Reiniciar y acercar nodos Mesh (Recuperación real)" },
+          { id: "future-eth", cls: "", label: "SIMULACIÓN FUTURA: Tender Ethernet directo entre Mesh 1 y 2" }
+        ],
+        reset: "Reiniciar escenario", copy: "Copiar resumen entrevista",
+        initLog: "[SÍNTOMA INICIAL] El portátil sufre microcortes y latencia errática.\nTopología: Fiber ONT → Mesh 1 → Backhaul Wi-Fi → Mesh 2 → Ethernet → Portátil.",
+        truth: `<strong>Verdad histórica vs. Simulación:</strong> <span class="badge real">Caso real anonimizado</span> Fiber ONT → Mesh 1 → Backhaul inalámbrico → Mesh 2 → Ethernet → Portátil (Quad9 DoH). Recuperación real: <strong>reiniciar y acercar los nodos</strong>. <span class="badge sim">Simulado</span> Valores dBm, ms y % pérdida.`
+      },
+      en: {
+        kicker: "The Louvre Exhibition · 01",
+        lead: "Interactive simulator based on a real recovery case: Fiber ONT → Primary Mesh → wireless backhaul → Secondary Mesh → Ethernet to laptop.",
+        studioBtn: "← Exhibition", share: "Share link",
+        sec1: "1. Topology & Diagnostic Probes", sec2: "2. Hypothesis & Decision",
+        badgeActive: "ACTIVE INCIDENT: Unstable backhaul",
+        badgeFixed: "RESOLVED: Real historical recovery",
+        badgeCableSim: "SIMULATED: Future wired upgrade",
+        scoreDiag: "Diagnosing", scoreDone: "Case resolved",
+        lblLat: "p95 Latency", lblProbes: "Probes", mesh1: "Primary Node", mesh2: "Secondary Node",
+        probes: ["1. Hop-by-hop Ping", "2. Mesh Backhaul Signal", "3. Laptop ↔ Mesh 2 Ethernet", "4. DNS/TLS Timing (Quad9)"],
+        stepA: "Step A — Formulate your primary hypothesis before acting:",
+        stepB: "Step B — Compare interventions (real recovery vs. simulated):",
+        hyps: [
+          { id: "dns", title: "H1 · Quad9 DNS Failure", desc: "DoH resolution to 9.9.9.9 is stalling connections." },
+          { id: "backhaul", title: "H2 · Wireless Mesh Backhaul Attenuation", desc: "Mesh nodes are too far apart / desynchronized." },
+          { id: "eth", title: "H3 · Broken Ethernet between Mesh 2 & Laptop", desc: "The local GbE wired link is dropping frames." }
+        ],
+        sols: [
+          { id: "swap-dns", cls: "", label: "Switch DNS to 1.1.1.1 (Simulated)" },
+          { id: "reboot-only", cls: "", label: "Reboot nodes without moving closer (Simulated)" },
+          { id: "reboot-closer", cls: "copper", label: "Reboot & move Mesh nodes closer (Real recovery)" },
+          { id: "future-eth", cls: "", label: "FUTURE SIMULATION: Run dedicated Ethernet between Mesh 1 & 2" }
+        ],
+        reset: "Reset scenario", copy: "Copy interview brief",
+        initLog: "[INITIAL SYMPTOM] Workstation experiences intermittent drops and erratic latency.\nTopology: Fiber ONT → Mesh 1 → Wi-Fi Backhaul → Mesh 2 → Ethernet → Laptop.",
+        truth: `<strong>Historical Fact vs. Simulation:</strong> <span class="badge real">Anonymized Real Case</span> Fiber ONT → Mesh 1 → Wireless Backhaul → Mesh 2 → Ethernet → Laptop (Quad9 DoH). Real recovery: <strong>rebooting and moving nodes closer</strong>. <span class="badge sim">Simulated</span> dBm, ms & packet loss.`
+      }
+    };
+
+    const state = { probes: 0, hypothesis: null, status: "degraded", loss: "14.2%", lat: "184 ms", rssi: "-79 dBm" };
+    const logEl = document.getElementById("consoleLog");
+    function appendLog(line) { logEl.textContent += "\n" + line; logEl.scrollTop = logEl.scrollHeight; }
+
+    function renderLanguage() {
+      localStorage.setItem("louvre_lang", lang);
+      const t = I18N[lang];
+      document.getElementById("kickerTxt").textContent = t.kicker;
+      document.getElementById("leadTxt").textContent = t.lead;
+      document.getElementById("studioBtn").textContent = t.studioBtn;
+      document.getElementById("shareBtn").textContent = t.share;
+      document.getElementById("sec1Title").textContent = t.sec1;
+      document.getElementById("sec2Title").textContent = t.sec2;
+      document.getElementById("lblLat").textContent = t.lblLat;
+      document.getElementById("lblProbes").textContent = t.lblProbes;
+      document.getElementById("mesh1Sub").textContent = t.mesh1;
+      document.getElementById("mesh2Sub").textContent = t.mesh2;
+      document.getElementById("stepALabel").textContent = t.stepA;
+      document.getElementById("stepBLabel").textContent = t.stepB;
+      document.getElementById("truthBox").innerHTML = t.truth;
+      document.getElementById("resetBtn").textContent = t.reset;
+      document.getElementById("copySummaryBtn").textContent = t.copy;
+      ["btnPing", "btnBackhaul", "btnEth", "btnDns"].forEach((id, i) => { document.getElementById(id).textContent = t.probes[i]; });
+
+      document.getElementById("hypotheses").innerHTML = t.hyps.map(h => `
+        <div class="choice-card ${state.hypothesis === h.id ? 'active' : ''}" data-hyp="${h.id}">
+          <strong>${h.title}</strong><br><span style="font-size:0.83rem;color:var(--muted);">${h.desc}</span>
+        </div>
+      `).join("");
+      document.getElementById("solutionsCol").innerHTML = t.sols.map(s => `<button type="button" class="sol-btn ${s.cls}" data-sol="${s.id}">${s.label}</button>`).join("");
+      bindDynamicHandlers();
+      updateMetrics();
+    }
+
+    function updateMetrics() {
+      const t = I18N[lang];
+      document.getElementById("mLoss").textContent = state.loss;
+      document.getElementById("mLat").textContent = state.lat;
+      document.getElementById("mRssi").textContent = state.rssi;
+      document.getElementById("mProbes").textContent = String(state.probes);
+      const link = document.getElementById("link-mesh"), lbl = document.getElementById("meshLinkLabel");
+      const badge = document.getElementById("stateBadge"), scoreBadge = document.getElementById("scoreBadge");
+      link.classList.remove("degraded", "wireless-ok");
+      if (state.status === "degraded") {
+        link.classList.add("degraded"); lbl.textContent = "Backhaul Wi-Fi (-79 dBm)"; lbl.setAttribute("fill", "#c84b28");
+        badge.className = "badge alert"; badge.textContent = t.badgeActive; scoreBadge.className = "badge"; scoreBadge.textContent = t.scoreDiag;
+      } else if (state.status === "fixed") {
+        link.classList.add("wireless-ok"); lbl.textContent = "Backhaul Wi-Fi (-58 dBm OK)"; lbl.setAttribute("fill", "#1e6b52");
+        badge.className = "badge real"; badge.textContent = t.badgeFixed; scoreBadge.className = "badge real"; scoreBadge.textContent = t.scoreDone;
+      } else {
+        lbl.textContent = "Ethernet 1000BASE-T (Sim)"; lbl.setAttribute("fill", "#1e6b52");
+        badge.className = "badge sim"; badge.textContent = t.badgeCableSim; scoreBadge.className = "badge real"; scoreBadge.textContent = t.scoreDone;
+      }
+    }
+
+    function runProbe(msg) { state.probes += 1; appendLog(msg); updateMetrics(); }
+    document.getElementById("btnPing").addEventListener("click", () => runProbe(state.status === "degraded"
+      ? "[SIMULATED · PING] Laptop → Mesh 2 (Ethernet): 0.4ms (0% loss) | Laptop → Mesh 1 / ONT: p95=184ms, 14.2% loss."
+      : `[SIMULATED · PING] Laptop → ONT: p95=${state.lat} (${state.loss} loss).`));
+    document.getElementById("btnBackhaul").addEventListener("click", () => runProbe(state.status === "degraded"
+      ? "[SIMULATED · MESH BACKHAUL] Mesh 1 ↔ Mesh 2: RSSI -79 dBm (marginal), high retries."
+      : "[SIMULATED · MESH BACKHAUL] Mesh 1 ↔ Mesh 2: RSSI -58 dBm (strong), stable 5 GHz link."));
+    document.getElementById("btnEth").addEventListener("click", () => runProbe("[SIMULATED · ETHERNET] Laptop ↔ Mesh 2: 1000 Mbps Full-Duplex, 0 CRC errors."));
+    document.getElementById("btnDns").addEventListener("click", () => runProbe("[SIMULATED · DNS] Quad9 9.9.9.9 (DoH): 14ms when frames arrive; stalls happen at L2 backhaul."));
+
+    document.querySelectorAll(".node-g").forEach(g => g.addEventListener("click", () => {
+      document.querySelectorAll(".node-g").forEach(n => n.classList.remove("selected")); g.classList.add("selected");
+      appendLog(`[NODE] ${g.textContent.trim().replace(/\s+/g, " ")}`);
+    }));
+
+    function bindDynamicHandlers() {
+      document.querySelectorAll(".choice-card").forEach(c => c.addEventListener("click", () => {
+        state.hypothesis = c.dataset.hyp; renderLanguage(); appendLog(`[HYPOTHESIS] ${c.querySelector("strong").textContent}`);
+      }));
+      document.querySelectorAll(".sol-btn").forEach(btn => btn.addEventListener("click", () => {
+        const sol = btn.dataset.sol, box = document.getElementById("outcomeBox");
+        box.style.display = "block";
+        if (sol === "swap-dns") { box.innerHTML = lang === "es" ? "<strong>Simulación:</strong> Falsa solución." : "<strong>Simulation:</strong> False fix."; }
+        else if (sol === "reboot-only") { box.innerHTML = lang === "es" ? "<strong>Simulación:</strong> Alivio temporal." : "<strong>Simulation:</strong> Temporary relief."; }
+        else if (sol === "reboot-closer") {
+          state.status = "fixed"; state.loss = "0.0%"; state.lat = "4.1 ms"; state.rssi = "-58 dBm";
+          document.getElementById("copySummaryBtn").style.display = "inline-block";
+          box.innerHTML = lang === "es" ? "<strong>Recuperación real:</strong> Reiniciar y acercar los nodos Mesh restauró el enlace." : "<strong>Real recovery:</strong> Rebooting and moving Mesh nodes closer restored the link.";
+        } else {
+          state.status = "wired_sim"; state.loss = "0.0%"; state.lat = "1.1 ms"; state.rssi = "Wired GbE";
+          document.getElementById("copySummaryBtn").style.display = "inline-block";
+          box.innerHTML = lang === "es" ? "<strong>Simulación futura:</strong> Ethernet directo entre Mesh 1 y 2 (1.1 ms)." : "<strong>Future simulation:</strong> Direct Ethernet between Mesh 1 & 2 (1.1 ms).";
+        }
+        updateMetrics();
+      }));
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const url = `${location.origin}${location.pathname}?lang=${lang}`;
+      navigator.clipboard?.writeText(url);
+      appendLog(`[SHARE] ${url}`);
+    });
+    document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "es" ? "en" : "es"; renderLanguage(); });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.probes = 0; state.hypothesis = null; state.status = "degraded"; state.loss = "14.2%"; state.lat = "184 ms"; state.rssi = "-79 dBm";
+      document.getElementById("outcomeBox").style.display = "none"; document.getElementById("copySummaryBtn").style.display = "none";
+      logEl.textContent = I18N[lang].initLog; renderLanguage();
+    });
+    document.getElementById("copySummaryBtn").addEventListener("click", () => {
+      const txt = `The Broken Network · Fiber ONT → Mesh 1 → Wireless Backhaul → Mesh 2 → Ethernet → Laptop · Probes: ${state.probes} · ${state.loss} loss, ${state.lat}.`;
+      navigator.clipboard?.writeText(txt); appendLog("[COPIED] " + txt);
+    });
+
+    logEl.textContent = I18N[lang].initLog;
+    renderLanguage();
+  </script>
+</body>
+</html>

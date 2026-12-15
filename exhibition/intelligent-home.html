@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof of Craft 03 · The Intelligent Home — Gracián Baena</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --card: #fbf9f4;
+      --ink: #14181f;
+      --muted: #58606d;
+      --line: #ddd6c7;
+      --copper: #c84b28;
+      --copper-bg: #fae8e2;
+      --emerald: #1e6b52;
+      --emerald-bg: #dff2eb;
+      --ochre: #9f6711;
+      --ochre-bg: #f8ecd5;
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 56px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    }
+    .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--copper); }
+    h1 { margin: 4px 0 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .lead { margin: 6px 0 0; color: var(--muted); max-width: 66ch; font-size: 0.95rem; }
+    .layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 20px; align-items: start; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--ochre-bg); color: var(--ochre); }
+    .badge.ok { background: var(--emerald-bg); color: var(--emerald); }
+    .badge.alert { background: var(--copper-bg); color: var(--copper); }
+    button {
+      font-family: var(--sans); font-size: 0.85rem; font-weight: 600; padding: 9px 13px;
+      border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    }
+    button:hover { border-color: var(--ink); }
+    button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .floor-box { background: #f0ebe0; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    svg.floor { width: 100%; height: 240px; display: block; }
+    .room-rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; rx: 8; cursor: pointer; transition: fill 0.2s; }
+    .room-rect.alert { fill: var(--copper-bg); stroke: var(--copper); stroke-width: 2; }
+    .room-rect.ok { fill: var(--emerald-bg); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 600px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .m-box { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+    .m-box .lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .m-box .val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .rule-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: #fff; }
+    .log { margin-top: 12px; background: #171b22; color: #e6e1d6; font-family: var(--mono); font-size: 12px; padding: 12px; border-radius: 10px; min-height: 130px; max-height: 200px; overflow-y: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <div class="kicker" id="kickerTxt">Proof of Craft · Experiencia 03 (Gemelo Sintético)</div>
+        <h1>The Intelligent Home</h1>
+        <p class="lead" id="leadTxt"></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" id="langBtn">EN / ES</button>
+        <a href="/experiences" style="text-decoration:none;"><button type="button">← Proof of Craft Studio</button></a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>
+          <span id="sec1Title">1. Plano Ambiental & Línea Temporal (24h)</span>
+          <span id="homeBadge" class="badge ok">Confort Óptimo</span>
+        </h2>
+
+        <div class="floor-box">
+          <svg class="floor" viewBox="0 0 560 220" aria-label="Synthetic Home Floorplan">
+            <g class="room-g" data-room="living">
+              <rect id="r-living" class="room-rect ok" x="15" y="15" width="250" height="95" />
+              <text x="30" y="40" font-size="12" font-weight="700">Salón / Living</text>
+              <text id="t-living" x="30" y="62" font-size="11" font-family="monospace" fill="#58606d">22.5°C · 420 lx · 0.6 kW</text>
+            </g>
+            <g class="room-g" data-room="studio">
+              <rect id="r-studio" class="room-rect ok" x="285" y="15" width="260" height="95" />
+              <text x="300" y="40" font-size="12" font-weight="700">Despacho / Studio</text>
+              <text id="t-studio" x="300" y="62" font-size="11" font-family="monospace" fill="#58606d">21.8°C · 510 lx · 0.4 kW</text>
+            </g>
+            <g class="room-g" data-room="rest">
+              <rect id="r-rest" class="room-rect ok" x="15" y="122" width="250" height="85" />
+              <text x="30" y="146" font-size="12" font-weight="700">Dormitorio / Rest</text>
+              <text id="t-rest" x="30" y="168" font-size="11" font-family="monospace" fill="#58606d">20.2°C · 80 lx · 0.1 kW</text>
+            </g>
+            <g class="room-g" data-room="entry">
+              <rect id="r-entry" class="room-rect ok" x="285" y="122" width="260" height="85" />
+              <text x="300" y="146" font-size="12" font-weight="700">Entrada / Perimeter</text>
+              <text id="t-entry" x="300" y="168" font-size="11" font-family="monospace" fill="#58606d">21.0°C · 150 lx · 0.2 kW</text>
+            </g>
+          </svg>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:600;">
+            <span id="timeLabel">Hora simulada</span>
+            <span id="timeVal">14:00</span>
+          </div>
+          <input type="range" id="hourSlider" min="0" max="23" value="14" style="width:100%;accent-color:var(--copper);" />
+        </div>
+
+        <div class="metrics">
+          <div class="m-box"><div class="lbl" id="lblPower">Consumo</div><div class="val" id="mPower">1.3 kW</div></div>
+          <div class="m-box"><div class="lbl" id="lblComfort">Confort</div><div class="val" id="mComfort">94%</div></div>
+          <div class="m-box"><div class="lbl">CO₂ Avg</div><div class="val" id="mCo2">540 ppm</div></div>
+          <div class="m-box"><div class="lbl" id="lblMode">Modo</div><div class="val" id="mMode">Sintético</div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span id="sec2Title">2. Escenarios e Inteligencia Ambiental</span></h2>
+
+        <p style="font-size:0.86rem;color:var(--muted);margin-top:0;" id="scenPrompt"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="scen-btn primary" data-scen="normal" id="scNorm">Día normal</button>
+          <button type="button" class="scen-btn" data-scen="waste" id="scWaste">Ventana abierta + Clima</button>
+          <button type="button" class="scen-btn" data-scen="drift" id="scDrift">Deriva de sensor</button>
+        </div>
+
+        <p style="font-size:0.86rem;color:var(--muted);margin:10px 0 6px;" id="rulesPrompt"></p>
+        <label class="rule-row">
+          <span id="r1Label">Corte térmico por ventana abierta</span>
+          <input type="checkbox" id="ruleCutout" />
+        </label>
+        <label class="rule-row">
+          <span id="r2Label">Iluminación circadiana adaptativa</span>
+          <input type="checkbox" id="ruleCircadian" checked />
+        </label>
+        <label class="rule-row">
+          <span id="r3Label">Fusión de presencia anti-deriva</span>
+          <input type="checkbox" id="ruleFusion" />
+        </label>
+
+        <div class="log" id="homeLog" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const _p = new URLSearchParams(location.search);
+    let lang = _p.get("lang") || localStorage.getItem("louvre_lang") || "es";
+    if (!["es", "en"].includes(lang)) lang = "es";
+    let scenario = "normal";
+
+    const I18N = {
+      es: {
+        kicker: "Proof of Craft · Experiencia 03 (100% Datos Sintéticos · Sin Control Real)",
+        lead: "Gemelo digital ambiental para investigar incidencias, interpretar históricos de 24h y probar reglas de automatización sin actuar sobre dispositivos reales.",
+        sec1: "1. Plano Ambiental & Línea Temporal (24h)",
+        sec2: "2. Escenarios e Inteligencia Ambiental",
+        time: "Hora simulada", power: "Consumo", comfort: "Confort", mode: "Entorno",
+        scenPrompt: "Inyectar anomalía sintética:",
+        scNorm: "Día normal", scWaste: "Ventana abierta + Clima", scDrift: "Deriva de sensor",
+        rulesPrompt: "Reglas de inteligencia ambiental:",
+        r1: "Corte térmico por ventana abierta",
+        r2: "Iluminación circadiana adaptativa",
+        r3: "Fusión de presencia anti-deriva"
+      },
+      en: {
+        kicker: "Proof of Craft · Experience 03 (100% Synthetic · Zero Real Control)",
+        lead: "Ambient intelligence digital twin to investigate incidents, scrub 24h synthetic timelines, and test automation rules safely without touching real devices.",
+        sec1: "1. Ambient Floorplan & 24h Timeline",
+        sec2: "2. Scenarios & Ambient Rules",
+        time: "Simulated hour", power: "Power Draw", comfort: "Comfort", mode: "Mode",
+        scenPrompt: "Inject synthetic anomaly:",
+        scNorm: "Normal day", scWaste: "Open window + HVAC", scDrift: "Sensor drift",
+        rulesPrompt: "Ambient intelligence rules:",
+        r1: "Window-open thermal cutout",
+        r2: "Adaptive circadian lighting",
+        r3: "Anti-drift presence fusion"
+      }
+    };
+
+    function updateSim() {
+      const hour = +document.getElementById("hourSlider").value;
+      const cutout = document.getElementById("ruleCutout").checked;
+      const circadian = document.getElementById("ruleCircadian").checked;
+      const fusion = document.getElementById("ruleFusion").checked;
+
+      document.getElementById("timeVal").textContent = `${String(hour).padStart(2, "0")}:00`;
+      const isNight = hour < 7 || hour >= 21;
+      const luxBase = isNight ? (circadian ? 110 : 340) : 480;
+
+      let livingAlert = false;
+      let studioAlert = false;
+      let kw = isNight ? 0.6 : 1.3;
+      let comfort = 94;
+      let co2 = 520 + (hour >= 10 && hour <= 19 ? 110 : 0);
+
+      if (scenario === "waste") {
+        if (!cutout) {
+          livingAlert = true;
+          kw += 1.9;
+          comfort = 68;
+          document.getElementById("homeLog").textContent =
+            `[${String(hour).padStart(2,"0")}:00 · ANOMALÍA] Salón: ventana abierta + climatización activa (+1.9 kW desperdicio). Activa 'Corte térmico' para mitigar.`;
+        } else {
+          kw -= 0.2;
+          comfort = 89;
+          document.getElementById("homeLog").textContent =
+            `[${String(hour).padStart(2,"0")}:00 · MITIGADO] Regla de corte térmico pausó el clima en Salón al detectar ventana abierta.`;
+        }
+      } else if (scenario === "drift") {
+        if (!fusion) {
+          studioAlert = true;
+          co2 = 960;
+          comfort = 74;
+          document.getElementById("homeLog").textContent =
+            `[${String(hour).padStart(2,"0")}:00 · ANOMALÍA] Despacho: sensor PIR congelado en 'ocupado' + ventilación desfasada (CO₂ 960 ppm). Activa 'Fusión de presencia'.`;
+        } else {
+          co2 = 560;
+          comfort = 93;
+          document.getElementById("homeLog").textContent =
+            `[${String(hour).padStart(2,"0")}:00 · MITIGADO] Fusión multisensor corrigió la deriva del PIR en Despacho.`;
+        }
+      } else {
+        document.getElementById("homeLog").textContent =
+          `[${String(hour).padStart(2,"0")}:00 · NOMINAL] Telemetría sintética estable. Iluminación circadiana ${circadian ? "activa" : "fija"}.`;
+      }
+
+      document.getElementById("r-living").className = "room-rect " + (livingAlert ? "alert" : "ok");
+      document.getElementById("r-studio").className = "room-rect " + (studioAlert ? "alert" : "ok");
+      document.getElementById("t-living").textContent = `${livingAlert ? "25.4" : "22.3"}°C · ${luxBase} lx · ${livingAlert ? "2.5" : "0.6"} kW`;
+      document.getElementById("t-studio").textContent = `21.8°C · ${luxBase + 60} lx · 0.4 kW`;
+
+      document.getElementById("mPower").textContent = kw.toFixed(1) + " kW";
+      document.getElementById("mComfort").textContent = comfort + "%";
+      document.getElementById("mCo2").textContent = co2 + " ppm";
+
+      const badge = document.getElementById("homeBadge");
+      badge.className = "badge " + ((livingAlert || studioAlert) ? "alert" : "ok");
+      badge.textContent = (livingAlert || studioAlert) ? (lang === "es" ? "Incidencia activa" : "Active anomaly") : (lang === "es" ? "Confort Óptimo" : "Optimal Comfort");
+    }
+
+    function renderLang() {
+      const t = I18N[lang];
+      document.getElementById("kickerTxt").textContent = t.kicker;
+      document.getElementById("leadTxt").textContent = t.lead;
+      document.getElementById("sec1Title").textContent = t.sec1;
+      document.getElementById("sec2Title").textContent = t.sec2;
+      document.getElementById("timeLabel").textContent = t.time;
+      document.getElementById("lblPower").textContent = t.power;
+      document.getElementById("lblComfort").textContent = t.comfort;
+      document.getElementById("lblMode").textContent = t.mode;
+      document.getElementById("scenPrompt").textContent = t.scenPrompt;
+      document.getElementById("scNorm").textContent = t.scNorm;
+      document.getElementById("scWaste").textContent = t.scWaste;
+      document.getElementById("scDrift").textContent = t.scDrift;
+      document.getElementById("rulesPrompt").textContent = t.rulesPrompt;
+      document.getElementById("r1Label").textContent = t.r1;
+      document.getElementById("r2Label").textContent = t.r2;
+      document.getElementById("r3Label").textContent = t.r3;
+      updateSim();
+    }
+
+    document.getElementById("hourSlider").addEventListener("input", updateSim);
+    ["ruleCutout", "ruleCircadian", "ruleFusion"].forEach(id => document.getElementById(id).addEventListener("change", updateSim));
+    document.querySelectorAll(".scen-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        scenario = b.dataset.scen;
+        document.querySelectorAll(".scen-btn").forEach(x => x.classList.remove("primary"));
+        b.classList.add("primary");
+        updateSim();
+      });
+    });
+    document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "es" ? "en" : "es"; localStorage.setItem("louvre_lang", lang); renderLang(); });
+
+    renderLang();
+  </script>
+</body>
+</html>
