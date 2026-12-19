@@ -1,5 +1,6 @@
 window.LAB_I18N = {
   es: {
+    curatorEyebrow: "EMPIEZA POR LO QUE QUIERES COMPROBAR", curatorTitle: "Una ruta corta por el laboratorio.", curatorLead: "No necesitas abrirlo todo. Elige una intención y llega a la experiencia más útil para ti.", curatorBusiness: "Quiero ver criterio operativo", curatorBusinessSub: "Customer Health Intelligence y RevOps Studio.", curatorEngineering: "Quiero ver ingeniería en movimiento", curatorEngineeringSub: "OHANA y VØRTICE: estado, interacción y rendimiento.", curatorAi: "Quiero ver IA con identidad", curatorAiSub: "AIGORITMO: conversación, voz y continuidad.", curatorCatalogue: "Quiero examinar el catálogo", curatorCatalogueSub: "Filtra por producto, tecnología o nivel de acceso.",
     recruiterRoute: "Ruta para reclutadores · 90 s",
     navCatalogue: "Catálogo",
     navDecisions: "Simuladores",
@@ -134,6 +135,7 @@ window.LAB_I18N = {
     foot: "Gracián Baena · Murcia · personas, datos, sistemas"
   },
   en: {
+    curatorEyebrow: "START WITH WHAT YOU WANT TO VERIFY", curatorTitle: "A short route through the lab.", curatorLead: "You do not need to open everything. Choose an intent and go to the most useful experience.", curatorBusiness: "I want to see operational judgement", curatorBusinessSub: "Customer Health Intelligence and RevOps Studio.", curatorEngineering: "I want to see engineering in motion", curatorEngineeringSub: "OHANA and VØRTICE: state, interaction and performance.", curatorAi: "I want to see AI with identity", curatorAiSub: "AIGORITMO: conversation, voice and continuity.", curatorCatalogue: "I want to inspect the catalogue", curatorCatalogueSub: "Filter by product, technology or access level.",
     recruiterRoute: "Recruiter route · 90s",
     navCatalogue: "Catalogue",
     navDecisions: "Simulators",
