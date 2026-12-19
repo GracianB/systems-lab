@@ -1,5 +1,5 @@
 window.LAB_I18N.it = {
-  recruiterRoute: "Percorso di selezione · 90 s",
+  curatorEyebrow: "INIZIA DA CIÒ CHE VUOI VERIFICARE", curatorTitle: "Un percorso breve nel laboratorio.", curatorLead: "Non devi aprire tutto. Scegli un’intenzione e raggiungi l’esperienza più utile per te.", curatorBusiness: "Voglio vedere il criterio operativo", curatorBusinessSub: "Customer Health Intelligence e RevOps Studio.", curatorEngineering: "Voglio vedere l’ingegneria in movimento", curatorEngineeringSub: "OHANA e VØRTICE: stato, interazione e prestazioni.", curatorAi: "Voglio vedere un’IA con identità", curatorAiSub: "AIGORITMO: conversazione, voce e continuità.", curatorCatalogue: "Voglio esaminare il catalogo", curatorCatalogueSub: "Filtra per prodotto, tecnologia o livello di accesso.",  recruiterRoute: "Percorso di selezione · 90 s",
     navCatalogue: "Catalogo",
     navDecisions: "Simulatori",
     navEcosystem: "Ecosistema",
