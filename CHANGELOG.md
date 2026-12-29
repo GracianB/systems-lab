@@ -1,3 +1,11 @@
+# 5.2.0 — Recruiter first screen, family chrome and honest proof lines
+
+- Rewrote the hero for Customer Success, data and AI ops: evidence-led headline, proof chips and a primary 90-second interview CTA.
+- Self-hosted Fraunces, Inter and JetBrains Mono; aligned PLAY chrome to warm black `#06070a`, paper `#f3f0e7` and ice `#7af3ff`.
+- Added a “what this proves” line on every catalogue tile, without inventing metrics or employers.
+- Clarified navigation, added a Systems Lab return link on the NEXUS demo, and kept reduced-motion, ES/EN/IT and existing quality contracts.
+- OHANA still documents the current roster of 12 heroes and 60 forms.
+
 # 5.1.0 — OHANA showcase evolution, Vórtice v8 synchronization & interactive field glow
 
 - Upgraded Project OHANA card presentation with responsive spec pills (12 heroes, 60 forms, 10 Canvas rooms, co-op multiplayer).

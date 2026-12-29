@@ -20,9 +20,9 @@ test("P36 nested unknown routes return self-contained 404 with safe recovery", a
 test("P36 404 respects OS light and dark preferences without loading fonts", async ({ page }) => {
   await page.emulateMedia({ colorScheme:"light" });
   await page.goto("/missing/deep/file.html");
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(245, 247, 250)");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(243, 240, 231)");
   await page.emulateMedia({ colorScheme:"dark" });
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(6, 8, 13)");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(6, 7, 10)");
   const AxeBuilder = (await import("@axe-core/playwright")).default;
   const audit = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
   expect(audit.violations.map(v => ({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);

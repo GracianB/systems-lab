@@ -1,6 +1,8 @@
 .skip-link { position:absolute; left:-9999px; top:0; background:var(--panel); color:var(--text); padding:.5rem 1rem; z-index:20; }
 .skip-link:focus { left:.5rem; top:.5rem; }
 .app-bar { margin: 1rem 1.25rem 0; }
+.nx-back { margin:0 0 .6rem; }
+.nx-back a { color:inherit; font-weight:650; text-underline-offset:.18em; }
 .brand { display:flex; gap:.8rem; align-items:center; }
 .brand h1 { margin:0; font-size:var(--text-2xl); } .brand p { margin:0; }
 .header-controls { display:flex; gap:.8rem; flex-wrap:wrap; align-items:center; }
