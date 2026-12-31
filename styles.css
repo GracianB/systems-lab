@@ -3,16 +3,20 @@
    Family chrome → hub FINAL EXTREME (Fraunces · Inter · JetBrains · GB).
    Accents as tracks: ice = PLAY. No deck champagne mark. No Syne / Plex / hot pink.
 */
+@font-face{font-family:"Fraunces";src:url("./assets/fonts/fraunces-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("./assets/fonts/fraunces-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("./assets/fonts/inter-latin.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 :root,
 [data-theme="dark"] {
   /* Family chrome → hub FINAL EXTREME; ice = PLAY track */
-  --bg: #06080d;
-  --bg2: #0a0d13;
-  --surface: #0e131a;
-  --surface2: #141b24;
-  --surface3: #18212b;
-  --ink: #f7f9fc;
-  --muted: #9aa8b6;
+  --bg: #06070a;
+  --bg2: #0b0d12;
+  --surface: #10141b;
+  --surface2: #161c25;
+  --surface3: #1b232e;
+  --ink: #f4f1eb;
+  --muted: #b0aaa0;
   --line: rgba(247, 249, 252, 0.10);
   --line-strong: rgba(247, 249, 252, 0.22);
   --accent: #f7f9fc;
@@ -24,9 +28,9 @@
   --sage: #7dcaa5;
   --sage-dim: rgba(125, 202, 165, 0.16);
   --sage-glow: rgba(125, 202, 165, 0.28);
-  --ice: #62e8ff;
-  --ice-dim: rgba(98, 232, 255, 0.16);
-  --ice-glow: rgba(98, 232, 255, 0.34);
+  --ice: #7af3ff;
+  --ice-dim: rgba(122, 243, 255, 0.16);
+  --ice-glow: rgba(122, 243, 255, 0.34);
   --pad: clamp(16px, 4.5vw, 80px);
   --max: 1180px;
   --header: 72px;
@@ -46,17 +50,17 @@
 }
 
 [data-theme="light"] {
-  --bg: #f5f7fa;
-  --bg2: #e9eef3;
-  --surface: #ffffff;
-  --surface2: #f3f6f8;
-  --surface3: #eaf0f4;
-  --ink: #101820;
-  --muted: #53616e;
+  --bg: #f3f0e7;
+  --bg2: #ebe6da;
+  --surface: #faf7f0;
+  --surface2: #f3efe6;
+  --surface3: #ece6d8;
+  --ink: #14181f;
+  --muted: #4f564f;
   --line: rgba(16, 24, 32, 0.12);
   --line-strong: rgba(16, 24, 32, 0.23);
-  --accent: #101820;
-  --accent-ink: #f5f7fa;
+  --accent: #14181f;
+  --accent-ink: #f3f0e7;
   --yellow: #8c6700;
   --yellow-dim: rgba(166, 124, 18, 0.16);
   --yellow-glow: rgba(166, 124, 18, 0.22);
@@ -64,9 +68,9 @@
   --sage: #216844;
   --sage-dim: rgba(36, 104, 72, 0.14);
   --sage-glow: rgba(36, 104, 72, 0.2);
-  --ice: #006674;
-  --ice-dim: rgba(0, 127, 142, 0.13);
-  --ice-glow: rgba(0, 127, 142, 0.20);
+  --ice: #0a5f6c;
+  --ice-dim: rgba(10, 95, 108, 0.13);
+  --ice-glow: rgba(10, 95, 108, 0.20);
   --shadow: 0 28px 60px rgba(16, 24, 32, 0.13);
   --shadow-sm: 0 12px 30px rgba(16, 24, 32, 0.10);
   --shadow-ice: 0 18px 46px rgba(0, 127, 142, 0.12);
@@ -797,3 +801,30 @@ body.menu-on { overflow: hidden; }
 
 /* Keep the editorial OHANA frame legible at intermediate tablet widths. */
 @media (min-width:851px) and (max-width:1100px){.feat-ohana .feat-stage{min-height:320px}}
+
+/* Recruiter first screen: proof, primary 90s route, honest product claims. */
+.hero-proof{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.hero-proof li{padding:7px 10px;border:1px solid var(--line-strong);border-radius:999px;background:color-mix(in srgb,var(--ice) 8%,var(--surface));color:var(--ink);font:650 11px/1.3 var(--mono);letter-spacing:.04em}
+.hero-exhibit-actions{margin-top:20px}
+#recruiter-route{background:var(--ice);color:var(--bg);border-color:var(--ice);font-weight:750}
+#recruiter-route:hover{background:var(--ice);color:var(--bg);filter:brightness(1.06)}
+.hero-products-link{margin-top:0}
+.product-proof{margin:0 0 14px;color:var(--ink);font:550 12.5px/1.55 var(--sans)}
+.product-spotlight .product-proof{color:#e7f7f8;max-width:46ch}
+.foot{padding-bottom:88px}
+@media (prefers-reduced-motion:no-preference){
+  .hero-content{animation:hero-in .7s var(--ease) both}
+  .cover-atlas{animation:hero-in .85s var(--ease) .08s both}
+}
+@keyframes hero-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .hero-content,.cover-atlas{animation:none}
+  #recruiter-route:hover{filter:none}
+}
+@media(max-width:640px){
+  .hero-exhibit-actions{flex-direction:column;align-items:stretch}
+  #recruiter-route{justify-content:center;width:100%}
+  .hero-products-link,#decision-shortcut{align-self:flex-start}
+  .cover-atlas{margin-bottom:58px}
+}
+.intent-curator{display:grid;grid-template-columns:.8fr 1.6fr;gap:1.2rem;margin:1.5rem auto 0;padding:1.1rem;border:1px solid var(--line);border-radius:18px}.intent-curator h2{margin:.2rem 0 .5rem;font:500 clamp(1.8rem,3.4vw,3.2rem)/.98 var(--display)}.intent-curator-heading p:last-child{margin:0;color:var(--muted)}.intent-curator-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.intent-curator-grid a{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none}.intent-curator-grid a:hover,.intent-curator-grid a:focus-visible{border-color:var(--ice);background:var(--ice-dim)}.intent-curator-grid span{font:700 .62rem var(--mono);color:var(--ice)}.intent-curator-grid small{color:var(--muted)}@media(max-width:850px){.intent-curator,.intent-curator-grid{grid-template-columns:1fr}}
