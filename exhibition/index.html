@@ -123,6 +123,11 @@
 
       <div class="tour-box">
         <div class="kicker" id="tourKicker" style="margin-bottom:6px;">RECORRIDO DE 3 MINUTOS · RECLUTADORES</div>
+        <div id="profilePills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" class="prof-btn primary" data-prof="cs">CS &amp; SaaS</button>
+          <button type="button" class="prof-btn" data-prof="fitness">Fitness &amp; Wellness</button>
+          <button type="button" class="prof-btn" data-prof="systems">Systems &amp; AI</button>
+        </div>
         <div id="tourList"></div>
       </div>
     </section>
@@ -264,6 +269,28 @@
       }
     };
 
+    let activeProfile = "cs";
+    const PROFILE_TOURS = {
+      cs: [
+        { time: "0:00 – 1:00", label: "02 · Customer Success Lab (SaaS)", href: "./customer-success-lab.html?sector=saas" },
+        { time: "1:00 – 2:00", label: "01 · The Broken Network (Forensics)", href: "./broken-network.html" },
+        { time: "2:00 – 2:40", label: "04 · Synapse Lens (Creative Signature)", href: "./synapse-lens.html" },
+        { time: "2:40 – 3:00", label: "03 · The Intelligent Home (24h Twin)", href: "./intelligent-home.html" }
+      ],
+      fitness: [
+        { time: "0:00 – 1:15", label: "02 · CS Lab (Fitness & Wellness)", href: "./customer-success-lab.html?sector=fitness" },
+        { time: "1:15 – 2:00", label: "04 · Synapse Lens (Yoga × Tech)", href: "./synapse-lens.html" },
+        { time: "2:00 – 2:40", label: "03 · The Intelligent Home (Ambient)", href: "./intelligent-home.html" },
+        { time: "2:40 – 3:00", label: "01 · The Broken Network (Support)", href: "./broken-network.html" }
+      ],
+      systems: [
+        { time: "0:00 – 1:00", label: "01 · The Broken Network (Root-Cause)", href: "./broken-network.html" },
+        { time: "1:00 – 2:00", label: "02 · CS Lab (Applied AI)", href: "./customer-success-lab.html?sector=ai" },
+        { time: "2:00 – 2:40", label: "04 · Synapse Lens (Canvas & Audio)", href: "./synapse-lens.html" },
+        { time: "2:40 – 3:00", label: "03 · The Intelligent Home (Digital Twin)", href: "./intelligent-home.html" }
+      ]
+    };
+
     function render() {
       localStorage.setItem("louvre_lang", lang);
       const d = DATA[lang];
@@ -274,12 +301,16 @@
       document.getElementById("ecoDesc").textContent = d.ecoDesc;
       document.getElementById("audioBtn").textContent = audioOn ? "Audio: ON" : "Audio: OFF";
 
-      document.getElementById("tourList").innerHTML = d.tour.map(s => `
+      document.querySelectorAll(".prof-btn").forEach(b => b.classList.toggle("primary", b.dataset.prof === activeProfile));
+      const tourItems = PROFILE_TOURS[activeProfile] || d.tour;
+      document.getElementById("tourList").innerHTML = tourItems.map(s => {
+        const sep = s.href.includes("?") ? "&" : "?";
+        return `
         <div class="tour-step">
           <span class="tour-time">${s.time}</span>
-          <a href="${s.href}?lang=${lang}" style="color:var(--ink);font-weight:600;text-decoration:none;">${s.label} →</a>
-        </div>
-      `).join("");
+          <a href="${s.href}${sep}lang=${lang}" style="color:var(--ink);font-weight:600;text-decoration:none;">${s.label} →</a>
+        </div>`;
+      }).join("");
 
       document.getElementById("cardsGrid").innerHTML = d.cards.map(c => `
         <article class="exp-card ${c.flagship ? 'flagship' : ''}">
@@ -306,6 +337,11 @@
       });
     }
 
+    document.querySelectorAll(".prof-btn").forEach(b => b.addEventListener("click", () => {
+      activeProfile = b.dataset.prof;
+      playChime();
+      render();
+    }));
     document.getElementById("audioBtn").addEventListener("click", () => {
       audioOn = !audioOn;
       localStorage.setItem("louvre_audio", audioOn ? "on" : "off");

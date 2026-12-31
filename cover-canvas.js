@@ -28,10 +28,10 @@
   function draw() {
     const light = document.documentElement.dataset.theme === "light";
     const cx = width/2, cy = stageHeight*.54;
-    const scale = Math.min(width*.23,stageHeight*.295);
+    const scale = Math.max(24,Math.min(width*.23,stageHeight*.295));
     const hue = colors[route] ?? 198;
     ctx.clearRect(0,0,width,height);
-    const lamp = ctx.createRadialGradient(cx,cy,2,cx,cy,scale*1.65);
+    const lamp = ctx.createRadialGradient(cx,cy,2,cx,cy,Math.max(4,scale*1.65));
     lamp.addColorStop(0, "hsla(" + hue + ",95%,60%," + (light ? ".22" : ".17") + ")");
     lamp.addColorStop(1,"transparent");
     ctx.fillStyle = lamp;
@@ -117,7 +117,7 @@
   function resize() {
     const bounds = canvas.getBoundingClientRect();
     width = Math.max(1,bounds.width); height = Math.max(1,bounds.height);
-    stageHeight = controls?.offsetTop || height*.58;
+    stageHeight = (controls?.offsetTop > 0 ? controls.offsetTop : 0) || height*.58;
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
