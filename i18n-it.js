@@ -25,7 +25,7 @@ window.LAB_I18N.it = {
     ecosystemYoga: "Portfolio didattico e pratiche guidate di respirazione e movimento.",
     footSchedule: "Agenda",
   productsOhanaRoster:"Scopri i 12 personaggi attuali ↗",
-  ohanaEditorial:"ARTE EDITORIALE · OHANA 802",
+  ohanaEditorial:"ARTE EDITORIALE · PROJECT OHANA",
   productsEyebrow:"STUDIO DI PRODOTTO TECNOLOGICO",
   productsTitle:"Tecnologia da esplorare.",
   productsLead:"Otto pezzi per verificare criterio operativo, ingegneria e limiti. Ogni scheda dice cosa dimostra, come aprirla e se i dati sono reali o fittizi.",
