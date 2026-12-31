@@ -66,6 +66,15 @@ test("exhibition rooms return to the Louvre index with a relative link", () => {
   }
 });
 
+test("GuruSup Brain is fully removed from the published tree", () => {
+  assert.equal(existsSync(join(root, "gurusup-brain")), false, "gurusup-brain/ must not remain in the repository");
+  const published = ["index.html", "404.html", "sitemap.xml", "README.md", "robots.txt"];
+  for (const file of published) {
+    const text = readFileSync(join(root, file), "utf8");
+    assert.doesNotMatch(text, /gurusup/i, `${file} still references GuruSup`);
+  }
+});
+
 test("404 supports nested paths without third-party fonts or relative home links", () => {
   assert.match(notFound, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(notFound, /href="https:\/\/gracianb\.github\.io\/systems-lab\/"/);
