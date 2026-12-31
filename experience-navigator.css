@@ -42,6 +42,7 @@
   font:650 .62rem/1 var(--mono);
 }
 body.menu-on .lab-command-launch {opacity:0;pointer-events:none}
+.foot { padding-bottom: 96px; }
 .lab-command-overlay {
   position:fixed;
   inset:0;

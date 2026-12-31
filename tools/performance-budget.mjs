@@ -5,17 +5,17 @@ import { bundlePage } from "./page-bundles.mjs";
 
 const ROOT = process.cwd();
 const BUDGETS = {
-  "index.html": 41000,  // +1 KB: Nexus Demo tile (PR #58)
-  "i18n-it.js": 8500,
+  "index.html": 44000,  // recruiter hero, proof lines, font preloads
+  "i18n-it.js": 10500,
   "lab-gallery.css": 6800,
   "lab-gallery.js": 13500,
   "lab-ring.js": 3350,
   "lab-scenarios.js": 10500,
-  "styles.css": 44000,
+  "styles.css": 47000,
   "studio.css": 3200,
   "main.js": 18000,
-  "i18n.js": 19000,
-  "product-showroom.css": 13500,
+  "i18n.js": 22000,
+  "product-showroom.css": 14000,
   "product-showroom.js": 3500,
   "boot.js": 1000,
   "cover-canvas.js": 7400,
@@ -43,15 +43,15 @@ for (const [name, budget] of Object.entries(BUDGETS)) {
   console.log((ok ? "PASS " : "FAIL ") + name + " — " + bytes + " / " + budget + " bytes");
   if (!ok) failures++;
 }
-const aggregateBudget = 208000; // +2 KB: Nexus Demo tile + i18n (PR #58)
+const aggregateBudget = 220000; // recruiter copy, proof lines, family chrome
 console.log((total <= aggregateBudget ? "PASS " : "FAIL ") + "first-party surface — " + total + " / " + aggregateBudget + " bytes");
 if (total > aggregateBudget) failures++;
 console.log("RESULT");
 console.log("FAIL:", failures);
 if (failures) process.exit(1);
 
-console.log("Gzip surface:", compressed, "/ 64000 bytes");
-if (compressed > 64000) process.exit(1);
+console.log("Gzip surface:", compressed, "/ 70000 bytes");
+if (compressed > 70000) process.exit(1);
 const tronGzip = ["index.html", "tron.css", "tron.js", "scenarios.js"]
   .reduce((size, name) => size + gzipSync(fs.readFileSync(path.join(ROOT, "tron", name))).length, 0);
 console.log("TRON on-demand gzip:", tronGzip, "/ 7500 bytes");

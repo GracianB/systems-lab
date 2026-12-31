@@ -148,7 +148,7 @@ check("js:raf-fallback", /typeof window\.requestAnimationFrame === "function"/.t
 
 const important = count(css, /!important/g);
 const cssBytes = fs.statSync(file("styles.css")).size;
-const CSS_BUDGET_BYTES = 44_000;
+const CSS_BUDGET_BYTES = 47_000;
 check("css:no-important", important === 0, String(important));
 check("css:budget", cssBytes <= CSS_BUDGET_BYTES, cssBytes + " / " + CSS_BUDGET_BYTES + " bytes");
 check("css:focus-visible", /:focus-visible/.test(css));
@@ -162,7 +162,7 @@ check("seo:sitemap-lastmod", /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitema
 
 check("pkg:name", pkg.name === "systems-lab");
 const changelogVersion = read("CHANGELOG.md").match(/^#\s+(\d+\.\d+\.\d+)/m)?.[1] || "";
-check("pkg:version", pkg.version === "5.1.0" && changelogVersion === pkg.version);
+check("pkg:version", pkg.version === "5.2.0" && changelogVersion === pkg.version);
 check("pkg:check-script", pkg.scripts?.check?.includes("npm test") && pkg.scripts?.["test:browser"] === "playwright test --config=playwright.config.mjs");
 check("pkg:node-engine", typeof pkg.engines?.node === "string" && pkg.engines.node.includes("24"));
 check("css:no-retired-experiences", !/\.(?:hero-rail|rail-card|rail-building|rail-status|pills|hero-signal|fx-scan|fx-grid|fx-orb|stage-ring|pillars|method|feat-vortex|split)\b/.test(css));

@@ -144,7 +144,7 @@ test("header and mobile menu mirror the catalogue, simulators and ecosystem", as
   const internal = ["#products", "#decision-studio", "#ecosistema"];
   expect(await page.locator(".nav a[href^='#']").evaluateAll(els => els.map(a => a.getAttribute("href")))).toEqual(internal);
   const mobileLinks = await page.locator("#drawer a").evaluateAll(els => els.map(a => a.getAttribute("href")));
-  expect(mobileLinks).toEqual(internal);
+  expect(mobileLinks).toEqual([...internal, "./tron/", "./exhibition/index.html"]);
   await expect(page.locator(".cover-links a")).toHaveCount(4);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("[data-menu-toggle]").click();
