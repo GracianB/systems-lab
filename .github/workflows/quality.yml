@@ -27,7 +27,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${ runner.os }-playwright-${ hashFiles('package-lock.json') }-all
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}-all
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
       - run: npm run build
@@ -60,7 +60,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${ runner.os }-playwright-${ hashFiles('package-lock.json') }-chromium
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}-chromium
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - name: Build base commit
